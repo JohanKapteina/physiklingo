@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysikLingo Q1 &amp; Q2 — Physik LK System-Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Navigation Sidebar (Duolingo-style) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚛️</div>
+        <div class="brand-text">
+          <span class="brand-name">PhysikLingo</span>
+          <span class="brand-sub">LK Q1 &amp; Q2 · System-Trainer</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Hauptnavigation">
+        <button class="nav-item active" data-view="path">
+          <span class="nav-icon">🗺️</span>
+          <span>Lernpfad</span>
+        </button>
+        <button class="nav-item" data-view="atlas">
+          <span class="nav-icon">🧠</span>
+          <span>System-Atlas</span>
+          <span class="nav-pill" style="background:var(--green-soft); color:var(--green-dark);">Live</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">🎯</span>
+          <span>Fehler trainieren</span>
+          <span class="nav-badge hidden" id="mistakes-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="klausur">
+          <span class="nav-icon">⏱️</span>
+          <span>300-Min Klausur</span>
+          <span class="nav-pill">2 aus 3</span>
+        </button>
+        <button class="nav-item" data-view="formulas">
+          <span class="nav-icon">📐</span>
+          <span>Formelsammlung</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-card">
+          <div class="readiness-header">
+            <span>Klausur-Reife</span>
+            <strong id="readiness-pct">0%</strong>
+          </div>
+          <div class="readiness-bar">
+            <div class="readiness-fill" id="readiness-fill" style="width: 0%"></div>
+          </div>
+          <p class="readiness-hint" id="readiness-hint">0 von 12 Q1/Q2-Lektionen gemeistert</p>
+        </div>
+
+        <div class="sidebar-toggles">
+          <label class="toggle-row" title="Überspringt Taschenrechner-Aufgaben und fokussiert sich rein auf Skizzen, Systemverständnis und Formel-Wissen">
+            <input type="checkbox" id="understanding-only-toggle" />
+            <span>🧠 Nur Verständnis (ohne Rechnen)</span>
+          </label>
+          <label class="toggle-row" title="Kein Herzverlust bei falschen Antworten">
+            <input type="checkbox" id="zen-mode-toggle" />
+            <span>🧘 Entspannt lernen (∞ ❤️)</span>
+          </label>
+          <label class="toggle-row">
+            <input type="checkbox" id="sound-toggle" checked />
+            <span>🔊 Sound-Effekte</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <!-- Top Stats Header -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menü">☰</button>
+          <div class="mobile-brand">⚛️ PhysikLingo</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip stat-streak" title="Aktuelle Serie">
+            <span>🔥</span>
+            <strong id="stat-streak">0</strong>
+            <span class="stat-label">Serie</span>
+          </div>
+          <div class="stat-chip stat-xp" title="Erfahrungspunkte">
+            <span>⚡</span>
+            <strong id="stat-xp">0</strong>
+            <span class="stat-label">XP</span>
+          </div>
+          <div class="stat-chip stat-lessons" title="Abgeschlossene Lektionen">
+            <span>🏆</span>
+            <strong id="stat-done">0/12</strong>
+          </div>
+          <button class="btn-icon-chip" id="quick-formula-btn" title="Formelsammlung & Konstanten öffnen">
+            📐 Tafelwerk
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: Learning Path -->
+      <section class="view active" id="view-path">
+        <div class="path-layout">
+          <div class="path-column" id="path-container">
+            <!-- Dynamically rendered units and lesson nodes -->
+          </div>
+          <aside class="right-rail">
+            <div class="rail-card">
+              <h3>🎓 Dein Q1 &amp; Q2 Klausur-Plan</h3>
+              <p class="rail-muted">300 Minuten · 3 Aufgaben (Q1 &amp; Q2) · <strong>2 bearbeiten</strong></p>
+              <ul class="unit-progress-list" id="unit-progress-list"></ul>
+              <button class="btn btn-primary btn-full" id="next-lesson-btn">
+                Nächste Lektion starten →
+              </button>
+            </div>
+            <div class="rail-card">
+              <h3>🧠 System statt Auswendiglernen</h3>
+              <p class="rail-muted">Formeln stehen im Tafelwerk! Schau dir im <strong>System-Atlas</strong> die 4 Q1/Q2 Live-Simulationen mit Schiebereglern an (Kondensator, Massenspektrometer, Generator &amp; S-Bahn-Schwingkreis).</p>
+              <button class="btn btn-blue btn-full" id="open-atlas-rail-btn">
+                🧠 Q1/Q2 System-Atlas öffnen →
+              </button>
+            </div>
+            <div class="rail-card">
+              <h3>💡 Top Q1 &amp; Q2 Klausur-Fallen</h3>
+              <ul class="tips-list">
+                <li><strong>B-Feld vs. E-Feld:</strong> Das B-Feld verrichtet <strong>keine Arbeit</strong> (nur Richtungsänderung ⇒ Kreis), das E-Feld schon (⇒ Parabel)!</li>
+                <li><strong>Kondensator:</strong> Batterie dran ⇒ <em>U = const</em>; abgetrennt ⇒ <em>Q = const</em>!</li>
+                <li><strong>Fluss Φ = B·A·cos(φ):</strong> B senkrecht zur Spulenfläche ⇒ <em>φ = 0°</em> (nicht 90°!).</li>
+                <li><strong>Linearisierung:</strong> Bei <em>ln(U(t))</em> ist die Steigung <em>m = −1 / (R·C)</em>, nicht −R·C!</li>
+                <li><strong>Taschenrechner:</strong> Bei Schwingungen <em>ω·t</em> unbedingt auf <strong>RAD (Bogenmaß)</strong> stellen!</li>
+              </ul>
+            </div>
+            <div class="rail-card rail-actions">
+              <button class="btn btn-ghost btn-sm" id="reset-progress-btn">Fortschritt zurücksetzen</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 1B: Interactive System Atlas -->
+      <section class="view" id="view-atlas">
+        <div class="atlas-wrapper" id="atlas-container"></div>
+      </section>
+
+      <!-- VIEW 2: Practice Mistakes -->
+      <section class="view" id="view-practice">
+        <div class="centered-card" id="practice-container"></div>
+      </section>
+
+      <!-- VIEW 3: 300-Min Klausur Simulator -->
+      <section class="view" id="view-klausur">
+        <div class="klausur-wrapper" id="klausur-container"></div>
+      </section>
+
+      <!-- VIEW 4: Formula Sheet -->
+      <section class="view" id="view-formulas">
+        <div class="formulas-wrapper" id="formulas-container"></div>
+      </section>
+    </main>
+
+    <!-- Fullscreen Lesson Player Overlay -->
+    <div class="lesson-overlay hidden" id="lesson-overlay" role="dialog" aria-modal="true">
+      <div class="lesson-shell">
+        <header class="lesson-header">
+          <button class="close-lesson-btn" id="close-lesson-btn" title="Lektion beenden">✕</button>
+          <div class="lesson-progress-track">
+            <div class="lesson-progress-fill" id="lesson-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="lesson-hearts" id="lesson-hearts" title="Verbleibende Herzen"></div>
+          <button class="btn-icon-chip btn-sm" id="lesson-formula-btn">📐 Formeln</button>
+        </header>
+
+        <div class="lesson-stage" id="lesson-stage">
+          <!-- Intro card OR Exercise card OR Summary card -->
+        </div>
+
+        <footer class="lesson-footer" id="lesson-footer">
+          <div class="feedback-banner hidden" id="feedback-banner">
+            <div class="feedback-icon" id="feedback-icon"></div>
+            <div class="feedback-body">
+              <div class="feedback-title" id="feedback-title"></div>
+              <div class="feedback-detail" id="feedback-detail"></div>
+            </div>
+          </div>
+          <div class="lesson-footer-actions">
+            <button class="btn btn-ghost" id="hint-btn">💡 Hinweis</button>
+            <div class="spacer"></div>
+            <button class="btn btn-primary btn-lg" id="check-btn" disabled>Überprüfen</button>
+            <button class="btn btn-primary btn-lg hidden" id="continue-btn">Weiter →</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Formula Sheet Quick Drawer (usable mid-lesson or mid-exam) -->
+    <div class="drawer-backdrop hidden" id="formula-drawer-backdrop">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h2>📐 Tafelwerk & Konstanten</h2>
+          <button class="close-lesson-btn" id="close-drawer-btn">✕</button>
+        </div>
+        <div class="drawer-content" id="drawer-formula-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Data & Engine Scripts (Fokus Q1 & Q2 — works offline & on HTTPS!) -->
+  <script src="data/formelsammlung.js"></script>
+  <script src="data/system_sketches.js"></script>
+  <script src="data/unit1_felder.js"></script>
+  <script src="data/unit2_induktion_schwingkreis.js"></script>
+  <script src="data/klausur_sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
