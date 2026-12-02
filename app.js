@@ -544,23 +544,193 @@
     });
   }
 
-  // ==================== TAB 3: TRANSFER WORKBENCH ====================
+  // ==================== TAB 3: TRANSFER WORKBENCH + 8 APPLICATION CHALLENGES ====================
+  const PRACTICE_TASKS = window.PRACTICE_TASKS || [];
+  const PRACTICE_STORAGE_KEY = 'physik_studio_practice_done_v1';
+  let practiceDone = (() => {
+    try { return JSON.parse(localStorage.getItem(PRACTICE_STORAGE_KEY) || '{}'); } catch { return {}; }
+  })();
+  let transferMode = 'practice'; // 'practice' | 'playbooks'
+
+  function savePracticeDone() {
+    try { localStorage.setItem(PRACTICE_STORAGE_KEY, JSON.stringify(practiceDone)); } catch {}
+  }
+
+  function mountPracticeTaskCard(task, container, onStatusChange) {
+    const partState = {};
+    task.parts.forEach(p => {
+      partState[p.id] = { val: '', note: '', check: null, hintLevel: 0, showSol: false };
+    });
+
+    function render() {
+      const isDone = !!practiceDone[task.id];
+      container.innerHTML = `
+        <div class="practice-card ${isDone ? 'is-done' : ''}">
+          <div class="practice-card-head">
+            <div>
+              <span class="chapter-pill ${task.pillClass}" style="margin-bottom:5px;">Aufgabe ${task.num} · ${task.pill}</span>
+              <h4 style="margin:2px 0 0; font-size:1.12rem; font-weight:800;">${task.title}</h4>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="f-mini-btn" data-act="open-tafel">📐 Tafelwerk</button>
+              <button type="button" class="f-mini-btn" data-act="go-ch">📖 Kapitel →</button>
+              <button type="button" class="f-mini-btn ${isDone ? 'open' : ''}" data-act="toggle-done">
+                ${isDone ? '✓ Geschafft' : '○ Als geschafft markieren'}
+              </button>
+            </div>
+          </div>
+
+          <div class="playbook-scenario">${task.scenario}</div>
+
+          ${task.parts.map(p => {
+            const st = partState[p.id];
+            return `
+              <div class="practice-part" data-pid="${p.id}">
+                <div class="practice-part-label">${p.label}</div>
+                <div style="font-size:0.92rem; font-weight:600; color:var(--ink); line-height:1.48;">${p.prompt}</div>
+
+                ${p.numeric ? `
+                  <div class="practice-num-row">
+                    <span style="font-size:0.83rem; font-weight:700;">${p.numeric.label}:</span>
+                    <input type="text" inputmode="decimal" class="apple-input pt-num-in" data-pid="${p.id}" style="width:128px; padding:6px 10px; font-weight:700;" value="${st.val}" placeholder="Dein Wert..." />
+                    <span style="font-weight:800; font-size:0.85rem; color:var(--apple-blue);">${p.numeric.unit}</span>
+                    <button type="button" class="btn btn-primary pt-check-btn" data-pid="${p.id}" style="padding:6px 13px; font-size:0.8rem;">Prüfen ✓</button>
+                    ${st.check === 'ok' ? `<span class="practice-check-badge ok">✅ Exakt richtig!</span>` : ''}
+                    ${st.check === 'wrong' ? `<span class="practice-check-badge wrong">↺ Noch nicht ganz — schau in Tipp 1 oder prüfe die SI-Einheiten!</span>` : ''}
+                  </div>
+                ` : ''}
+
+                <textarea class="apple-input pt-note-in" data-pid="${p.id}" rows="2" placeholder="Notiere hier deinen Formel-Ansatz, Rechenweg oder deine Begründung...">${st.note}</textarea>
+
+                <div class="practice-btn-row">
+                  <button type="button" class="f-mini-btn pt-hint-btn" data-pid="${p.id}">
+                    ${st.hintLevel === 0 ? '💡 Tipp 1 (Formel-Idee)' : st.hintLevel === 1 ? '💡 Tipp 2 (Rechenansatz)' : '💡 Tipps ausblenden'}
+                  </button>
+                  <button type="button" class="f-mini-btn pt-sol-btn ${st.showSol ? 'open' : ''}" data-pid="${p.id}">
+                    ${st.showSol ? '▴ Musterlösung ausblenden' : '✅ Musterlösung zeigen'}
+                  </button>
+                </div>
+
+                ${st.hintLevel >= 1 ? `<div class="practice-hint-box"><strong>💡 Tipp 1:</strong> ${p.hint1}</div>` : ''}
+                ${st.hintLevel >= 2 ? `<div class="practice-hint-box"><strong>💡 Tipp 2:</strong> ${p.hint2}</div>` : ''}
+                ${st.showSol ? `<div class="practice-sol-box"><strong>✅ Musterlösung:</strong><br>${p.solution}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelector('[data-act="open-tafel"]').addEventListener('click', openDrawer);
+      container.querySelector('[data-act="go-ch"]').addEventListener('click', () => jumpToChapter(task.chapterId));
+      container.querySelector('[data-act="toggle-done"]').addEventListener('click', () => {
+        if (practiceDone[task.id]) delete practiceDone[task.id];
+        else practiceDone[task.id] = true;
+        savePracticeDone();
+        render();
+        if (onStatusChange) onStatusChange();
+      });
+
+      container.querySelectorAll('.pt-num-in').forEach(inp => {
+        inp.addEventListener('input', () => { partState[inp.dataset.pid].val = inp.value; });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const btn = container.querySelector(`.pt-check-btn[data-pid="${inp.dataset.pid}"]`);
+            if (btn) btn.click();
+          }
+        });
+      });
+
+      container.querySelectorAll('.pt-note-in').forEach(ta => {
+        ta.addEventListener('input', () => { partState[ta.dataset.pid].note = ta.value; });
+      });
+
+      container.querySelectorAll('.pt-check-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.pid;
+          const part = task.parts.find(x => x.id === pid);
+          const v = parseGermanNumber(partState[pid].val);
+          const ok = !Number.isNaN(v) && Math.abs(v - part.numeric.answer) <= part.numeric.tolerance;
+          partState[pid].check = ok ? 'ok' : 'wrong';
+          // Auto-mark task done if all numeric parts are solved!
+          const numParts = task.parts.filter(x => x.numeric);
+          if (numParts.length > 0 && numParts.every(x => partState[x.id].check === 'ok')) {
+            practiceDone[task.id] = true;
+            savePracticeDone();
+            if (onStatusChange) onStatusChange();
+          }
+          render();
+        });
+      });
+
+      container.querySelectorAll('.pt-hint-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = partState[btn.dataset.pid];
+          st.hintLevel = (st.hintLevel + 1) % 3;
+          render();
+        });
+      });
+
+      container.querySelectorAll('.pt-sol-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = partState[btn.dataset.pid];
+          st.showSol = !st.showSol;
+          render();
+        });
+      });
+
+      window.renderPhysicsMath(container);
+    }
+
+    render();
+  }
+
   function renderTransferHub() {
     const hub = document.getElementById('transfer-hub');
+    const doneCount = PRACTICE_TASKS.filter(t => practiceDone[t.id]).length;
+
     hub.innerHTML = `
-      <div style="margin-bottom:22px;">
-        <div class="kicker-sm" style="color:var(--emerald);">Vom Lehrbuch auf unbekannte Klausur-Geräte (Q1, Q2 &amp; Q3)</div>
-        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🧭 Transfer-Werkstatt: 8 neue Probleme knacken</h2>
-        <p style="margin:0; color:var(--ink-secondary); max-width:740px;">In der Klausur bekommst du selten das identische Schulbeispiel — sondern ein <strong>neues Gerät</strong> (Zyklotron, Regensensor, Induktionsherd, Glasfaserkabel, Noise-Cancelling, Blu-ray). Trainiere hier völlig entspannt die 3-Schritt-Strategie: <em>1. System erkennen → 2. Tafelwerk-Formel wählen → 3. Folgen vorhersagen!</em></p>
+      <div style="margin-bottom:18px;">
+        <div class="kicker-sm" style="color:var(--emerald);">Anwenden, Umstellen &amp; Durchrechnen (Q1, Q2 &amp; Q3)</div>
+        <div class="practice-header-bar" style="margin-bottom:8px;">
+          <h2 class="font-display" style="margin:4px 0 0; font-size:1.85rem;">🧭 Transfer-Werkstatt &amp; 8 Übungsaufgaben</h2>
+          <span class="practice-progress-pill" id="pt-progress-pill">✅ ${doneCount} / ${PRACTICE_TASKS.length} Anwendungsaufgaben geschafft</span>
+        </div>
+        <p style="margin:0 0 14px; color:var(--ink-secondary); max-width:760px;">Hier wendest du dein Systemwissen &amp; das Tafelwerk auf <strong>8 komplette, unbekannte Anwendungsaufgaben</strong> (mit Rechenwert-Check, 2-stufigen Tipps &amp; Musterlösung) oder in den <strong>8 geführten Transfer-Playbooks</strong> an.</p>
+        <div class="ref-tool-tabs" style="margin-bottom:4px;">
+          <button type="button" class="ref-tool-btn ${transferMode === 'practice' ? 'active' : ''}" data-tmode="practice">🔥 8 Anwendungsaufgaben (Selber rechnen &amp; begründen)</button>
+          <button type="button" class="ref-tool-btn ${transferMode === 'playbooks' ? 'active' : ''}" data-tmode="playbooks">🧭 8 Geführte Transfer-Playbooks (Multiple-Choice)</button>
+        </div>
       </div>
       <div id="transfer-list" style="display:flex; flex-direction:column; gap:20px;"></div>
     `;
-    const list = hub.querySelector('#transfer-list');
-    CHAPTERS.forEach(ch => {
-      const wrap = document.createElement('div');
-      list.appendChild(wrap);
-      mountPlaybook(ch.playbook, wrap, () => markExplored(ch.id));
+
+    hub.querySelectorAll('[data-tmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        transferMode = btn.dataset.tmode;
+        renderTransferHub();
+      });
     });
+
+    const list = hub.querySelector('#transfer-list');
+    const updateProgressPill = () => {
+      const el = hub.querySelector('#pt-progress-pill');
+      const cnt = PRACTICE_TASKS.filter(t => practiceDone[t.id]).length;
+      if (el) el.textContent = `✅ ${cnt} / ${PRACTICE_TASKS.length} Anwendungsaufgaben geschafft`;
+    };
+
+    if (transferMode === 'practice') {
+      PRACTICE_TASKS.forEach(task => {
+        const wrap = document.createElement('div');
+        list.appendChild(wrap);
+        mountPracticeTaskCard(task, wrap, updateProgressPill);
+      });
+    } else {
+      CHAPTERS.forEach(ch => {
+        const wrap = document.createElement('div');
+        list.appendChild(wrap);
+        mountPlaybook(ch.playbook, wrap, () => markExplored(ch.id));
+      });
+    }
   }
 
   // ==================== TAB 4: 300-MIN KLAUSUR SIMULATOR (Q1 & Q2) ====================
