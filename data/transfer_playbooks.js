@@ -65,13 +65,14 @@ window.SCRIPT_CHAPTERS = [
     id: 'sec-q1-cap',
     pill: 'Q1 · Kapitel 2',
     pillClass: 'green',
-    title: 'Elektrisches Feld, Plattenkondensator & RC-Entladung',
-    aha: 'Ein Kondensator speichert Energie in einem homogenen Feld zwischen zwei Platten. Entscheidend in jeder Klausur ist eine einzige Frage: Bleibt die Batterie dran ($U$ fest) oder ist sie abgetrennt ($Q$ fest)?',
+    title: 'Elektrisches Feld, Parallel-/Reihenschaltung & RC-Entladung',
+    aha: 'Ein Kondensator speichert Energie im homogenen E-Feld. Für Klausuren zählen 3 Systeme: Batterie dran ($U$ fest) vs. abgetrennt ($Q$ fest), Parallel- vs. Reihenschaltung ($A\\uparrow$ vs. $d\\uparrow$) und exponentielle RC-Entladung!',
     intuitions: [
       { icon: '🔋', title: 'Batterie AN vs. ABGETRENNT', text: 'Batterie dran $\\Rightarrow U = \\text{const.}$ ($Q$ passt sich an). Abgetrennt $\\Rightarrow Q$ gefangen ($U$ ändert sich!).' },
-      { icon: '💧', title: 'Dielektrikum = Ladungs-Booster', text: 'Ein Isolator (Glas, Wasser $\\varepsilon_r \\approx 80$) polarisiert sich im Feld $\\Rightarrow C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$ steigt stark an.' },
-      { icon: '⏱️', title: 'Zeitkonstante $\\tau = R \\cdot C$', text: 'Nach $t = \\tau$ fällt $U(t)$ beim Entladen immer auf $\\frac{1}{e} \\approx 37\\,\\%$ ($63\\,\\%$ abgebaut).' }
+      { icon: '🔀', title: 'Parallel vs. Reihe (C vs. R!)', text: 'Parallel = größere Fläche ($C_{\\parallel} = C_1 + C_2$, $U$ gleich). Reihe = größerer Abstand ($\\frac{1}{C_{\\text{ges}}} = \\frac{1}{C_1} + \\frac{1}{C_2}$, $Q$ gleich) — genau umgekehrt zu $R$!' },
+      { icon: '⏱️', title: 'Zeitkonstante $\\tau = R \\cdot C$', text: 'Nach $t = \\tau$ fällt $U(t)$ beim Entladen immer auf $\\frac{1}{e} \\approx 37\\,\\%$ ($63\\,\\%$ abgebaut); Steigung von $\\ln(U)$ ist $-\\frac{1}{RC}$!' }
     ],
+    secondCinemaId: 'cinema-schaltung',
     cinemaId: 'cinema-rc',
     labId: 'lab-cap',
     causeFlow: {
@@ -112,10 +113,11 @@ window.SCRIPT_CHAPTERS = [
           ]
         },
         {
-          q: 'Schritt 3 (Schaltung): Du hast zwei identische Kondensatoren $C$ und willst die GRÖSSTMÖGLICHE Gesamtkapazität $C_{\\text{ges}}$ erreichen. Wie schaltest du sie?',
+          q: 'Schritt 3 (Parallel vs. Reihe): Du schaltest zwei Kondensatoren $C_1 = 2\\,\\mu\\text{F}$ und $C_2 = 6\\,\\mu\\text{F}$ IN REIHE an $U_{\\text{ges}} = 12\\,\\text{V}$. Wie groß ist $C_{\\text{ges}}$ — und an welchem Kondensator fällt die GRÖSSERE Spannung ab?',
           options: [
-            { text: 'PARALLEL ($C_{\\text{ges}} = C_1 + C_2 = 2C$) — anschaulich vergrößerst du die gesamte Plattenfläche $A$!', ok: true, fb: 'Perfekte Eselsbrücke: Parallel = größere Fläche $A \\Rightarrow C$ addiert sich! (Genau umgekehrt zu Widerständen!)' },
-            { text: 'IN REIHE ($\\frac{1}{C_{\\text{ges}}} = \\frac{1}{C_1} + \\frac{1}{C_2}$).', ok: false, fb: 'In Reihe halbiert sich die Gesamtkapazität zweier gleicher Kondensatoren!' }
+            { text: '$C_{\\text{ges}} = \\frac{2 \\cdot 6}{2 + 6} = 1{,}5\\,\\mu\\text{F}$, und am KLEINEREN Kondensator $C_1$ fällt mit $U_1 = 9\\,\\text{V}$ die größere Spannung ab (weil $Q_1 = Q_2$ und $U = \\frac{Q}{C}$)!', ok: true, fb: 'Absolut meisterhaft! Probe: $Q = C_{\\text{ges}}\\cdot U_{\\text{ges}} = 18\\,\\mu\\text{C} \\Rightarrow U_1 = \\frac{18}{2} = 9\\,\\text{V}$ und $U_2 = \\frac{18}{6} = 3\\,\\text{V}$ ($9 + 3 = 12\\,\\text{V}$)! Parallel wäre es einfach $C_{\\parallel} = 2 + 6 = 8\\,\\mu\\text{F}$ bei gleichen $12\\,\\text{V}$!' },
+            { text: '$C_{\\text{ges}} = 8\\,\\mu\\text{F}$, und am größeren Kondensator $C_2$ liegt die größere Spannung an.', ok: false, fb: 'Zwei klassische Fallen: $C_1 + C_2 = 8\\,\\mu\\text{F}$ gilt nur PARALLEL! Und in Reihe haben beide dieselbe Ladung $Q$, sodass aus $U = \\frac{Q}{C}$ am KLEINEREN $C_1$ mehr Spannung abfällt!' },
+            { text: '$C_{\\text{ges}} = 4\\,\\mu\\text{F}$, und beide bekommen exakt je $6\\,\\text{V}$.', ok: false, fb: 'Je $6\\,\\text{V}$ gilt nur, wenn beide Kondensatoren gleich groß sind ($C_1 = C_2$). Nutze $\\frac{1}{C_{\\text{ges}}} = \\frac{1}{2} + \\frac{1}{6} = \\frac{4}{6} \\Rightarrow C_{\\text{ges}} = 1{,}5\\,\\mu\\text{F}$!' }
           ]
         }
       ]

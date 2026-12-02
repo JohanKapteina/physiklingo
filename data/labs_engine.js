@@ -281,34 +281,36 @@ window.LABS_ENGINE = (() => {
     });
   }
 
-  // -------------------- LAB 2: PLATTENKONDENSATOR & RC-ENTLADUNG --------------------
+  // -------------------- LAB 2: PLATTENKONDENSATOR, SCHALTUNGEN & RC-ENTLADUNG --------------------
   function mountLabCap(root) {
     root.innerHTML = `
       <div class="lab-card">
         <div class="lab-head">
           <div>
-            <div class="kicker-sm">Live-Labor 2 · Q1 Elektrisches Feld</div>
-            <h3>⚡ Plattenkondensator (Batterie dran vs. abgetrennt) &amp; RC-Entladung</h3>
+            <div class="kicker-sm">Live-Labor 2 · Q1 Elektrisches Feld &amp; Schaltungen</div>
+            <h3>⚡ Plattenkondensator, Parallel- &amp; Reihenschaltung &amp; RC-Entladung</h3>
           </div>
           <div class="chip-row" id="cap-modes">
-            <button class="y-chip active" data-mode="conn">🔋 Batterie AN (U = const)</button>
-            <button class="y-chip" data-mode="iso">✂️ Abgetrennt (Q = const)</button>
-            <button class="y-chip" data-mode="rc">📉 Live RC-Entladung</button>
+            <button class="y-chip active" data-mode="conn">🔋 Batterie AN</button>
+            <button class="y-chip" data-mode="iso">✂️ Abgetrennt</button>
+            <button class="y-chip" data-mode="par">🔀 Parallel</button>
+            <button class="y-chip" data-mode="ser">⛓️ Reihe</button>
+            <button class="y-chip" data-mode="rc">📉 RC-Entladung</button>
           </div>
         </div>
         <div class="lab-grid">
           <div class="lab-canvas-wrap light"><canvas id="cvs-cap"></canvas></div>
           <div class="lab-controls">
             <div class="slider-block">
-              <div class="slider-label"><span>Plattenabstand d</span><span class="val" id="val-cap-d">5,0 mm</span></div>
+              <div class="slider-label"><span id="lbl-cap-1">Plattenabstand d</span><span class="val" id="val-cap-d">5,0 mm</span></div>
               <input type="range" class="yuno-slider" id="sld-cap-d" min="2.5" max="10" step="0.5" value="5"/>
             </div>
             <div class="slider-block">
-              <div class="slider-label"><span>Dielektrikum (ε_r)</span><span class="val" id="val-cap-er">Luft (ε_r = 1)</span></div>
+              <div class="slider-label"><span id="lbl-cap-2">Dielektrikum (ε_r)</span><span class="val" id="val-cap-er">Luft (ε_r = 1)</span></div>
               <input type="range" class="yuno-slider" id="sld-cap-er" min="1" max="3" step="1" value="1"/>
             </div>
             <div class="slider-block">
-              <div class="slider-label"><span>Widerstand R (für RC)</span><span class="val" id="val-cap-r">2,0 kΩ</span></div>
+              <div class="slider-label"><span id="lbl-cap-3">Widerstand R (für RC)</span><span class="val" id="val-cap-r">2,0 kΩ</span></div>
               <input type="range" class="yuno-slider" id="sld-cap-r" min="0.5" max="5.0" step="0.5" value="2.0"/>
             </div>
             <div class="live-readout" id="readout-cap"></div>
@@ -322,6 +324,9 @@ window.LABS_ENGINE = (() => {
     const sD = root.querySelector('#sld-cap-d');
     const sEr = root.querySelector('#sld-cap-er');
     const sR = root.querySelector('#sld-cap-r');
+    const lbl1 = root.querySelector('#lbl-cap-1');
+    const lbl2 = root.querySelector('#lbl-cap-2');
+    const lbl3 = root.querySelector('#lbl-cap-3');
     const readout = root.querySelector('#readout-cap');
     let mode = 'conn';
 
@@ -330,6 +335,15 @@ window.LABS_ENGINE = (() => {
       2: { val: 5, name: 'Glas (ε_r = 5)', fill: 'rgba(186,230,253,0.55)' },
       3: { val: 80, name: 'Finger/Wasser (ε_r = 80)', fill: 'rgba(59,130,246,0.28)' }
     };
+
+    function getCircuitParams() {
+      // Map the 3 sliders cleanly to C1 (1..8 µF), C2 (2..8 µF), U_ges (6..24 V)
+      const c1 = Math.round(((Number(sD.value) - 2.5) / 7.5) * 7 + 1); // 1..8 µF
+      const c2Map = { 1: 2, 2: 4, 3: 6 };
+      const c2 = c2Map[Number(sEr.value)] || 4; // 2, 4, 6 µF
+      const uGes = Math.round(Number(sR.value) * 6); // 3..30 V (default 12 V)
+      return { c1, c2, uGes };
+    }
 
     root.querySelectorAll('#cap-modes .y-chip').forEach(b => {
       b.addEventListener('click', () => {
@@ -340,6 +354,36 @@ window.LABS_ENGINE = (() => {
     });
 
     function updateText() {
+      if (mode === 'par' || mode === 'ser') {
+        const { c1, c2, uGes } = getCircuitParams();
+        lbl1.textContent = 'Kondensator C₁';
+        lbl2.textContent = 'Kondensator C₂';
+        lbl3.textContent = 'Gesamtspannung U_ges';
+        root.querySelector('#val-cap-d').textContent = `${c1} µF`;
+        root.querySelector('#val-cap-er').textContent = `${c2} µF`;
+        root.querySelector('#val-cap-r').textContent = `${uGes} V`;
+
+        if (mode === 'par') {
+          const cGes = c1 + c2;
+          const q1 = c1 * uGes;
+          const q2 = c2 * uGes;
+          const qGes = q1 + q2;
+          readout.innerHTML = `<strong>Parallelschaltung ($U_1 = U_2 = ${uGes}\\,\\text{V}$):</strong> $C_{\\text{ges}} = C_1 + C_2 = ${cGes}\\,\\mu\\text{F}$! Wie eine <strong>größere Plattenfläche $A_{\\text{ges}}$</strong>: Ladungen addieren sich ($Q_{\\text{ges}} = ${q1} + ${q2} = ${qGes}\\,\\mu\\text{C}$)!`;
+        } else {
+          const cGes = (c1 * c2) / (c1 + c2);
+          const qGes = cGes * uGes;
+          const u1 = qGes / c1;
+          const u2 = qGes / c2;
+          readout.innerHTML = `<strong>Reihenschaltung ($Q_1 = Q_2 = ${qGes.toFixed(1).replace('.', ',')}\\,\\mu\\text{C}$):</strong> $C_{\\text{ges}} = \\frac{C_1\\cdot C_2}{C_1+C_2} = ${cGes.toFixed(2).replace('.', ',')}\\,\\mu\\text{F}$ (kleiner als jeder Einzelkondensator!). Spannungen teilen sich umgekehrt auf: $U_1 = ${u1.toFixed(1).replace('.', ',')}\\,\\text{V}$, $U_2 = ${u2.toFixed(1).replace('.', ',')}\\,\\text{V}$ — am <strong>kleineren $C$</strong> liegt die <strong>größere Spannung</strong>!`;
+        }
+        if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
+        return;
+      }
+
+      lbl1.textContent = 'Plattenabstand d';
+      lbl2.textContent = 'Dielektrikum (ε_r)';
+      lbl3.textContent = 'Widerstand R (für RC)';
+
       const d = Number(sD.value);
       const er = erMap[Number(sEr.value)];
       const R = Number(sR.value);
@@ -353,12 +397,13 @@ window.LABS_ENGINE = (() => {
       root.querySelector('#val-cap-r').textContent = `${R.toFixed(1).replace('.', ',')} kΩ`;
 
       if (mode === 'conn') {
-        readout.innerHTML = `<strong>Batterie AN (U = 10 V fest):</strong> Kapazität <strong>C = ${cRel.toFixed(1).replace('.', ',')}×</strong> ⇒ Gespeicherte Ladung <strong>Q = ${qRel.toFixed(1).replace('.', ',')}×</strong>. ${er.val > 1 ? 'Das Dielektrikum polarisiert sich und zieht extra Ladung auf die Platten!' : 'Kleineres d zieht mehr Ladung an!'}`;
+        readout.innerHTML = `<strong>Batterie AN ($U = 10\\,\\text{V}$ fest):</strong> Kapazität <strong>$C = ${cRel.toFixed(1).replace('.', ',')}\\times$</strong> $\\Rightarrow$ Gespeicherte Ladung <strong>$Q = ${qRel.toFixed(1).replace('.', ',')}\\times$</strong>. ${er.val > 1 ? 'Das Dielektrikum polarisiert sich und zieht extra Ladung auf die Platten!' : 'Kleineres $d$ zieht mehr Ladung an!'}`;
       } else if (mode === 'iso') {
-        readout.innerHTML = `<strong>Abgetrennt (Q fest gefangen!):</strong> C = ${cRel.toFixed(1).replace('.', ',')}× ⇒ Spannung springt auf <strong>U = ${uRel.toFixed(2).replace('.', ',')} V</strong>! Ziehst du die Platten auseinander (d↑), leistest du Arbeit ⇒ U steigt!`;
+        readout.innerHTML = `<strong>Abgetrennt ($Q$ fest gefangen!):</strong> $C = ${cRel.toFixed(1).replace('.', ',')}\\times \\Rightarrow$ Spannung springt auf <strong>$U = ${uRel.toFixed(2).replace('.', ',')}\\,\\text{V}$</strong>! Ziehst du die Platten auseinander ($d\\uparrow$), leistest du Arbeit $\\Rightarrow U$ steigt!`;
       } else {
-        readout.innerHTML = `<strong>RC-Entladung:</strong> Zeitkonstante <strong>τ = R·C ≈ ${tau} s</strong>. Nach exakt einer Zeitkonstante τ sind noch <strong>36,8 %</strong> von U₀ übrig — größeres R oder C dehnt die Kurve!`;
+        readout.innerHTML = `<strong>RC-Entladung:</strong> Zeitkonstante <strong>$\\tau = R\\cdot C \\approx ${tau}\\,\\text{s}$</strong>. Nach exakt einer Zeitkonstante $\\tau$ sind noch <strong>$36{,}8\\,\\%$</strong> von $U_0$ übrig — größeres $R$ oder $C$ dehnt die Kurve!`;
       }
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
     }
     [sD, sEr, sR].forEach(el => el.addEventListener('input', updateText));
     updateText();
@@ -371,7 +416,130 @@ window.LABS_ENGINE = (() => {
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, 460, 265);
 
-      if (mode !== 'rc') {
+      if (mode === 'par') {
+        const { c1, c2, uGes } = getCircuitParams();
+        const cGes = c1 + c2;
+        const q1 = c1 * uGes, q2 = c2 * uGes;
+
+        // Battery on left
+        ctx.fillStyle = '#10B981'; ctx.fillRect(22, 95, 58, 46);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(`U = ${uGes} V`, 28, 122);
+
+        // Top & bottom parallel bus wires
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(51, 95); ctx.lineTo(51, 40); ctx.lineTo(355, 40);
+        ctx.moveTo(51, 141); ctx.lineTo(51, 198); ctx.lineTo(355, 198);
+        // Branch 1 (x = 185)
+        ctx.moveTo(185, 40); ctx.lineTo(185, 98);
+        ctx.moveTo(185, 134); ctx.lineTo(185, 198);
+        // Branch 2 (x = 355)
+        ctx.moveTo(355, 40); ctx.lineTo(355, 98);
+        ctx.moveTo(355, 134); ctx.lineTo(355, 198);
+        ctx.stroke();
+
+        // Junction dots
+        ctx.fillStyle = '#0F172A';
+        [[185, 40], [185, 198]].forEach(([jx, jy]) => {
+          ctx.beginPath(); ctx.arc(jx, jy, 4, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Capacitor 1 & 2 plates (plate width scales visually with C1/C2!)
+        const w1 = 24 + c1 * 5.5;
+        const w2 = 24 + c2 * 5.5;
+        [
+          { x: 185, w: w1, label: `C₁ = ${c1} µF`, q: q1, col: '#EF4444' },
+          { x: 355, w: w2, label: `C₂ = ${c2} µF`, q: q2, col: '#2563EB' }
+        ].forEach(cap => {
+          ctx.fillStyle = '#EF4444'; ctx.fillRect(cap.x - cap.w / 2, 98, cap.w, 8);
+          ctx.fillStyle = '#2563EB'; ctx.fillRect(cap.x - cap.w / 2, 126, cap.w, 8);
+          // Electric field arrows between plates
+          for (let k = -1; k <= 1; k++) {
+            drawArrow(ctx, cap.x + k * (cap.w * 0.28), 107, cap.x + k * (cap.w * 0.28), 125, 'rgba(0,113,227,0.65)', 1.5);
+          }
+          ctx.fillStyle = '#0F172A'; ctx.font = 'bold 11px sans-serif';
+          ctx.fillText(cap.label, cap.x - 28, 86);
+          ctx.fillStyle = '#047857'; ctx.font = 'bold 10.5px sans-serif';
+          ctx.fillText(`U = ${uGes} V · Q = ${cap.q} µC`, cap.x - 52, 154);
+        });
+
+        // Animated charge pulses splitting into BOTH branches
+        const p = (t * 0.65) % 1;
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath(); ctx.arc(51 + p * 134, 40, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(185 + p * 170, 40, 4, 0, Math.PI * 2); ctx.fill();
+
+        // Bottom summary banner
+        ctx.fillStyle = '#ECFDF5'; ctx.fillRect(14, 214, 432, 40);
+        ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1.5; ctx.strokeRect(14, 214, 432, 40);
+        ctx.fillStyle = '#065F46'; ctx.font = 'bold 11.5px -apple-system, sans-serif';
+        ctx.fillText(`Parallel = größere Gesamtfläche A ⇒ C_ges = C₁ + C₂ = ${cGes} µF`, 36, 231);
+        ctx.font = '600 10.5px -apple-system, sans-serif';
+        ctx.fillText(`Gleiche Spannung U₁ = U₂ = ${uGes} V  |  Ladung teilt sich: Q_ges = ${q1 + q2} µC`, 52, 247);
+      } else if (mode === 'ser') {
+        const { c1, c2, uGes } = getCircuitParams();
+        const cGes = (c1 * c2) / (c1 + c2);
+        const qGes = cGes * uGes;
+        const u1 = qGes / c1;
+        const u2 = qGes / c2;
+
+        // Battery on left
+        ctx.fillStyle = '#10B981'; ctx.fillRect(16, 86, 56, 46);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(`U = ${uGes} V`, 22, 113);
+
+        // Single series loop (wire meets plate centers at y = 82)!
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(44, 86); ctx.lineTo(44, 82); ctx.lineTo(160, 82); // to C1 left
+        ctx.moveTo(192, 82); ctx.lineTo(286, 82); // ISOLATED MIDDLE WIRE!
+        ctx.moveTo(318, 82); ctx.lineTo(422, 82); ctx.lineTo(422, 186); ctx.lineTo(44, 186); ctx.lineTo(44, 132);
+        ctx.stroke();
+
+        // Highlight the ISOLATED middle section (reason why Q1 = Q2!)
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+        ctx.fillRect(184, 18, 110, 124);
+        ctx.strokeRect(184, 18, 110, 124);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#B45309'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('Isolierte Mitte', 202, 33);
+        ctx.fillText('⇒ Influenz: Q₁ = Q₂!', 190, 136);
+
+        // Capacitor 1 (x = 160..192) & Capacitor 2 (x = 286..318)
+        const h1 = 36 + c1 * 4.5;
+        const h2 = 36 + c2 * 4.5;
+        [
+          { xl: 160, xr: 192, h: h1, label: `C₁ = ${c1} µF`, u: u1 },
+          { xl: 286, xr: 318, h: h2, label: `C₂ = ${c2} µF`, u: u2 }
+        ].forEach(cap => {
+          const yTop = 82 - cap.h / 2;
+          ctx.fillStyle = '#EF4444'; ctx.fillRect(cap.xl, yTop, 7, cap.h);
+          ctx.fillStyle = '#2563EB'; ctx.fillRect(cap.xr - 7, yTop, 7, cap.h);
+          ctx.fillStyle = '#0F172A'; ctx.font = 'bold 10.5px sans-serif';
+          ctx.fillText(cap.label, cap.xl - 6, yTop - 6);
+          ctx.fillStyle = '#E11D48'; ctx.font = 'bold 11px sans-serif';
+          ctx.fillText(`U = ${cap.u.toFixed(1).replace('.', ',')} V`, cap.xl - 8, yTop + cap.h + 15);
+        });
+
+        // Voltage split visual bar!
+        const barX = 94, barW = 310, barY = 152;
+        const wU1 = barW * (u1 / uGes);
+        ctx.fillStyle = '#EF4444'; ctx.fillRect(barX, barY, wU1, 14);
+        ctx.fillStyle = '#2563EB'; ctx.fillRect(barX + wU1, barY, barW - wU1, 14);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px sans-serif';
+        if (wU1 > 44) ctx.fillText(`U₁=${u1.toFixed(1).replace('.', ',')}V`, barX + 6, barY + 10.5);
+        if (barW - wU1 > 44) ctx.fillText(`U₂=${u2.toFixed(1).replace('.', ',')}V`, barX + wU1 + 6, barY + 10.5);
+
+        // Bottom summary banner
+        ctx.fillStyle = '#FFF1F2'; ctx.fillRect(14, 214, 432, 40);
+        ctx.strokeStyle = '#E11D48'; ctx.lineWidth = 1.5; ctx.strokeRect(14, 214, 432, 40);
+        ctx.fillStyle = '#9F1239'; ctx.font = 'bold 11.5px -apple-system, sans-serif';
+        ctx.fillText(`Reihe = größerer Abstand d ⇒ C_ges = ${cGes.toFixed(2).replace('.', ',')} µF (kleiner als C₁ & C₂!)`, 28, 231);
+        ctx.font = '600 10.5px -apple-system, sans-serif';
+        ctx.fillText(`Gleiche Ladung Q₁ = Q₂ = ${qGes.toFixed(1).replace('.', ',')} µC  |  Spannung teilt sich: U₁ + U₂ = ${uGes} V`, 40, 247);
+      } else if (mode !== 'rc') {
         const gap = d * 21;
         const xL = 230 - gap / 2;
         const xR = 230 + gap / 2;

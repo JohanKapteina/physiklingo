@@ -195,20 +195,38 @@ window.PHYSIK_FORMULAS = [
       },
       {
         id: 'f-cap-energy',
-        name: 'Kondensator-Energie & Schaltungen',
-        latex: String.raw`W = \frac{1}{2} C U^2 = \frac{Q^2}{2C} \quad\cdot\quad C_{\parallel} = C_1 + C_2 \quad\cdot\quad \frac{1}{C_{\text{Reihe}}} = \frac{1}{C_1} + \frac{1}{C_2}`,
-        when: 'Gespeicherte Feldenergie berechnen (z. B. Blitz, Defibrillator) oder mehrere Kondensatoren kombinieren',
-        tags: 'energie parallel reihe schaltung blitz defibrillator',
+        name: 'Kondensator-Energie im E-Feld',
+        latex: String.raw`W_{\text{el}} = \frac{1}{2} C \cdot U^2 = \frac{1}{2} Q \cdot U = \frac{Q^2}{2 \cdot C}`,
+        when: 'Gespeicherte Feldenergie berechnen (Blitz, Defibrillator, Kamerablitz, Zugarbeit beim Plattenauseinanderziehen)',
+        tags: 'energie feldenergie blitz defibrillator arbeit kondensator',
         vars: [
-          { s: '$W$', d: 'Gespeicherte elektrische Feldenergie $[\\text{J}]$' },
-          { s: '$C_\\parallel$', d: 'Parallelschaltung (wie größere Plattenfläche $\\Rightarrow C$ größer!)' },
-          { s: '$C_{\\text{Reihe}}$', d: 'Reihenschaltung (wie größerer Abstand $\\Rightarrow C$ kleiner!)' }
+          { s: '$W_{\\text{el}}$', d: 'Gespeicherte elektrische Energie $[\\text{J} = \\text{W}\\cdot\\text{s}]$' },
+          { s: 'Wahl der Form', d: 'Batterie AN ($U$ fest): $\\frac{1}{2}CU^2$ · Abgetrennt ($Q$ fest): $\\frac{Q^2}{2C}$!' }
         ],
         rearranged: [
-          String.raw`U = \sqrt{\frac{2 \cdot W}{C}}`,
-          String.raw`C_{\text{Reihe}} = \frac{C_1 \cdot C_2}{C_1 + C_2}`
+          String.raw`U = \sqrt{\frac{2 \cdot W_{\text{el}}}{C}}`,
+          String.raw`w_{\text{el}} = \frac{W_{\text{el}}}{V} = \frac{1}{2} \varepsilon_0 \varepsilon_r \cdot E^2`
         ],
-        pitfall: 'Bei Kondensatoren sind Parallel- und Reihenschaltung GENAU UMGEKEHRT zu Widerständen! Und beim Faktor $\\frac{1}{2}$ in $W = \\frac{1}{2}CU^2$ nicht vergessen (Dreiecksfläche im $U$-$Q$-Diagramm!).',
+        pitfall: 'Den Faktor $\\frac{1}{2}$ niemals vergessen! Er entsteht, weil die Spannung beim Laden linear von $0$ auf $U$ ansteigt (Dreiecksfläche unter der $U(Q)$-Geraden)!',
+        chapterId: 'sec-q1-cap'
+      },
+      {
+        id: 'f-cap-circuits',
+        name: 'Parallel- & Reihenschaltung (Kondensatoren vs. Widerstände)',
+        latex: String.raw`C_{\parallel} = C_1 + C_2 \quad\cdot\quad \frac{1}{C_{\text{Reihe}}} = \frac{1}{C_1} + \frac{1}{C_2} \qquad \Bigl(\text{Widerstand umgekehrt: } R_{\text{Reihe}} = R_1 + R_2\Bigr)`,
+        when: 'Mehrere Kondensatoren oder Widerstände zu $C_{\\text{ges}}$ / $R_{\\text{ges}}$ zusammenfassen und Teilspannungen / Teilladungen berechnen',
+        tags: 'parallel reihe schaltung gesamtkapazität widerstand spannungsteiler ladung gemischt',
+        vars: [
+          { s: 'Parallel ($C_\\parallel$)', d: '$U_1 = U_2 = U_{\\text{ges}}$ (gleich!), $Q_{\\text{ges}} = Q_1 + Q_2$, wie größere Fläche $A\\uparrow$' },
+          { s: 'Reihe ($C_{\\text{Reihe}}$)', d: '$Q_1 = Q_2 = Q_{\\text{ges}}$ (Influenz!), $U_{\\text{ges}} = U_1 + U_2$, wie größerer Abstand $d\\uparrow$' },
+          { s: 'Widerstände', d: 'Genau UMGEKEHRT: $R_{\\text{Reihe}} = R_1 + R_2$ ($I$ gleich), $\\frac{1}{R_\\parallel} = \\frac{1}{R_1} + \\frac{1}{R_2}$ ($U$ gleich)!' }
+        ],
+        rearranged: [
+          String.raw`C_{\text{Reihe}} = \frac{C_1 \cdot C_2}{C_1 + C_2} \quad (\text{nur für 2 Kondensatoren!})`,
+          String.raw`\frac{U_1}{U_2} = \frac{C_2}{C_1} \;\Longrightarrow\; U_1 = U_{\text{ges}} \cdot \frac{C_2}{C_1 + C_2}`,
+          String.raw`R_{\parallel} = \frac{R_1 \cdot R_2}{R_1 + R_2}`
+        ],
+        pitfall: 'DOPPEL-FALLE: 1) Nach $\\frac{1}{C_{\\text{ges}}} = \\frac{1}{C_1} + \\frac{1}{C_2}$ am Ende den KEHRWERT bilden nicht vergessen! 2) In Reihe bekommt der KLEINERE Kondensator die GRÖSSERE Teilspannung (umgekehrt zu Widerständen)!',
         chapterId: 'sec-q1-cap'
       },
       {
@@ -733,7 +751,7 @@ window.PHYSIK_REFERENCE_TOOLS = {
       title: 'Kondensator, Spule & Induktion',
       subtitle: 'RC-Kurve, Generator, Trafo, Schwingkreis',
       branches: [
-        { label: 'Kondensator / Finger / Entladung?', formulaIds: ['f-cap', 'f-cap-energy', 'f-rc'] },
+        { label: 'Kondensator / Parallel & Reihe / RC?', formulaIds: ['f-cap', 'f-cap-circuits', 'f-cap-energy', 'f-rc'] },
         { label: 'Spannung entsteht (Induktion)?', formulaIds: ['f-faraday', 'f-gen', 'f-feldspule'] },
         { label: 'Trafo / Reale Spule / Selbstinduktion?', formulaIds: ['f-trafo', 'f-selfind', 'f-impedance'] },
         { label: 'LC-Schwingkreis / S-Bahn-Sensor?', formulaIds: ['f-thomson', 'f-reactance', 'f-lc-energy'] }

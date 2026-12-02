@@ -67,6 +67,36 @@ window.FORMULA_CINEMAS = [
     ]
   },
   {
+    id: 'cinema-schaltung',
+    chapterId: 'sec-q1-cap',
+    kicker: '🎬 Formel-Kino 2b · Q1 Parallel- & Reihenschaltung',
+    title: 'Warum Kondensatoren sich GENAU UMGEKEHRT zu Widerständen addieren',
+    transferHint: 'Passt für: Kondensator-Netzwerke, gemischte Schaltungen, Spannungsaufteilung & Vergleich zu Widerständen.',
+    beats: [
+      {
+        label: '1 · Parallelschaltung (U gleich)',
+        latex: String.raw`\color{#38bdf8}{Q_{\text{ges}} = Q_1 + Q_2} \quad \Longrightarrow \quad C_{\text{ges}} \cdot \color{#fb7185}{\cancel{U}} = C_1 \cdot \color{#fb7185}{\cancel{U}} + C_2 \cdot \color{#fb7185}{\cancel{U}}`,
+        caption: '<strong>Parallelschaltung:</strong> Beide Kondensatoren hängen an derselben Spannung $U$ — die Ladungen addieren sich! Kürzt man $U$ weg, bleibt einfach $C_{\\parallel} = C_1 + C_2$ (wie größere Plattenfläche $A$!).'
+      },
+      {
+        label: '2 · Reihenschaltung (Q gleich!)',
+        latex: String.raw`\color{#fbbf24}{U_{\text{ges}} = U_1 + U_2} \quad \Longrightarrow \quad \frac{\color{#fb7185}{\cancel{Q}}}{C_{\text{ges}}} = \frac{\color{#fb7185}{\cancel{Q}}}{C_1} + \frac{\color{#fb7185}{\cancel{Q}}}{C_2}`,
+        caption: '<strong>Reihenschaltung:</strong> Wegen der isolierten Mitte trägt jeder Kondensator per Influenz <strong>dieselbe Ladung $Q$</strong>, während sich die Spannung aufteilt! Kürzt man $Q$ heraus, entstehen die Kehrwerte!'
+      },
+      {
+        label: '3 · Spannungs-Falle in Reihe',
+        latex: String.raw`\frac{1}{C_{\text{Reihe}}} = \frac{1}{C_1} + \frac{1}{C_2} \;\Longrightarrow\; C_{\text{Reihe}} = \frac{C_1 \cdot C_2}{C_1 + C_2} \qquad\text{und}\qquad \frac{U_1}{U_2} = \frac{C_2}{C_1}`,
+        caption: '<strong>Achtung Spannungsaufteilung!</strong> Weil $U = \\frac{Q}{C}$ gilt, fällt am <strong>KLEINEREN Kondensator die GRÖSSERE Spannung</strong> ab (umgekehrt proportional zu $C$!) — und $C_{\\text{ges}}$ ist immer kleiner als der kleinste Einzelkondensator!'
+      },
+      {
+        label: '4 · Direkter Vergleich: C vs. R!',
+        latex: String.raw`\color{#34d399}{C_{\parallel} = C_1 + C_2 \;,\;\; \frac{1}{C_{\text{Reihe}}} = \frac{1}{C_1} + \frac{1}{C_2}} \qquad \text{vs.} \qquad \color{#a78bfa}{R_{\text{Reihe}} = R_1 + R_2 \;,\;\; \frac{1}{R_{\parallel}} = \frac{1}{R_1} + \frac{1}{R_2}}`,
+        isResult: true,
+        caption: '<strong>Nie wieder verwechseln:</strong> Kondensator-Kapazitäten addieren sich <strong>PARALLEL</strong> (größere Fläche $A$), Widerstände addieren sich <strong>IN REIHE</strong> (längerer Draht)!'
+      }
+    ]
+  },
+  {
     id: 'cinema-parabel',
     chapterId: 'sec-q1-mag',
     kicker: '🎬 Formel-Kino 3 · Q1 Teilchen im Quer-E-Feld',

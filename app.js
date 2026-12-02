@@ -449,10 +449,10 @@
       <div class="hero-editorial">
         <span class="hero-badge">⚛️ Physik Leistungskurs · Q1, Q2 &amp; Q3</span>
         <h1>Systeme wirklich verstehen — statt Formeln stumpf auswendig lernen.</h1>
-        <p>In der Klausur liegt die Formelsammlung neben dir. Dieses interaktive Skript zeigt dir mit <strong>8 animierten Formel-Kinos</strong>, <strong>8 Echtzeit-Laboren</strong>, <strong>interaktiven Domino-Wirkungsketten</strong> und <strong>Transfer-Playbooks</strong>, wie Q1 (Felder &amp; Teilchen), Q2 (Induktion &amp; Schwingkreis) und Q3 (Wellen &amp; Optik) im Kern funktionieren — damit du sie mühelos auf jedes unbekannte Problem anwenden kannst.</p>
+        <p>In der Klausur liegt die Formelsammlung neben dir. Dieses interaktive Skript zeigt dir mit <strong>9 animierten Formel-Kinos</strong>, <strong>8 Echtzeit-Laboren</strong>, <strong>interaktiven Domino-Wirkungsketten</strong> und <strong>Transfer-Playbooks</strong>, wie Q1 (Felder &amp; Teilchen), Q2 (Induktion &amp; Schwingkreis) und Q3 (Wellen &amp; Optik) im Kern funktionieren — damit du sie mühelos auf jedes unbekannte Problem anwenden kannst.</p>
         <div class="hero-pillars">
           <div class="hero-pillar">
-            <strong>🎬 8 Formel-Kinos</strong>
+            <strong>🎬 9 Formel-Kinos</strong>
             <span>Schau live zu, wie sich Grundgesetze zusammensetzen, kürzen und verwandeln.</span>
           </div>
           <div class="hero-pillar">
@@ -530,7 +530,7 @@
     const hub = document.getElementById('cinemas-hub');
     hub.innerHTML = `
       <div style="margin-bottom:22px;">
-        <div class="kicker-sm" style="color:var(--apple-blue);">Alle 8 animierten Herleitungen auf einer Seite</div>
+        <div class="kicker-sm" style="color:var(--apple-blue);">Alle ${CINEMAS.length} animierten Herleitungen auf einer Seite</div>
         <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🎬 Formel-Kino (Q1, Q2 &amp; Q3)</h2>
         <p style="margin:0; color:var(--ink-secondary); max-width:720px;">Drücke bei jeder Herleitung einfach auf <strong>▶ Abspielen</strong> und beobachte Schritt für Schritt mit echten Bruchstrichen &amp; Wurzeln, welche Größen sich wegkürzen, was eingesetzt wird und welches Muster hinter jeder Formel steckt.</p>
       </div>
