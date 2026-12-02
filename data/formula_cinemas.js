@@ -1,4 +1,4 @@
-// ==================== 6 ANIMATED FORMULA-ASSEMBLY CINEMAS (Q1 & Q2) ====================
+// ==================== 6 ANIMATED FORMULA-ASSEMBLY CINEMAS (TRUE LATEX / KATEX!) ====================
 window.FORMULA_CINEMAS = [
   {
     id: 'cinema-grav',
@@ -8,60 +8,31 @@ window.FORMULA_CINEMAS = [
     transferHint: 'Passt für: Planeten, Monde, GPS-Satelliten, Exoplaneten (Kepler-90) & Weltraumteleskope (PLATO).',
     beats: [
       {
-        label: '1 · Zwei Ideen',
-        tokens: [
-          { t: 'F<sub>G</sub> = G · M·m / r²', c: 'hl-blue' },
-          { t: 'und', c: 'op' },
-          { t: 'F<sub>R</sub> = m · v² / r', c: 'hl-amber' }
-        ],
-        caption: '<strong>Der Startgedanke:</strong> Ein Planet oder Satellit bleibt nur auf einer Kreisbahn, weil die <strong>Gravitation F<sub>G</sub></strong> genau die Rolle der nötigen <strong>Radialkraft F<sub>R</sub></strong> übernimmt.'
+        label: '1 · Zwei Kräfte',
+        latex: String.raw`\color{#38bdf8}{F_G = G \cdot \frac{M \cdot m}{r^2}} \qquad \text{und} \qquad \color{#fbbf24}{F_R = m \cdot \frac{v^2}{r}}`,
+        caption: '<strong>Der Startgedanke:</strong> Ein Planet oder Satellit bleibt nur auf einer Kreisbahn, weil die <strong>Gravitationskraft $F_G$</strong> exakt die nötige <strong>Radialkraft $F_R$</strong> liefert.'
       },
       {
-        label: '2 · Gleichsetzen',
-        tokens: [
-          { t: 'G · M', c: 'hl-blue' },
-          { t: '·', c: 'op' },
-          { t: 'm', c: 'cancel' },
-          { t: '/', c: 'op' },
-          { t: 'r²', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: 'm', c: 'cancel' },
-          { t: '·', c: 'op' },
-          { t: 'v²', c: 'hl-amber' },
-          { t: '/', c: 'op' },
-          { t: 'r', c: 'hl-amber' }
-        ],
-        caption: '<strong>Aha-Moment!</strong> Die eigene Masse <strong>m</strong> des Satelliten/Planeten steht auf beiden Seiten — sie <strong>kürzt sich weg</strong>! Deshalb fliegen eine 400-Tonnen-Raumstation und ein einzelner Astronaut auf derselben Bahn exakt gleich schnell.'
+        label: '2 · Gleichsetzen & Kürzen',
+        latex: String.raw`G \cdot \frac{M \cdot \color{#fb7185}{\cancel{m}}}{r^{\color{#fb7185}{\cancel{2}}}} \;=\; \color{#fb7185}{\cancel{m}} \cdot \frac{v^2}{\color{#fb7185}{\cancel{r}}}`,
+        caption: '<strong>Aha-Moment!</strong> Die Masse $\\color{#e11d48}{m}$ des Satelliten/Planeten steht links und rechts im Zähler — sie <strong>kürzt sich komplett weg</strong>! Auch ein $r$ im Nenner fällt weg.'
       },
       {
-        label: '3 · Bahntempo v',
-        tokens: [
-          { t: 'v', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: '√( G · M / r )', c: 'hl-result' },
-          { t: '⇒', c: 'op' },
-          { t: 'v ~ 1 / √r', c: 'hl-green' }
-        ],
-        caption: '<strong>Kürze ein r und ziehe die Wurzel:</strong> Je weiter außen ein Körper kreist (größeres <strong>r</strong>), desto <strong>langsamer</strong> fliegt er! Genau deshalb blieb das Kepler-Teleskop hinter der Erde zurück.'
+        label: '3 · Bahngeschwindigkeit',
+        latex: String.raw`\color{#34d399}{v = \sqrt{\frac{G \cdot M}{r}}} \qquad \Longrightarrow \qquad v \propto \frac{1}{\sqrt{r}}`,
+        isResult: true,
+        caption: '<strong>Wurzel ziehen:</strong> Je größer der Bahnradius $r$ im Nenner unter der Wurzel ist, desto <strong>langsamer</strong> fliegt der Körper! Deshalb blieb das Kepler-Teleskop hinter der Erde zurück.'
       },
       {
         label: '4 · Umlaufzeit einsetzen',
-        tokens: [
-          { t: 'G · M / r', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: '( 2π · r / T )²', c: 'hl-violet' }
-        ],
-        caption: '<strong>Brücke zur Umlaufzeit T:</strong> Auf einem Kreis der Länge 2π·r braucht man die Zeit T, also gilt <strong>v = 2π·r / T</strong>. Eingesetzt in v² entsteht die Verbindung von Bahnradius und Jahreslänge!'
+        latex: String.raw`\frac{G \cdot M}{r} \;=\; \color{#a78bfa}{\left(\frac{2\pi \cdot r}{T}\right)^2} \;=\; \frac{4\pi^2 \cdot r^2}{T^2}`,
+        caption: '<strong>Brücke zur Umlaufzeit $T$:</strong> Ein ganzer Kreis hat den Umfang $2\\pi r$, also gilt $v = \\frac{2\\pi r}{T}$. Setzen wir das in $v^2$ ein, verbinden sich Radius und Umlaufzeit!'
       },
       {
-        label: '5 · 3. Kepler fertig!',
-        tokens: [
-          { t: 'r³ / T²', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: 'G · M / (4π²)', c: 'hl-result' },
-          { t: '= const.', c: 'hl-green' }
-        ],
-        caption: '<strong>Fertig zusammengesetzt!</strong> Rechts steht NUR noch die Masse <strong>M</strong> des Sterns — für ALLE Planeten desselben Sterns ist r³/T² gleich! So wiegst du aus einem einzigen Exoplaneten (z. B. Kepler-90d) sofort einen ganzen Stern.'
+        label: '5 · 3. Keplersches Gesetz',
+        latex: String.raw`\frac{r^3}{T^2} \;=\; \frac{G \cdot M}{4\pi^2} \;=\; \text{const.}`,
+        isResult: true,
+        caption: '<strong>Fertig!</strong> Auf der rechten Seite steht NUR noch die Sternmasse $M$ — für alle Planeten desselben Sterns ist $\\frac{r^3}{T^2}$ identisch. So wiegst du aus einem Planeten einen ganzen Stern!'
       }
     ]
   },
@@ -74,53 +45,24 @@ window.FORMULA_CINEMAS = [
     beats: [
       {
         label: '1 · Gebogene Kurve',
-        tokens: [
-          { t: 'U(t)', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: 'U₀', c: 'hl-amber' },
-          { t: '·', c: 'op' },
-          { t: 'e<sup>−t / (R·C)</sup>', c: 'hl-violet' }
-        ],
-        caption: '<strong>Das Problem im Labor:</strong> Beim Entladen fällt U(t) exponentiell ab. Mit bloßem Auge kann man an einer gekrümmten Kurve kaum prüfen, ob es wirklich eine e-Funktion ist — und R·C nicht genau ablesen.'
+        latex: String.raw`\color{#38bdf8}{U(t)} \;=\; \color{#fbbf24}{U_0} \cdot \color{#a78bfa}{e^{-\frac{t}{R \cdot C}}}`,
+        caption: '<strong>Das Problem im Labor:</strong> Beim Entladen fällt $U(t)$ exponentiell ab. An einer krummen Kurve lässt sich weder präzise prüfen, ob es eine $e$-Funktion ist, noch $R \\cdot C$ exakt ablesen.'
       },
       {
-        label: '2 · ln auf beide Seiten',
-        tokens: [
-          { t: 'ln(', c: 'hl-green' },
-          { t: 'U(t)', c: 'hl-blue' },
-          { t: ')', c: 'hl-green' },
-          { t: '=', c: 'op' },
-          { t: 'ln(', c: 'hl-green' },
-          { t: 'U₀ · e<sup>−t/(R·C)</sup>', c: 'hl-violet' },
-          { t: ')', c: 'hl-green' }
-        ],
-        caption: '<strong>Der Werkzeug-Trick:</strong> Der natürliche Logarithmus <strong>ln</strong> ist der exakte Gegenspieler der e-Funktion — wir wenden ihn auf beide Seiten an.'
+        label: '2 · ln anwenden',
+        latex: String.raw`\color{#34d399}{\ln}\!\bigl(\color{#38bdf8}{U(t)}\bigr) \;=\; \color{#34d399}{\ln}\!\left(\color{#fbbf24}{U_0} \cdot \color{#a78bfa}{e^{-\frac{t}{R \cdot C}}}\right)`,
+        caption: '<strong>Der Werkzeug-Trick:</strong> Der natürliche Logarithmus $\\ln$ ist der exakte Gegenspieler der $e$-Funktion — wir wenden ihn auf beide Seiten an.'
       },
       {
-        label: '3 · ln und e heben sich auf!',
-        tokens: [
-          { t: 'ln(U(t))', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: 'ln(U₀)', c: 'hl-amber' },
-          { t: '+', c: 'op' },
-          { t: 'ln( e', c: 'cancel' },
-          { t: '−t / (R·C)', c: 'hl-violet' },
-          { t: ')', c: 'cancel' }
-        ],
-        caption: '<strong>Magischer Schritt:</strong> Aus dem Produkt wird eine Summe (Logarithmusgesetz) — und <strong>ln</strong> und <strong>e</strong> löschen sich gegenseitig aus! Der Exponent fällt einfach nach unten.'
+        label: '3 · ln & e heben sich auf!',
+        latex: String.raw`\ln\!\bigl(U(t)\bigr) \;=\; \ln(U_0) \;+\; \color{#fb7185}{\cancel{\ln\bigl(e}}\color{#a78bfa}{^{-\frac{t}{R \cdot C}}}\color{#fb7185}{\cancel{\bigr)}}`,
+        caption: '<strong>Magischer Schritt:</strong> Aus dem Produkt wird eine Summe ($\\ln(a \\cdot b) = \\ln a + \\ln b$) — und $\\ln$ und $e$ löschen sich gegenseitig aus! Der Bruch im Exponenten fällt einfach nach unten.'
       },
       {
         label: '4 · Geradengleichung!',
-        tokens: [
-          { t: 'ln(U(t)) [y]', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: '−1/(R·C) [Steigung m]', c: 'hl-result' },
-          { t: '·', c: 'op' },
-          { t: 't [x]', c: 'hl-green' },
-          { t: '+', c: 'op' },
-          { t: 'ln(U₀) [b]', c: 'hl-amber' }
-        ],
-        caption: '<strong>Die berühmte Klausur-Falle entschärft!</strong> Trägst du ln(U) über t auf, entsteht eine GERADE mit Steigung <strong>m = −1 / (R·C)</strong> (NICHT −R·C!). Daraus folgt sofort <strong>C = −1 / (m · R)</strong>.'
+        latex: String.raw`\underbrace{\color{#38bdf8}{\ln\!\bigl(U(t)\bigr)}}_{y} \;=\; \underbrace{\color{#34d399}{-\frac{1}{R \cdot C}}}_{\text{Steigung } m} \cdot \underbrace{\color{#a78bfa}{t}}_{x} \;+\; \underbrace{\color{#fbbf24}{\ln(U_0)}}_{b}`,
+        isResult: true,
+        caption: '<strong>Die berühmte Klausur-Falle entschärft!</strong> Die Steigung der Geraden ist $m = -\\frac{1}{R \\cdot C}$ (NICHT $-R\\cdot C$!). Umgestellt erhältst du sofort $C = -\\frac{1}{m \\cdot R}$!'
       }
     ]
   },
@@ -133,48 +75,24 @@ window.FORMULA_CINEMAS = [
     beats: [
       {
         label: '1 · Tempo aus Kanone',
-        tokens: [
-          { t: 'e · U<sub>B</sub>', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: '½ · m · v₀²', c: 'hl-amber' },
-          { t: '⇒', c: 'op' },
-          { t: 'v₀² = 2·e·U<sub>B</sub> / m', c: 'hl-green' }
-        ],
-        caption: '<strong>Stufe 1 (Elektronenkanone):</strong> Die gesamte elektrische Energie e·U<sub>B</sub> wird zu Bewegungsenergie ½·m·v₀². Damit kennen wir v₀² beim Eintritt ins Querfeld.'
+        latex: String.raw`\color{#38bdf8}{e \cdot U_B} \;=\; \color{#fbbf24}{\frac{1}{2} \cdot m \cdot v_0^2} \quad \Longrightarrow \quad \color{#34d399}{v_0 = \sqrt{\frac{2 \cdot e \cdot U_B}{m}}}`,
+        caption: '<strong>Stufe 1 (Elektronenkanone):</strong> Die gesamte elektrische Energie $e \\cdot U_B$ wird zu Bewegungsenergie $\\frac{1}{2} m v_0^2$. Damit kennen wir das Eintrittstempo $v_0$!'
       },
       {
         label: '2 · x und y trennen',
-        tokens: [
-          { t: 'x = v₀ · t ⇒ t = x / v₀', c: 'hl-blue' },
-          { t: 'und', c: 'op' },
-          { t: 'y = ½ · a · t²', c: 'hl-violet' }
-        ],
-        caption: '<strong>Stufe 2 (Unabhängigkeitsprinzip):</strong> Waagerecht (x) wirkt KEINE Kraft → konstantes Tempo. Senkrecht (y) zieht das E-Feld mit konstanter Beschleunigung <strong>a = F/m = (e·U)/(m·d)</strong> → exakt wie ein waagerechter Wurf!'
+        latex: String.raw`\color{#38bdf8}{t = \frac{x}{v_0}} \qquad \text{und} \qquad \color{#a78bfa}{y = \frac{1}{2} \cdot a \cdot t^2 \quad \text{mit} \quad a = \frac{e \cdot U}{m \cdot d}}`,
+        caption: '<strong>Stufe 2 (Waagerechter Wurf):</strong> Waagerecht ($x$) konstantes Tempo ($x = v_0 t$), senkrecht ($y$) konstante elektrische Beschleunigung $a = \\frac{F_{\\text{el}}}{m} = \\frac{e \\cdot U}{m \\cdot d}$.'
       },
       {
         label: '3 · Einsetzen & Kürzen!',
-        tokens: [
-          { t: 'y =', c: 'op' },
-          { t: '½ ·', c: 'op' },
-          { t: 'e', c: 'cancel' },
-          { t: '· U / (', c: 'hl-violet' },
-          { t: 'm', c: 'cancel' },
-          { t: '· d ) · x² / ( 2 ·', c: 'hl-violet' },
-          { t: 'e', c: 'cancel' },
-          { t: '· U<sub>B</sub> /', c: 'hl-green' },
-          { t: 'm', c: 'cancel' },
-          { t: ')', c: 'op' }
-        ],
-        caption: '<strong>Wow-Moment!</strong> Setzen wir t = x/v₀ und v₀² ein, kürzen sich sowohl die Ladung <strong>e</strong> als auch die Masse <strong>m</strong> komplett heraus!'
+        latex: String.raw`y(x) \;=\; \frac{1}{2} \cdot \frac{\color{#fb7185}{\cancel{e}} \cdot U}{\color{#fb7185}{\cancel{m}} \cdot d} \cdot \frac{x^2}{\;\dfrac{2 \cdot \color{#fb7185}{\cancel{e}} \cdot U_B}{\color{#fb7185}{\cancel{m}}}\;}`,
+        caption: '<strong>Wow-Moment!</strong> Setzen wir $t = \\frac{x}{v_0}$ und $v_0^2 = \\frac{2 e U_B}{m}$ in $y$ ein, kürzen sich sowohl die Ladung $\\color{#e11d48}{e}$ als auch die Masse $\\color{#e11d48}{m}$ komplett heraus!'
       },
       {
         label: '4 · Parabelbahn fertig!',
-        tokens: [
-          { t: 'y(x)', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: '( U / (4 · d · U<sub>B</sub>) ) · x²', c: 'hl-result' }
-        ],
-        caption: '<strong>Fertig!</strong> Weil x im Quadrat steht (y ~ x²), ist die Bahn eine echte <strong>Parabel</strong>. Und: Ein größeres U lenkt stärker ab, eine höhere Kanonenspannung U<sub>B</sub> macht den Strahl „steifer“ (flachere Parabel)!'
+        latex: String.raw`y(x) \;=\; \frac{U}{4 \cdot d \cdot U_B} \cdot x^2`,
+        isResult: true,
+        caption: '<strong>Fertig!</strong> Wegen $y \\propto x^2$ ist die Bahn eine echte <strong>Parabel</strong>. Größeres $U$ lenkt stärker ab; größeres $U_B$ macht den Strahl schneller und „steifer“ (flachere Parabel)!'
       }
     ]
   },
@@ -187,47 +105,25 @@ window.FORMULA_CINEMAS = [
     beats: [
       {
         label: '1 · Kraft immer 90°',
-        tokens: [
-          { t: 'F<sub>L</sub> = q · v · B', c: 'hl-violet' },
-          { t: '=', c: 'op' },
-          { t: 'F<sub>R</sub> = m · v² / r', c: 'hl-amber' }
-        ],
-        caption: '<strong>Warum ein Kreis?</strong> Die Lorentzkraft steht IMMER senkrecht zur Flugrichtung v. Sie beschleunigt das Teilchen nicht, sondern biegt es ständig um die Kurve → reine Radialkraft F<sub>R</sub>!'
+        latex: String.raw`\color{#a78bfa}{F_L = q \cdot v \cdot B} \;=\; \color{#fbbf24}{F_R = \frac{m \cdot v^2}{r}}`,
+        caption: '<strong>Warum ein Kreis?</strong> Die Lorentzkraft $F_L$ steht IMMER im $90^\\circ$-Winkel zur Flugrichtung $v$. Sie ändert nicht das Tempo, sondern zwingt das Teilchen als Radialkraft $F_R$ auf einen Kreis!'
       },
       {
         label: '2 · Ein v kürzt sich!',
-        tokens: [
-          { t: 'q ·', c: 'hl-violet' },
-          { t: 'v', c: 'cancel' },
-          { t: '· B', c: 'hl-violet' },
-          { t: '=', c: 'op' },
-          { t: 'm · v', c: 'hl-amber' },
-          { t: '²', c: 'cancel' },
-          { t: '/ r', c: 'hl-amber' },
-          { t: '⇒', c: 'op' },
-          { t: 'r = m·v / (q·B)', c: 'hl-result' }
-        ],
-        caption: '<strong>Die Massenspektrometer-Formel!</strong> Sofort ablesbar: Schwereres Isotop (m↑) oder schnelleres Teilchen (v↑) ⇒ <strong>größerer Radius r</strong>. Stärkeres Magnetfeld (B↑) ⇒ <strong>engerer Radius r</strong>!'
+        latex: String.raw`q \cdot \color{#fb7185}{\cancel{v}} \cdot B \;=\; \frac{m \cdot v^{\color{#fb7185}{\cancel{2}}}}{r} \quad \Longrightarrow \quad \color{#34d399}{r = \frac{m \cdot v}{q \cdot B}}`,
+        isResult: true,
+        caption: '<strong>Die Massenspektrometer-Formel!</strong> Sofort ablesbar: Schwereres Isotop ($m\\uparrow$) oder schnelleres Ion ($v\\uparrow$) ⇒ <strong>größerer Radius $r$</strong>. Stärkeres $B$ im Nenner ⇒ <strong>engerer Kreis</strong>!'
       },
       {
-        label: '3 · Kanone einsetzen',
-        tokens: [
-          { t: 'r²', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: '(m² / (e²·B²))', c: 'hl-violet' },
-          { t: '·', c: 'op' },
-          { t: '(2·e·U<sub>B</sub> / m)', c: 'hl-green' }
-        ],
-        caption: '<strong>Für das Fadenstrahlrohr:</strong> Man kennt v oft nicht direkt, sondern nur die Beschleunigungsspannung U<sub>B</sub>. Also quadrieren wir r und setzen v² = 2·e·U<sub>B</sub>/m ein!'
+        label: '3 · Kanonen-Tempo einsetzen',
+        latex: String.raw`r^2 \;=\; \frac{m^{\color{#fb7185}{\cancel{2}}}}{e^{\color{#fb7185}{\cancel{2}}} \cdot B^2} \cdot \color{#38bdf8}{\frac{2 \cdot \color{#fb7185}{\cancel{e}} \cdot U_B}{\color{#fb7185}{\cancel{m}}}} \;=\; \frac{2 \cdot m \cdot U_B}{e \cdot B^2}`,
+        caption: '<strong>Für das Fadenstrahlrohr:</strong> Quadriere $r = \\frac{mv}{eB}$ und setze $v^2 = \\frac{2eU_B}{m}$ aus der Elektronenkanone ein — ein $e$ und ein $m$ kürzen sich sauber weg!'
       },
       {
         label: '4 · Spezifische Ladung e/m',
-        tokens: [
-          { t: 'e / m', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: '2 · U<sub>B</sub> / ( r² · B² )', c: 'hl-result' }
-        ],
-        caption: '<strong>Ein e und ein m kürzen sich weg!</strong> Mit drei einfach messbaren Größen (Spannung U<sub>B</sub>, Magnetfeld B und leuchtender Kreisradius r) bestimmst du die Masse eines Elektrons auf 10⁻³¹ kg genau!'
+        latex: String.raw`\frac{e}{m} \;=\; \frac{2 \cdot U_B}{r^2 \cdot B^2} \qquad \Longleftrightarrow \qquad m_e \;=\; \frac{e \cdot B^2 \cdot r^2}{2 \cdot U_B}`,
+        isResult: true,
+        caption: '<strong>Genial!</strong> Mit nur drei messbaren Laborgrößen ($U_B$, $B$ und leuchtender Kreisradius $r$) wiegst du ein einzelnes Elektron auf $10^{-31}\\,\\text{kg}$ genau!'
       }
     ]
   },
@@ -240,47 +136,24 @@ window.FORMULA_CINEMAS = [
     beats: [
       {
         label: '1 · Fluss durch Spule',
-        tokens: [
-          { t: 'Φ(t)', c: 'hl-blue' },
-          { t: '=', c: 'op' },
-          { t: 'B · A', c: 'hl-amber' },
-          { t: '·', c: 'op' },
-          { t: 'cos(ω · t)', c: 'hl-violet' }
-        ],
-        caption: '<strong>Drehung im Magnetfeld:</strong> Während die Spule sich mit Winkelgeschwindigkeit ω dreht, wechselt der Winkel φ = ω·t ständig. Bei φ = 0° (senkrecht zum Feld) ist cos(0°) = 1 → maximaler Fluss!'
+        latex: String.raw`\color{#38bdf8}{\Phi(t)} \;=\; \color{#fbbf24}{B \cdot A} \cdot \color{#a78bfa}{\cos(\omega \cdot t)}`,
+        caption: '<strong>Drehung im Magnetfeld:</strong> Während die Spule mit Winkelgeschwindigkeit $\\omega$ rotiert, ändert sich der Winkel $\\varphi = \\omega t$. Bei $\\varphi = 0^\\circ$ (senkrecht zum Feld) ist $\\cos(0^\\circ)=1$ ⇒ maximaler Fluss!'
       },
       {
-        label: '2 · Faraday greift zu',
-        tokens: [
-          { t: 'U<sub>ind</sub>(t)', c: 'hl-green' },
-          { t: '=', c: 'op' },
-          { t: '−N', c: 'hl-amber' },
-          { t: '·', c: 'op' },
-          { t: 'd/dt [ B·A·cos(ω·t) ]', c: 'hl-blue' }
-        ],
-        caption: '<strong>Induktion heißt Änderungsrate!</strong> Nicht der Fluss selbst, sondern wie SCHNELL sich Φ(t) ändert (die Ableitung nach der Zeit t), erzeugt die Spannung. Das Minus ist die Lenzsche Regel.'
+        label: '2 · Faradaysches Gesetz',
+        latex: String.raw`U_{\text{ind}}(t) \;=\; -N \cdot \color{#38bdf8}{\frac{\mathrm{d}\Phi}{\mathrm{d}t}} \;=\; -N \cdot \frac{\mathrm{d}}{\mathrm{d}t}\Bigl[B \cdot A \cdot \cos(\omega \cdot t)\Bigr]`,
+        caption: '<strong>Induktion = Änderungsrate!</strong> Nicht der Fluss selbst, sondern seine zeitliche Ableitung $\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$ erzeugt Spannung. Das Minuszeichen ist die Lenzsche Regel.'
       },
       {
-        label: '3 · Kettenregel & Vorzeichen!',
-        tokens: [
-          { t: 'U<sub>ind</sub>(t) =', c: 'op' },
-          { t: '−', c: 'cancel' },
-          { t: 'N · B · A · (', c: 'hl-amber' },
-          { t: '−', c: 'cancel' },
-          { t: 'ω · sin(ω·t) )', c: 'hl-violet' }
-        ],
-        caption: '<strong>Ableitung von cos(ω·t):</strong> Wird zu −ω·sin(ω·t). Der Faktor <strong>ω</strong> springt nach außen (Kettenregel!) — und <strong>Minus mal Minus wird Plus</strong>!'
+        label: '3 · Kettenregel & Vorzeichen',
+        latex: String.raw`U_{\text{ind}}(t) \;=\; \color{#fb7185}{\cancel{-}}\, N \cdot B \cdot A \cdot \Bigl(\color{#fb7185}{\cancel{-}}\, \color{#34d399}{\omega} \cdot \sin(\omega \cdot t)\Bigr)`,
+        caption: '<strong>Ableitung von $\\cos(\\omega t)$:</strong> Ergibt $-\\omega \\cdot \\sin(\\omega t)$. Die Winkelgeschwindigkeit $\\color{#059669}{\\omega}$ springt nach außen — und <strong>Minus mal Minus wird Plus</strong>!'
       },
       {
         label: '4 · Generator-Gleichung!',
-        tokens: [
-          { t: 'U<sub>ind</sub>(t)', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: 'N · ω · A · B', c: 'hl-amber' },
-          { t: '·', c: 'op' },
-          { t: 'sin(ω · t)', c: 'hl-result' }
-        ],
-        caption: '<strong>Zwei riesige System-Folgen:</strong> 1) Weil Φ ein Kosinus und U<sub>ind</sub> ein Sinus ist, ist <strong>U<sub>ind</sub> maximal, wenn Φ = 0 ist</strong>! 2) Drehst du doppelt so schnell (ω · 2), verdoppelt sich die Scheitelspannung U<sub>max</sub> = N·ω·A·B!'
+        latex: String.raw`U_{\text{ind}}(t) \;=\; \underbrace{\color{#fbbf24}{N \cdot \omega \cdot A \cdot B}}_{U_{\max}} \cdot \color{#34d399}{\sin(\omega \cdot t)}`,
+        isResult: true,
+        caption: '<strong>Zwei riesige System-Folgen:</strong> 1) $\\Phi$ ist Kosinus, $U_{\\text{ind}}$ ist Sinus ⇒ <strong>$U_{\\text{ind}}$ ist maximal, wenn $\\Phi = 0$ ist!</strong> 2) Doppelte Drehzahl $\\omega$ verdoppelt Frequenz UND Scheitelspannung $U_{\\max}$!'
       }
     ]
   },
@@ -289,43 +162,28 @@ window.FORMULA_CINEMAS = [
     chapterId: 'sec-q2-lc',
     kicker: '🎬 Formel-Kino 6 · Q2 Elektromagnetischer Schwingkreis',
     title: 'Wie aus Spule & Kondensator die Thomsonsche Schwingungsgleichung entsteht',
-    transferHint: 'Passt für: S-Bahn-Sensortaster (Abi B), Radio-Empfänger, Metalldetektor (Verstimmung) & RFID-Chip.',
+    transferHint: 'Passt für: S-Bahn-Sensortaster (Abi B), Radio-Empfänger, Metalldetektor (Verstimmung) & Ampelschleife.',
     beats: [
       {
         label: '1 · Zwei Gegenspieler',
-        tokens: [
-          { t: 'Spule: X<sub>L</sub> = 2π·f·L', c: 'hl-violet' },
-          { t: 'vs.', c: 'op' },
-          { t: 'Kondensator: X<sub>C</sub> = 1 / (2π·f·C)', c: 'hl-blue' }
-        ],
-        caption: '<strong>Gegensätzliches Verhalten bei Wechselstrom:</strong> Eine Spule bremst HOHE Frequenzen (X<sub>L</sub> ↑), ein Kondensator bremst NIEDRIGE Frequenzen (X<sub>C</sub> ↓). Beide wirken exakt gegenphasig!'
+        latex: String.raw`\color{#a78bfa}{X_L = 2\pi \cdot f \cdot L} \qquad \text{vs.} \qquad \color{#38bdf8}{X_C = \frac{1}{2\pi \cdot f \cdot C}}`,
+        caption: '<strong>Gegensätzliches Verhalten bei Wechselstrom:</strong> Die Spule sperrt HOHE Frequenzen ($X_L \\uparrow$), der Kondensator sperrt NIEDRIGE Frequenzen ($X_C \\downarrow$).'
       },
       {
         label: '2 · Resonanz-Schnittpunkt',
-        tokens: [
-          { t: '2π · f₀ · L', c: 'hl-violet' },
-          { t: '=', c: 'op' },
-          { t: '1 / ( 2π · f₀ · C )', c: 'hl-blue' }
-        ],
-        caption: '<strong>Genau bei der Eigenfrequenz f₀</strong> sind beide Blindwiderstände gleich groß und heben sich gegenseitig auf — der Strom im Schwingkreis schaukelt sich maximal auf (Resonanz)!'
+        latex: String.raw`\color{#a78bfa}{2\pi \cdot f_0 \cdot L} \;=\; \color{#38bdf8}{\frac{1}{2\pi \cdot f_0 \cdot C}}`,
+        caption: '<strong>Genau bei der Eigenfrequenz $f_0$</strong> sind beide Blindwiderstände gleich groß ($X_L = X_C$) und heben sich gegenphasig auf — der Strom wird maximal!'
       },
       {
         label: '3 · Nach f₀² umstellen',
-        tokens: [
-          { t: '( 2π · f₀ )²', c: 'hl-amber' },
-          { t: '=', c: 'op' },
-          { t: '1 / ( L · C )', c: 'hl-green' }
-        ],
-        caption: '<strong>Einfach über Kreuz:</strong> 2π·f₀ wandert nach links (wird zum Quadrat), und L wandert in den Nenner nach rechts.'
+        latex: String.raw`\left(2\pi \cdot f_0\right)^2 \;=\; \frac{1}{L \cdot C} \qquad \Longrightarrow \qquad f_0^2 \;=\; \frac{1}{4\pi^2 \cdot L \cdot C}`,
+        caption: '<strong>Über Kreuz umstellen:</strong> $2\\pi f_0$ wandert nach links (wird zum Quadrat), und $L$ wandert in den Nenner nach rechts.'
       },
       {
         label: '4 · Thomsonsche Gleichung!',
-        tokens: [
-          { t: 'f₀', c: 'hl-result' },
-          { t: '=', c: 'op' },
-          { t: '1 / ( 2π · √(L · C) )', c: 'hl-result' }
-        ],
-        caption: '<strong>Wurzel ziehen — fertig!</strong> Sofort ablesbar für JEDES neue Gerät: Erhöht ein Finger (S-Bahn-Taster) C ⇒ Nenner größer ⇒ <strong>f₀ sinkt</strong>! Verringert ein Metallstück L (Metalldetektor) ⇒ Nenner kleiner ⇒ <strong>f₀ steigt</strong>!'
+        latex: String.raw`f_0 \;=\; \frac{1}{2\pi \cdot \sqrt{L \cdot C}} \qquad \Longleftrightarrow \qquad T \;=\; 2\pi \cdot \sqrt{L \cdot C}`,
+        isResult: true,
+        caption: '<strong>Wurzel ziehen — fertig!</strong> Direkt ablesbar für jedes Gerät: Finger am S-Bahn-Taster ⇒ $C\\uparrow$ im Nenner ⇒ <strong>$f_0$ sinkt</strong>! Metallstück senkt $L$ ⇒ <strong>$f_0$ steigt</strong>!'
       }
     ]
   }

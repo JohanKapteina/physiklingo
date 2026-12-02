@@ -6,17 +6,17 @@ window.PHYSIK_KLAUSUR = {
       id: 'exam_A',
       code: 'Aufgabenstellung A (Q1 · Gravitation)',
       title: 'Entdeckung von Exoplaneten — Kepler-90 & PLATO',
-      subtitle: 'Original-Format Berlin LK 2020: Gravitationsfeld, Transitmethode, 3. Kepler & Lagrange-Punkt L₂',
+      subtitle: 'Original-Format Berlin LK 2020: Gravitationsfeld, Transitmethode, 3. Kepler & Lagrange-Punkt $L_2$',
       totalBE: 50,
       topics: ['Q1: Gravitation', '3. Kepler', 'Transitmethode', 'Lagrange-Punkt PLATO'],
       materials: [
         {
           title: 'Material 1: Planetensystem Kepler-90 (Transitmethode)',
-          body: 'Der Stern Kepler-90 hat einen Radius r<sub>Stern</sub> = 835 000 km. Beim Transit des Exoplaneten Kepler-90h sinkt die relative Strahlungsintensität S/S₀ von 1,0000 auf 0,9925 (also ΔS/S₀ = 0,0075). Es gilt ΔS/S₀ = r<sub>Planet</sub>² / r<sub>Stern</sub>². Planetendaten: Kepler-90d (r = 48,0·10⁶ km, T = 60,0 d, v = 58,2 km/s), Kepler-90f (r = 72,0·10⁶ km, T = 120,9 d).'
+          body: 'Der Stern Kepler-90 hat einen Radius $r_{\\text{Stern}} = 835\\,000\\,\\text{km}$. Beim Transit des Exoplaneten Kepler-90h sinkt die relative Strahlungsintensität $\\frac{S}{S_0}$ von $1{,}0000$ auf $0{,}9925$ (also $\\frac{\\Delta S}{S_0} = 0{,}0075$). Es gilt $\\frac{\\Delta S}{S_0} = \\frac{r_{\\text{Planet}}^2}{r_{\\text{Stern}}^2}$. Planetendaten: Kepler-90d ($r = 48{,}0 \\cdot 10^6\\,\\text{km}$, $T = 60{,}0\\,\\text{d}$, $v = 58{,}2\\,\\frac{\\text{km}}{\\text{s}}$), Kepler-90f ($r = 72{,}0 \\cdot 10^6\\,\\text{km}$, $T = 120{,}9\\,\\text{d}$).'
         },
         {
-          title: 'Material 2: Weltraumteleskop PLATO am Lagrange-Punkt L₂',
-          body: 'PLATO (Masse m = 2150 kg) umkreist die Sonne im Punkt L₂ genau hinter der Erde auf der Verbindungsgeraden Sonne–Erde. Abstand Erde–L₂: 1,5·10⁶ km; mittlerer Abstand Sonne–Erde: 149,6·10⁶ km (also Sonne–L₂ = 151,1·10⁶ km). Massen: M<sub>Sonne</sub> = 1,99·10³⁰ kg, M<sub>Erde</sub> = 5,97·10²⁴ kg.'
+          title: 'Material 2: Weltraumteleskop PLATO am Lagrange-Punkt $L_2$',
+          body: 'PLATO (Masse $m = 2150\\,\\text{kg}$) umkreist die Sonne im Punkt $L_2$ genau hinter der Erde auf der Verbindungsgeraden Sonne–Erde. Abstand Erde–$L_2$: $1{,}5 \\cdot 10^6\\,\\text{km}$; mittlerer Abstand Sonne–Erde: $149{,}6 \\cdot 10^6\\,\\text{km}$ (also Sonne–$L_2 = 151{,}1 \\cdot 10^6\\,\\text{km}$). Massen: $M_{\\text{Sonne}} = 1{,}99 \\cdot 10^{30}\\,\\text{kg}$, $M_{\\text{Erde}} = 5{,}97 \\cdot 10^{24}\\,\\text{kg}$.'
         }
       ],
       subtasks: [
@@ -24,39 +24,39 @@ window.PHYSIK_KLAUSUR = {
           id: 'exA_1',
           num: '1.',
           be: 8,
-          prompt: 'Erkläre anschaulich (Systemverständnis!), warum der Abstand zwischen dem Weltraumteleskop Kepler (Bahnradius 150,1 Mio. km) und der Erde (149,6 Mio. km) im Laufe der Jahre immer weiter anwuchs.',
-          solution: 'Da Kepler auf einer etwas größeren Umlaufbahn um die Sonne läuft (r<sub>Kepler</sub> > r<sub>Erde</sub>), ist nach dem 3. Keplerschen Gesetz seine Umlaufzeit T größer bzw. nach v = √(GM/r) ~ 1/√r seine Bahngeschwindigkeit kleiner als die der Erde. Deshalb „überholt“ die Erde das Teleskop langsam und der Abstand wächst stetig an.'
+          prompt: 'Erkläre anschaulich (Systemverständnis!), warum der Abstand zwischen dem Weltraumteleskop Kepler (Bahnradius $150{,}1\\,\\text{Mio. km}$) und der Erde ($149{,}6\\,\\text{Mio. km}$) im Laufe der Jahre immer weiter anwuchs.',
+          solution: 'Da Kepler auf einer etwas größeren Umlaufbahn um die Sonne läuft ($r_{\\text{Kepler}} > r_{\\text{Erde}}$), ist nach dem 3. Keplerschen Gesetz seine Umlaufzeit $T$ größer bzw. nach $v = \\sqrt{\\frac{G \\cdot M}{r}} \\propto \\frac{1}{\\sqrt{r}}$ seine Bahngeschwindigkeit kleiner als die der Erde. Deshalb „überholt“ die Erde das Teleskop langsam und der Abstand wächst stetig an.'
         },
         {
           id: 'exA_2',
           num: '2.',
           be: 10,
-          prompt: 'Begründe den Verlauf der Helligkeitskurve (Transitmethode) und bestätige durch Rechnung den Radius r<sub>Planet</sub> von Kepler-90h (in km) sowie die Bahngeschwindigkeit v von Kepler-90f (in km/s).',
+          prompt: 'Begründe den Verlauf der Helligkeitskurve (Transitmethode) und bestätige durch Rechnung den Radius $r_{\\text{Planet}}$ von Kepler-90h (in $\\text{km}$) sowie die Bahngeschwindigkeit $v$ von Kepler-90f (in $\\frac{\\text{km}}{\\text{s}}$).',
           numericCheck: { label: 'Bahngeschwindigkeit Kepler-90f', unit: 'km/s', answer: 43.3, tolerance: 1.0 },
-          solution: '1) Transit: Wenn der Planet vor den Stern wandert, verdeckt er die Kreisfläche π·r<sub>P</sub>² der Sternscheibe π·r<sub>S</sub>² ⇒ konstantes Minimum während des vollen Durchgangs.<br>2) r<sub>Planet</sub> = 835 000 km · √0,0075 ≈ 72 313 km.<br>3) Kepler-90f: T = 120,9 · 86 400 s = 1,0446·10⁷ s ⇒ v = 2π · 72,0·10⁶ km / (1,0446·10⁷ s) ≈ 43,3 km/s.'
+          solution: '1) Transit: Wenn der Planet vor den Stern wandert, verdeckt er die Kreisfläche $\\pi r_P^2$ der Sternscheibe $\\pi r_S^2 \\Rightarrow$ konstantes Minimum während des vollen Durchgangs.<br>2) $r_{\\text{Planet}} = r_{\\text{Stern}} \\cdot \\sqrt{\\frac{\\Delta S}{S_0}} = 835\\,000\\,\\text{km} \\cdot \\sqrt{0{,}0075} \\approx 72\\,313\\,\\text{km}$.<br>3) Kepler-90f: $T = 120{,}9 \\cdot 86\\,400\\,\\text{s} = 1{,}0446 \\cdot 10^7\\,\\text{s} \\Rightarrow v = \\frac{2\\pi \\cdot r}{T} = \\frac{2\\pi \\cdot 72{,}0 \\cdot 10^6\\,\\text{km}}{1{,}0446 \\cdot 10^7\\,\\text{s}} \\approx 43{,}3\\,\\frac{\\text{km}}{\\text{s}}$.'
         },
         {
           id: 'exA_3',
           num: '3.',
           be: 10,
-          prompt: 'Zeige durch Herleitung aus dem 3. Keplerschen Gesetz (oder F<sub>G</sub> = F<sub>R</sub>), dass auf Kreisbahnen v ~ 1/√r gilt, und berechne die Masse M des Sterns Kepler-90 aus Kepler-90d (r = 4,80·10¹⁰ m, T = 5,184·10⁶ s) in 10³⁰ kg.',
+          prompt: 'Zeige durch Herleitung aus dem 3. Keplerschen Gesetz (oder $F_G = F_R$), dass auf Kreisbahnen $v \\propto \\frac{1}{\\sqrt{r}}$ gilt, und berechne die Masse $M$ des Sterns Kepler-90 aus Kepler-90d ($r = 4{,}80 \\cdot 10^{10}\\,\\text{m}$, $T = 5{,}184 \\cdot 10^6\\,\\text{s}$) in $10^{30}\\,\\text{kg}$.',
           numericCheck: { label: 'Sternmasse M (Kepler-90)', unit: '· 10³⁰ kg', answer: 2.43, tolerance: 0.12 },
-          solution: '1) Aus F<sub>G</sub> = F<sub>R</sub> folgt G·M·m/r² = m·v²/r ⇒ v = √(G·M / r) ~ 1/√r.<br>2) Masse: M = 4π²·r³ / (G·T²) = 4π² · (4,80·10¹⁰ m)³ / (6,674·10⁻¹¹ · (5,184·10⁶ s)²) ≈ 2,43 · 10³⁰ kg (ca. 1,22 Sonnenmassen).'
+          solution: '1) Aus $F_G = F_R$ folgt $G \\cdot \\frac{M \\cdot m}{r^2} = m \\cdot \\frac{v^2}{r} \\Rightarrow v = \\sqrt{\\frac{G \\cdot M}{r}} \\propto \\frac{1}{\\sqrt{r}}$.<br>2) Masse: $M = \\frac{4\\pi^2 \\cdot r^3}{G \\cdot T^2} = \\frac{4\\pi^2 \\cdot (4{,}80 \\cdot 10^{10}\\,\\text{m})^3}{6{,}674 \\cdot 10^{-11} \\cdot (5{,}184 \\cdot 10^6\\,\\text{s})^2} \\approx 2{,}43 \\cdot 10^{30}\\,\\text{kg}$ (ca. $1{,}22$ Sonnenmassen).'
         },
         {
           id: 'exA_4',
           num: '4.',
           be: 12,
-          prompt: 'Berechne für das Weltraumteleskop PLATO im Punkt L₂ die Gravitationskraft der Sonne F<sub>Sonne</sub> und die der Erde F<sub>Erde</sub> (in N) und gib die gesamte nach innen wirkende Kraft F<sub>ges</sub> in N an.',
+          prompt: 'Berechne für das Weltraumteleskop PLATO im Punkt $L_2$ die Gravitationskraft der Sonne $F_{\\text{Sonne}}$ und die der Erde $F_{\\text{Erde}}$ (in $\\text{N}$) und gib die gesamte nach innen wirkende Kraft $F_{\\text{ges}}$ in $\\text{N}$ an.',
           numericCheck: { label: 'Gesamtkraft F_ges auf PLATO', unit: 'N', answer: 12.88, tolerance: 0.25 },
-          solution: 'Beide Kräfte zeigen vom Punkt L₂ Richtung Sonne (addieren sich!):<br>• F<sub>Sonne</sub> = G·M<sub>S</sub>·m / r<sub>S-L</sub>² = 6,674·10⁻¹¹ · 1,99·10³⁰ · 2150 / (1,511·10¹¹)² ≈ 12,50 N.<br>• F<sub>Erde</sub> = G·M<sub>E</sub>·m / r<sub>E-L</sub>² = 6,674·10⁻¹¹ · 5,97·10²⁴ · 2150 / (1,5·10⁹)² ≈ 0,381 N.<br>• F<sub>ges</sub> = 12,50 N + 0,38 N = 12,88 N!'
+          solution: 'Beide Kräfte zeigen vom Punkt $L_2$ Richtung Sonne (addieren sich!):<br>• $F_{\\text{Sonne}} = G \\cdot \\frac{M_S \\cdot m}{r_{S\\text{-}L}^2} = 6{,}674 \\cdot 10^{-11} \\cdot \\frac{1{,}99 \\cdot 10^{30} \\cdot 2150}{(1{,}511 \\cdot 10^{11})^2} \\approx 12{,}51\\,\\text{N}$.<br>• $F_{\\text{Erde}} = G \\cdot \\frac{M_E \\cdot m}{r_{E\\text{-}L}^2} = 6{,}674 \\cdot 10^{-11} \\cdot \\frac{5{,}97 \\cdot 10^{24} \\cdot 2150}{(1{,}5 \\cdot 10^9)^2} \\approx 0{,}381\\,\\text{N}$.<br>• $F_{\\text{ges}} = 12{,}51\\,\\text{N} + 0{,}38\\,\\text{N} = 12{,}89\\,\\text{N}$!'
         },
         {
           id: 'exA_5',
           num: '5.',
           be: 10,
-          prompt: 'Erkläre mithilfe von Aufgabe 4, warum PLATO trotz größerem Sonnenabstand genau dieselbe Umlaufzeit (365 Tage) wie die Erde hat und immer im Erdschatten bleibt!',
-          solution: 'Normalerweise würde ein Körper weiter außen (151,1 Mio. km) langsamer laufen und länger als 1 Jahr brauchen. Weil aber die Gravitationskraft der Erde (+0,38 N) zusätzlich in dieselbe Richtung wie die Sonne zieht, wird die Radialkraft F<sub>R</sub> = F<sub>Sonne</sub> + F<sub>Erde</sub> = 12,88 N genau so stark erhöht, dass T = 2π·√(m·r<sub>S-L</sub> / F<sub>ges</sub>) ≈ 365 Tage beträgt!'
+          prompt: 'Erkläre mithilfe von Aufgabe 4, warum PLATO trotz größerem Sonnenabstand genau dieselbe Umlaufzeit ($365\\,\\text{Tage}$) wie die Erde hat und immer im Erdschatten bleibt!',
+          solution: 'Normalerweise würde ein Körper weiter außen ($151{,}1\\,\\text{Mio. km}$) langsamer laufen und länger als 1 Jahr brauchen. Weil aber die Gravitationskraft der Erde ($+0{,}38\\,\\text{N}$) zusätzlich in dieselbe Richtung wie die Sonne zieht, wird die Radialkraft $F_R = F_{\\text{Sonne}} + F_{\\text{Erde}} = 12{,}89\\,\\text{N}$ genau so stark erhöht, dass $T = 2\\pi \\cdot \\sqrt{\\frac{m \\cdot r_{S\\text{-}L}}{F_{\\text{ges}}}} \\approx 365\\,\\text{Tage}$ beträgt!'
         }
       ]
     },
@@ -70,11 +70,11 @@ window.PHYSIK_KLAUSUR = {
       materials: [
         {
           title: 'Material 1: Kapazitiver Sensortaster der Berliner S-Bahn',
-          body: 'Der Öffnungstaster enthält einen Plattenkondensator, dessen E-Feld in den Raum vor dem Taster reicht. Nähert sich ein Finger (überwiegend Wasser, ε<sub>r</sub> ≈ 80), ändert sich die Kapazität C. Der Kondensator bildet mit einer Spule (L = 35 mH) einen Schwingkreis, der von einer Erregerspule bei seiner Resonanzfrequenz f₀ angeregt wird. Im Grundzustand gilt C = 1,0 µF.'
+          body: 'Der Öffnungstaster enthält einen Plattenkondensator, dessen E-Feld in den Raum vor dem Taster reicht. Nähert sich ein Finger (überwiegend Wasser, $\\varepsilon_r \\approx 80$), ändert sich die Kapazität $C$. Der Kondensator bildet mit einer Spule ($L = 35\\,\\text{mH}$) einen Schwingkreis, der von einer Erregerspule bei seiner Resonanzfrequenz $f_0$ angeregt wird. Im Grundzustand gilt $C = 1{,}0\\,\\mu\\text{F}$.'
         },
         {
           title: 'Material 2: Induktion in Feldspule & Transformator',
-          body: 'In einer langen Feldspule (N₁ = 16 000, l₁ = 50 cm) befindet sich eine Induktionsspule (N₂ = 1000, A₂ = 28 cm²). Der Strom I₁ in der Feldspule wird in Δt = 2,5 s linear um ΔI₁ = 100 mA geändert. Zudem wird ein Transformator mit N<sub>p</sub> = 500, N<sub>s</sub> = 1000 an U<sub>p</sub> = 24 V Wechselspannung betrieben.'
+          body: 'In einer langen Feldspule ($N_1 = 16\\,000$, $l_1 = 50\\,\\text{cm}$) befindet sich eine Induktionsspule ($N_2 = 1000$, $A_2 = 28\\,\\text{cm}^2$). Der Strom $I_1$ in der Feldspule wird in $\\Delta t = 2{,}5\\,\\text{s}$ linear um $\\Delta I_1 = 100\\,\\text{mA}$ geändert. Zudem wird ein Transformator mit $N_p = 500$, $N_s = 1000$ an $U_p = 24\\,\\text{V}$ Wechselspannung betrieben.'
         }
       ],
       subtasks: [
@@ -82,38 +82,38 @@ window.PHYSIK_KLAUSUR = {
           id: 'exB_1',
           num: '1.',
           be: 10,
-          prompt: 'Nenne zwei konstruktive Möglichkeiten, die Kapazität C eines Plattenkondensators zu vergrößern, und erläutere detailliert die Änderung von C bei Annäherung eines Fingers an den Sensortaster.',
-          solution: '1) Aus C = ε₀·ε<sub>r</sub>·A / d: Plattenfläche A vergrößern, Plattenabstand d verkleinern oder Dielektrikum mit größerem ε<sub>r</sub> einbringen.<br>2) Finger (Wasser, ε<sub>r</sub> ≈ 80 ≫ ε<sub>r,Luft</sub> ≈ 1) taucht ins Streufeld des Kondensators ein ⇒ Polarisation der Wassermoleküle ermöglicht deutlich mehr Ladung bei gleicher Spannung ⇒ C steigt stark an.'
+          prompt: 'Nenne zwei konstruktive Möglichkeiten, die Kapazität $C$ eines Plattenkondensators zu vergrößern, und erläutere detailliert die Änderung von $C$ bei Annäherung eines Fingers an den Sensortaster.',
+          solution: '1) Aus $C = \\varepsilon_0 \\cdot \\varepsilon_r \\cdot \\frac{A}{d}$: Plattenfläche $A$ vergrößern, Plattenabstand $d$ verkleinern oder Dielektrikum mit größerem $\\varepsilon_r$ einbringen.<br>2) Finger (Wasser, $\\varepsilon_r \\approx 80 \\gg \\varepsilon_{r,\\text{Luft}} \\approx 1$) taucht ins Streufeld des Kondensators ein $\\Rightarrow$ Polarisation der Wassermoleküle ermöglicht deutlich mehr Ladung bei gleicher Spannung $\\Rightarrow C$ steigt stark an.'
         },
         {
           id: 'exB_2',
           num: '2.',
           be: 10,
           prompt: 'Erläutere die Energieumwandlung und Strom-/Spannungsverläufe in einem ungedämpften Schwingkreis für eine HALBE Periode (Start: voll geladener Kondensator) und begründe, warum ein realer Schwingkreis ständige Energiezufuhr benötigt.',
-          solution: '1) t = 0: E<sub>el</sub> maximal, U = U<sub>max</sub>, I = 0. Kondensator entlädt sich durch Spule; Selbstinduktion bremst Stromanstieg.<br>2) t = T/4: U = 0, I = I<sub>max</sub>, 100 % E<sub>mag</sub> im Spulenfeld.<br>3) T/4 bis T/2: Magnetfeld bricht zusammen ⇒ Selbstinduktion treibt Strom in gleicher Richtung weiter und lädt Kondensator umgepolt auf.<br>4) t = T/2: U = −U<sub>max</sub>, I = 0, 100 % E<sub>el</sub>.<br>5) Realer Kreis: Ohmscher Widerstand R wandelt Energie in Wärme um ⇒ Dämpfung ⇒ externe Erregung nötig.'
+          solution: '1) $t = 0$: $E_{\\text{el}}$ maximal, $U = U_{\\max}$, $I = 0$. Kondensator entlädt sich durch Spule; Selbstinduktion bremst Stromanstieg.<br>2) $t = \\frac{T}{4}$: $U = 0$, $I = I_{\\max}$, $100\\,\\%$ $E_{\\text{mag}}$ im Spulenfeld.<br>3) $\\frac{T}{4}$ bis $\\frac{T}{2}$: Magnetfeld bricht zusammen $\\Rightarrow$ Selbstinduktion treibt Strom in gleicher Richtung weiter und lädt Kondensator umgepolt auf.<br>4) $t = \\frac{T}{2}$: $U = -U_{\\max}$, $I = 0$, $100\\,\\%$ $E_{\\text{el}}$.<br>5) Realer Kreis: Ohmscher Widerstand $R$ wandelt Energie in Wärme um $\\Rightarrow$ Dämpfung $\\Rightarrow$ externe Erregung nötig.'
         },
         {
           id: 'exB_3',
           num: '3.',
           be: 10,
-          prompt: 'Leite die Thomsonsche Schwingungsgleichung über X<sub>L</sub> = X<sub>C</sub> her, berechne f₀ (in Hz) für C = 1,0 µF und L = 35 mH, und zeige, auf welchen Wert f₀ sinkt, wenn C verdoppelt wird.',
+          prompt: 'Leite die Thomsonsche Schwingungsgleichung über $X_L = X_C$ her, berechne $f_0$ (in $\\text{Hz}$) für $C = 1{,}0\\,\\mu\\text{F}$ und $L = 35\\,\\text{mH}$, und zeige, auf welchen Wert $f_0$ sinkt, wenn $C$ verdoppelt wird.',
           numericCheck: { label: 'Eigenfrequenz f₀ (bei 1,0 µF)', unit: 'Hz', answer: 851, tolerance: 12 },
-          solution: '1) Herleitung: X<sub>L</sub> = X<sub>C</sub> ⇒ 2π·f₀·L = 1/(2π·f₀·C) ⇒ f₀² = 1/(4π²·L·C) ⇒ f₀ = 1/(2π·√(L·C)).<br>2) f₀ = 1/(2π·√(0,035 H · 1,0·10⁻⁶ F)) ≈ 850,7 Hz ≈ 851 Hz.<br>3) Verdopplung von C auf 2,0 µF: f<sub>neu</sub> = f₀ / √2 ≈ 601,5 Hz (≈ 600 Hz).'
+          solution: '1) Herleitung: $X_L = X_C \\Rightarrow 2\\pi f_0 L = \\frac{1}{2\\pi f_0 C} \\Rightarrow f_0^2 = \\frac{1}{4\\pi^2 L C} \\Rightarrow f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}}$.<br>2) $f_0 = \\frac{1}{2\\pi\\sqrt{0{,}035\\,\\text{H} \\cdot 1{,}0 \\cdot 10^{-6}\\,\\text{F}}} \\approx 850{,}7\\,\\text{Hz} \\approx 851\\,\\text{Hz}$.<br>3) Verdopplung von $C$ auf $2{,}0\\,\\mu\\text{F}$: $f_{\\text{neu}} = \\frac{f_0}{\\sqrt{2}} \\approx 601{,}5\\,\\text{Hz}$ ($\\approx 600\\,\\text{Hz}$).'
         },
         {
           id: 'exB_4',
           num: '4.',
           be: 10,
           prompt: 'Erkläre die vollständige physikalische Wirkungskette, warum bei Annäherung eines Fingers an den Taster die Stromstärke im Erregerkreis abnimmt und den Schaltvorgang auslöst.',
-          solution: 'Finger (ε<sub>r</sub> ≈ 80) nähert sich ⇒ Kapazität C steigt ⇒ Eigenfrequenz f₀ = 1/(2π√(LC)) sinkt ⇒ Erregerfrequenz f<sub>E</sub> entspricht nicht mehr f₀ (Verlust der Resonanz) ⇒ Stromstärke im Schwing- und Erregerkreis sinkt stark ab ⇒ Elektronik erkennt Stromabfall und öffnet die S-Bahn-Tür!'
+          solution: 'Finger ($\\varepsilon_r \\approx 80$) nähert sich $\\Rightarrow$ Kapazität $C$ steigt $\\Rightarrow$ Eigenfrequenz $f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}}$ sinkt $\\Rightarrow$ Erregerfrequenz $f_E$ entspricht nicht mehr $f_0$ (Verlust der Resonanz) $\\Rightarrow$ Stromstärke im Schwing- und Erregerkreis sinkt stark ab $\\Rightarrow$ Elektronik erkennt Stromabfall und öffnet die S-Bahn-Tür!'
         },
         {
           id: 'exB_5',
           num: '5.',
           be: 10,
-          prompt: 'Berechne für Material 2 die theoretische Induktionsspannung |U<sub>ind</sub>| (in mV) in der Induktionsspule und begründe, warum der Transformator (N<sub>p</sub>=500, N<sub>s</sub>=1000) nur mit Wechselspannung und geblechtem Eisenkern effizient arbeitet.',
+          prompt: 'Berechne für Material 2 die theoretische Induktionsspannung $\\left|U_{\\text{ind}}\\right|$ (in $\\text{mV}$) in der Induktionsspule und begründe, warum der Transformator ($N_p = 500$, $N_s = 1000$) nur mit Wechselspannung und geblechtem Eisenkern effizient arbeitet.',
           numericCheck: { label: 'Induktionsspannung |U_ind|', unit: 'mV', answer: 4.51, tolerance: 0.15 },
-          solution: '1) |U<sub>ind</sub>| = (μ₀·N₁·N₂·A₂·ΔI₁) / (l₁·Δt) = (1,257·10⁻⁶ · 16000 · 1000 · 0,0028 · 0,1) / (0,5 · 2,5) = 4,51 mV.<br>2) Trafo: Benötigt zeitlich veränderliches Magnetfeld (dΦ/dt ≠ 0 ⇒ Wechselstrom; bei Gleichstrom ist U<sub>ind</sub> = 0). Geblechter Eisenkern bündelt Φ (μ<sub>r</sub> ≫ 1) und unterdrückt Wirbelströme! Sekundärspannung: U<sub>s</sub> = 24 V · (1000/500) = 48 V.'
+          solution: '1) $\\left|U_{\\text{ind}}\\right| = \\frac{\\mu_0 \\cdot N_1 \\cdot N_2 \\cdot A_2 \\cdot \\Delta I_1}{l_1 \\cdot \\Delta t} = \\frac{1{,}257 \\cdot 10^{-6} \\cdot 16\\,000 \\cdot 1000 \\cdot 0{,}0028 \\cdot 0{,}1}{0{,}5 \\cdot 2{,}5} = 4{,}51\\,\\text{mV}$.<br>2) Trafo: Benötigt zeitlich veränderliches Magnetfeld ($\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} \\neq 0 \\Rightarrow$ Wechselstrom; bei Gleichstrom ist $U_{\\text{ind}} = 0$). Geblechter Eisenkern bündelt $\\Phi$ ($\\mu_r \\gg 1$) und unterdrückt Wirbelströme! Sekundärspannung: $U_s = U_p \\cdot \\frac{N_s}{N_p} = 24\\,\\text{V} \\cdot \\frac{1000}{500} = 48\\,\\text{V}$.'
         }
       ]
     },
@@ -121,17 +121,17 @@ window.PHYSIK_KLAUSUR = {
       id: 'exam_C',
       code: 'Aufgabenstellung C (Q1 · Teilchen in Feldern)',
       title: 'Massenspektrometer, Fadenstrahlrohr & RC-Auswertung',
-      subtitle: 'Original-Format Berlin LK 2020: Parabelbahn im E-Feld, Kreisbahn im B-Feld, Argon-Isotope & e/m',
+      subtitle: 'Original-Format Berlin LK 2020: Parabelbahn im E-Feld, Kreisbahn im B-Feld, Argon-Isotope & $\\frac{e}{m}$',
       totalBE: 50,
       topics: ['Q1: E-Feld Parabel', 'B-Feld Kreisbahn', 'Massenspektrometer', 'Fadenstrahlrohr'],
       materials: [
         {
           title: 'Material 1: Massenspektrometer für Argon-Isotope',
-          body: 'Ein Strahl aus einfach positiv geladenen Argon-Ionen (Isotope Argon-38 und Argon-40, jeweils schnell und langsam; Masse Argon-40: m = 6,64·10⁻²⁶ kg, q = 1,602·10⁻¹⁹ C) durchläuft zuerst ein homogenes elektrisches Querfeld (E = 1,55 kV/m, Plattenlänge s = 0,248 m) und anschließend ein homogenes Magnetfeld (B = 0,525 T), bevor die Ionen auf eine Detektorplatte treffen.'
+          body: 'Ein Strahl aus einfach positiv geladenen Argon-Ionen (Isotope Argon-38 und Argon-40, jeweils schnell und langsam; Masse Argon-40: $m = 6{,}64 \\cdot 10^{-26}\\,\\text{kg}$, $q = 1{,}602 \\cdot 10^{-19}\\,\\text{C}$) durchläuft zuerst ein homogenes elektrisches Querfeld ($E = 1{,}55\\,\\frac{\\text{kV}}{\\text{m}}$, Plattenlänge $s = 0{,}248\\,\\text{m}$) und anschließend ein homogenes Magnetfeld ($B = 0{,}525\\,\\text{T}$), bevor die Ionen auf eine Detektorplatte treffen.'
         },
         {
           title: 'Material 2: Fadenstrahlrohr & Kondensatorentladung',
-          body: 'Im Fadenstrahlrohr werden Elektronen mit U<sub>B</sub> = 250 V beschleunigt und im homogenen Magnetfeld B = 1,0 mT auf eine Kreisbahn mit Radius r = 5,5 cm gelenkt. In einem zweiten Experiment entlädt sich ein Kondensator über R = 5,0 kΩ; die linearisierte Auswertung ln(U(t)) über t ergibt eine Gerade mit der Steigung m = −1,6 s⁻¹.'
+          body: 'Im Fadenstrahlrohr werden Elektronen mit $U_B = 250\\,\\text{V}$ beschleunigt und im homogenen Magnetfeld $B = 1{,}0\\,\\text{mT}$ auf eine Kreisbahn mit Radius $r = 5{,}5\\,\\text{cm}$ gelenkt. In einem zweiten Experiment entlädt sich ein Kondensator über $R = 5{,}0\\,\\text{k}\\Omega$; die linearisierte Auswertung $\\ln\\!\\bigl(U(t)\\bigr)$ über $t$ ergibt eine Gerade mit der Steigung $m = -1{,}6\\,\\text{s}^{-1}$.'
         }
       ],
       subtasks: [
@@ -139,40 +139,40 @@ window.PHYSIK_KLAUSUR = {
           id: 'exC_1',
           num: '1.',
           be: 10,
-          prompt: 'Begründe, warum die Bahnkurve der Ionen im elektrischen Querfeld parabelförmig ist, und berechne die Ablenkung y (in cm) für ein Argon-40-Ion mit Eintrittsgeschwindigkeit v = 2,00·10⁵ m/s.',
+          prompt: 'Begründe, warum die Bahnkurve der Ionen im elektrischen Querfeld parabelförmig ist, und berechne die Ablenkung $y$ (in $\\text{cm}$) für ein Argon-40-Ion mit Eintrittsgeschwindigkeit $v = 2{,}00 \\cdot 10^5\\,\\frac{\\text{m}}{\\text{s}}$.',
           numericCheck: { label: 'Ablenkung y im E-Feld', unit: 'cm', answer: 0.287, tolerance: 0.02 },
-          solution: '1) In x-Richtung wirkt keine Kraft ⇒ gleichförmige Bewegung x = v·t (t = s/v). In y-Richtung wirkt die konstante elektrische Kraft F<sub>el</sub> = q·E ⇒ gleichmäßig beschleunigt y = ½·a·t² = (q·E/(2m))·(x/v)² ~ x² ⇒ Parabel.<br>2) t = 0,248 m / (2,00·10⁵ m/s) = 1,24·10⁻⁶ s ⇒ y = (1,602·10⁻¹⁹ · 1550 · (1,24·10⁻⁶)²) / (2 · 6,64·10⁻²⁶) = 2,87·10⁻³ m = 0,287 cm.'
+          solution: '1) In $x$-Richtung wirkt keine Kraft $\\Rightarrow$ gleichförmige Bewegung $x = v \\cdot t$ ($t = \\frac{s}{v}$). In $y$-Richtung wirkt $F_{\\text{el}} = q \\cdot E \\Rightarrow y = \\frac{1}{2} a t^2 = \\frac{q \\cdot E}{2 m v^2} \\cdot x^2 \\propto x^2 \\Rightarrow$ Parabel.<br>2) $t = \\frac{0{,}248\\,\\text{m}}{2{,}00 \\cdot 10^5\\,\\text{m/s}} = 1{,}24 \\cdot 10^{-6}\\,\\text{s} \\Rightarrow y = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 1550 \\cdot (1{,}24 \\cdot 10^{-6})^2}{2 \\cdot 6{,}64 \\cdot 10^{-26}} = 2{,}87 \\cdot 10^{-3}\\,\\text{m} = 0{,}287\\,\\text{cm}$.'
         },
         {
           id: 'exC_2',
           num: '2.',
           be: 10,
-          prompt: 'Begründe, warum die Bahnkurve im Magnetfeld ein Kreisbogen ist, leite r = m·v / (q·B) her und berechne die Geschwindigkeit v (in 10⁵ m/s) eines Argon-40-Ions mit Radius r = 0,18 m.',
+          prompt: 'Begründe, warum die Bahnkurve im Magnetfeld ein Kreisbogen ist, leite $r = \\frac{m \\cdot v}{q \\cdot B}$ her und berechne die Geschwindigkeit $v$ (in $10^5\\,\\frac{\\text{m}}{\\text{s}}$) eines Argon-40-Ions mit Radius $r = 0{,}18\\,\\text{m}$.',
           numericCheck: { label: 'Geschwindigkeit v im B-Feld', unit: '· 10⁵ m/s', answer: 2.28, tolerance: 0.08 },
-          solution: '1) Die Lorentzkraft F<sub>L</sub> steht stets im 90°-Winkel zur Bewegungsrichtung v ⇒ sie ändert nicht den Betrag von v, sondern wirkt als konstante Radialkraft F<sub>R</sub> ⇒ Kreisbahn.<br>2) q·v·B = m·v²/r ⇒ r = m·v / (q·B).<br>3) v = q·B·r / m = (1,602·10⁻¹⁹ · 0,525 · 0,18) / (6,64·10⁻²⁶) ≈ 2,28 · 10⁵ m/s.'
+          solution: '1) Die Lorentzkraft $F_L$ steht stets im $90^\\circ$-Winkel zur Bewegungsrichtung $v \\Rightarrow$ sie ändert nicht den Betrag von $v$, sondern wirkt als konstante Radialkraft $F_R \\Rightarrow$ Kreisbahn.<br>2) $q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\Rightarrow r = \\frac{m \\cdot v}{q \\cdot B}$.<br>3) $v = \\frac{q \\cdot B \\cdot r}{m} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}525 \\cdot 0{,}18}{6{,}64 \\cdot 10^{-26}} \\approx 2{,}28 \\cdot 10^5\\,\\frac{\\text{m}}{\\text{s}}$.'
         },
         {
           id: 'exC_3',
           num: '3.',
           be: 10,
           prompt: 'System-Analyse (Abi 2020 C Aufgabe 4): Vier Ionen fliegen durch das Massenspektrometer: schnelles/langsames Argon-38 und schnelles/langsames Argon-40. Begründe, welches Ion am wenigsten abgelenkt wird (äußerste Bahn) und welches am stärksten (innerste Bahn)!',
-          solution: '• Am WENIGSTEN abgelenkt (äußerste Bahn 1): SCHNELLERES Argon-40! Große Masse m und hohes v ⇒ winzige Ablenkung y ~ 1/(m·v²) im E-Feld UND größter Kreisradius r = m·v/(q·B) im B-Feld.<br>• Am STÄRKSTEN abgelenkt (innerste Bahn 4): LANGSAMERES Argon-38! Kleine Masse m und kleines v ⇒ maximale E-Feld-Ablenkung UND kleinster Kreisradius.'
+          solution: '• Am WENIGSTEN abgelenkt (äußerste Bahn 1): SCHNELLERES Argon-40! Große Masse $m$ und hohes $v \\Rightarrow$ winzige Ablenkung $y \\propto \\frac{1}{m v^2}$ im E-Feld UND größter Kreisradius $r = \\frac{m v}{q B}$ im B-Feld.<br>• Am STÄRKSTEN abgelenkt (innerste Bahn 4): LANGSAMERES Argon-38! Kleine Masse $m$ und kleines $v \\Rightarrow$ maximale E-Feld-Ablenkung UND kleinster Kreisradius.'
         },
         {
           id: 'exC_4',
           num: '4.',
           be: 10,
-          prompt: 'Bestimme aus den Daten des Fadenstrahlrohrs (Material 2: U<sub>B</sub> = 250 V, B = 1,0 mT, r = 5,5 cm) die Elektronenmasse m<sub>e</sub> in 10⁻³¹ kg und beurteile, ob hier schon relativistisch gerechnet werden muss.',
+          prompt: 'Bestimme aus den Daten des Fadenstrahlrohrs (Material 2: $U_B = 250\\,\\text{V}$, $B = 1{,}0\\,\\text{mT}$, $r = 5{,}5\\,\\text{cm}$) die Elektronenmasse $m_e$ in $10^{-31}\\,\\text{kg}$ und beurteile, ob hier schon relativistisch gerechnet werden muss.',
           numericCheck: { label: 'Elektronenmasse m_e', unit: '· 10⁻³¹ kg', answer: 9.69, tolerance: 0.2 },
-          solution: '1) Aus F<sub>L</sub> = F<sub>R</sub> und e·U<sub>B</sub> = ½m·v² folgt m<sub>e</sub> = e·B²·r² / (2·U<sub>B</sub>) = 1,602·10⁻¹⁹ · (10⁻³)² · (0,055)² / 500 ≈ 9,69·10⁻³¹ kg (ca. 6,4 % Abweichung vom Literaturwert 9,109·10⁻³¹ kg).<br>2) Relativität: v = √(2eU/m) ≈ 9,4·10⁶ m/s ≈ 3 % von c ⇒ nicht-relativistische Rechnung völlig ausreichend!'
+          solution: '1) Aus $F_L = F_R$ und $e \\cdot U_B = \\frac{1}{2} m v^2$ folgt $m_e = \\frac{e \\cdot B^2 \\cdot r^2}{2 \\cdot U_B} = \\frac{1{,}602 \\cdot 10^{-19} \\cdot (10^{-3})^2 \\cdot (0{,}055)^2}{500} \\approx 9{,}69 \\cdot 10^{-31}\\,\\text{kg}$ (ca. $6{,}4\\,\\%$ Abweichung vom Literaturwert $9{,}109 \\cdot 10^{-31}\\,\\text{kg}$).<br>2) Relativität: $v = \\sqrt{\\frac{2 e U_B}{m}} \\approx 9{,}4 \\cdot 10^6\\,\\frac{\\text{m}}{\\text{s}} \\approx 3\\,\\%$ von $c \\Rightarrow$ nicht-relativistische Rechnung völlig ausreichend!'
         },
         {
           id: 'exC_5',
           num: '5.',
           be: 10,
-          prompt: 'Linearisierung (Material 2): Begründe, warum die Steigung der ln(U(t))-Geraden m = −1/(R·C) beträgt, und berechne aus m = −1,6 s⁻¹ und R = 5,0 kΩ die Kapazität C des Kondensators in µF.',
+          prompt: 'Linearisierung (Material 2): Begründe, warum die Steigung der $\\ln\\!\\bigl(U(t)\\bigr)$-Geraden $m = -\\frac{1}{R \\cdot C}$ beträgt, und berechne aus $m = -1{,}6\\,\\text{s}^{-1}$ und $R = 5{,}0\\,\\text{k}\\Omega$ die Kapazität $C$ des Kondensators in $\\mu\\text{F}$.',
           numericCheck: { label: 'Kapazität C', unit: 'µF', answer: 125, tolerance: 4 },
-          solution: '1) Aus U(t) = U₀·e<sup>−t/(RC)</sup> folgt durch Logarithmieren ln(U(t)) = ln(U₀) − (1/(R·C))·t. Das hat die Geradenform y = b + m·t mit Steigung m = −1/(R·C).<br>2) C = −1 / (m · R) = 1 / (1,6 s⁻¹ · 5000 Ω) = 1,25·10⁻⁴ F = 125 µF!'
+          solution: '1) Aus $U(t) = U_0 \\cdot e^{-\\frac{t}{R \\cdot C}}$ folgt durch Logarithmieren $\\ln\\!\\bigl(U(t)\\bigr) = \\ln(U_0) - \\frac{1}{R \\cdot C} \\cdot t$. Das hat die Geradenform $y = b + m \\cdot t$ mit Steigung $m = -\\frac{1}{R \\cdot C}$.<br>2) $C = -\\frac{1}{m \\cdot R} = \\frac{1}{1{,}6\\,\\text{s}^{-1} \\cdot 5000\\,\\Omega} = 1{,}25 \\cdot 10^{-4}\\,\\text{F} = 125\\,\\mu\\text{F}$!'
         }
       ]
     }

@@ -112,12 +112,13 @@ window.LABS_ENGINE = (() => {
       root.querySelector('#val-grav-rp').textContent = `${rp.toFixed(1).replace('.', ',')}× Jupiter`;
 
       if (mode === 'orbit') {
-        readout.innerHTML = `<strong>Direkt sichtbar:</strong> Bei <strong>r = ${r.toFixed(2).replace('.', ',')} AE</strong> läuft der grüne Planet mit <strong>${(vRel * 100).toFixed(0)} %</strong> des Erdtempos und braucht <strong>${tRel.toFixed(2).replace('.', ',')} Jahre</strong> pro Umlauf (3. Kepler: T = r<sup>1,5</sup>). Weiter außen = langsamer!`;
+        readout.innerHTML = `<strong>Direkt sichtbar:</strong> Bei <strong>$r = ${r.toFixed(2).replace('.', ',')}\\,\\text{AE}$</strong> läuft der grüne Planet mit <strong>${(vRel * 100).toFixed(0)} %</strong> des Erdtempos ($v \\propto \\frac{1}{\\sqrt{r}}$) und braucht <strong>${tRel.toFixed(2).replace('.', ',')} Jahre</strong> pro Umlauf ($T = \\sqrt{r^3}$).`;
       } else if (mode === 'ellipse') {
-        readout.innerHTML = `<strong>Drehimpulserhaltung (v₁·r₁ = v₂·r₂):</strong> Nah am Stern (Perihel) zieht die Gravitation maximal ⇒ der Komet rast mit hohem v vorbei! Ganz außen (Aphel) kriecht er langsam herum.`;
+        readout.innerHTML = `<strong>Drehimpulserhaltung ($v_1 \\cdot r_1 = v_2 \\cdot r_2$):</strong> Nah am Stern (Perihel) zieht die Gravitation maximal $\\Rightarrow$ der Komet rast vorbei! Ganz außen (Aphel) kriecht er langsam herum.`;
       } else {
-        readout.innerHTML = `<strong>Transitmethode (Abi 2020 A):</strong> Wenn der Planet vor der Sternscheibe durchzieht, blockiert er die Fläche π·r<sub>P</sub>² ⇒ Helligkeit fällt um <strong>ΔS/S₀ ≈ ${dip} %</strong>!`;
+        readout.innerHTML = `<strong>Transitmethode (Abi 2020 A):</strong> Der Planet blockiert die Fläche $\\pi r_P^2$ $\\Rightarrow$ Helligkeit fällt um $\\frac{\\Delta S}{S_0} = \\frac{r_P^2}{r_S^2} \\approx ${dip}\\,\\%$!`;
       }
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
     }
     sR.addEventListener('input', updateText);
     sRp.addEventListener('input', updateText);
@@ -542,11 +543,12 @@ window.LABS_ENGINE = (() => {
       root.querySelector('#val-mag-e').textContent = `${E.toFixed(1).replace('.', ',')} kV/m`;
       root.querySelector('#val-mag-b').textContent = `${B.toFixed(2).replace('.', ',')} T`;
       if (mode === 'spectro') {
-        readout.innerHTML = `<strong>Alle 4 Argon-Bahnen live (Abi 2020 C):</strong> <span style="color:#FB7185;font-weight:800;">● Rot (Ar-40 schnell)</span> fliegt am weitesten außen; <span style="color:#38BDF8;font-weight:800;">● Blau (Ar-38 langsam)</span> wird im E-Feld am stärksten abgelenkt und biegt im B-Feld am engsten ein!`;
+        readout.innerHTML = `<strong>Alle 4 Argon-Bahnen live (Abi 2020 C):</strong> <span style="color:#E11D48;font-weight:800;">● Rot (Ar-40 schnell)</span> fliegt am weitesten außen ($r = \\frac{m v}{q B}$ groß); <span style="color:#0284C7;font-weight:800;">● Blau (Ar-38 langsam)</span> wird im E-Feld am stärksten abgelenkt und biegt am engsten ein!`;
       } else {
         const vFilt = (E / B).toFixed(1).replace('.', ',');
-        readout.innerHTML = `<strong>Wien-Filter (v = E/B = ${vFilt}):</strong> Nur die <span style="color:#34D399;font-weight:800;">grünen Teilchen</span> erfüllen F<sub>E</sub> = F<sub>L</sub> und treffen die Blende! Zu schnelle zieht F<sub>L</sub> weg, zu langsame F<sub>E</sub>.`;
+        readout.innerHTML = `<strong>Wien-Filter ($v = \\frac{E}{B} = ${vFilt}$):</strong> Nur die <span style="color:#059669;font-weight:800;">grünen Teilchen</span> erfüllen $F_E = F_L$ und treffen die Blende! Zu schnelle zieht $F_L$ weg, zu langsame $F_E$.`;
       }
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
     }
     [sE, sB].forEach(el => el.addEventListener('input', updateText));
     updateText();
@@ -1120,7 +1122,7 @@ window.LABS_ENGINE = (() => {
         xLabel: 'Zeit t',
         yRaw: 'Spannung U(t)',
         yLin: 'ln(U(t))',
-        slopeText: 'Steigung m = −1 / (R·C) ⇒ C = −1 / (m·R)',
+        slopeText: 'Steigung $m = -\\frac{1}{R \\cdot C} \\;\\Longrightarrow\\; C = -\\frac{1}{m \\cdot R}$',
         pts: [
           { x: 0.05, y0: 0.94, y1: 0.90 },
           { x: 0.25, y0: 0.62, y1: 0.72 },
@@ -1133,7 +1135,7 @@ window.LABS_ENGINE = (() => {
         xLabel: 'Kapazität C',
         yRaw: 'Periodendauer T',
         yLin: 'T² (quadriert!)',
-        slopeText: 'Steigung m = 4π² · L ⇒ Induktivität L = m / (4π²)',
+        slopeText: 'Steigung $m = 4\\pi^2 \\cdot L \\;\\Longrightarrow\\; L = \\frac{m}{4\\pi^2}$',
         pts: [
           { x: 0.10, y0: 0.32, y1: 0.12 },
           { x: 0.30, y0: 0.55, y1: 0.31 },
@@ -1146,7 +1148,7 @@ window.LABS_ENGINE = (() => {
         xLabel: 'Masse m',
         yRaw: 'Frequenz f',
         yLin: '1 / f²',
-        slopeText: 'Steigung m = 4π² / D ⇒ Federkonstante D = 4π² / m',
+        slopeText: 'Steigung $m = \\frac{4\\pi^2}{D} \\;\\Longrightarrow\\; D = \\frac{4\\pi^2}{m}$',
         pts: [
           { x: 0.12, y0: 0.92, y1: 0.14 },
           { x: 0.30, y0: 0.63, y1: 0.31 },
@@ -1186,6 +1188,7 @@ window.LABS_ENGINE = (() => {
       readout.innerHTML = m < 50
         ? `<strong>Rohdaten (${ds.yRaw} über ${ds.xLabel}):</strong> Gekrümmte Kurve — schwer mit dem Lineal auszuwerten! Ziehe den Regler auf 100 %, um die y-Achse anzupassen.`
         : `<strong>Perfekte Gerade (${ds.yLin} über ${ds.xLabel})!</strong> ${ds.slopeText}`;
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
     }
     sM.addEventListener('input', updateText);
     updateText();

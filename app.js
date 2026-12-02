@@ -7,6 +7,30 @@
   const FORMULAS = window.PHYSIK_FORMULAS || [];
   const KLAUSUR = window.PHYSIK_KLAUSUR;
 
+  // Global KaTeX math renderer (true fractions, roots, cancellations!)
+  window.renderPhysicsMath = function renderPhysicsMath(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  };
+
+  function renderLatexString(latex, displayMode = true) {
+    if (typeof window.katex !== 'undefined') {
+      try {
+        return window.katex.renderToString(latex, { displayMode, throwOnError: false, strict: false });
+      } catch {
+        return latex;
+      }
+    }
+    return latex;
+  }
+
   let explored = loadExplored();
 
   function loadExplored() {
@@ -91,14 +115,13 @@
     function renderBeat() {
       const b = cinema.beats[beatIdx];
       stage.innerHTML = `
-        <div class="formula-line">
-          ${b.tokens.map((tok, i) => `
-            <span class="ftok ${tok.c || ''}" style="animation-delay:${i * 55}ms">${tok.t}</span>
-          `).join('')}
+        <div class="cinema-math-stage${b.isResult ? ' is-result' : ''}">
+          ${renderLatexString(b.latex, true)}
         </div>
       `;
       pill.textContent = b.label;
       caption.innerHTML = b.caption;
+      window.renderPhysicsMath(caption);
 
       btnPrev.disabled = beatIdx === 0;
       btnNext.textContent = beatIdx === cinema.beats.length - 1 ? '↺ Von vorn' : 'Weiter →';
@@ -198,6 +221,7 @@
           if (onInteract) onInteract();
         });
       });
+      window.renderPhysicsMath(container);
     }
     render();
   }
@@ -286,6 +310,7 @@
           render();
         });
       }
+      window.renderPhysicsMath(container);
     }
 
     render();
@@ -367,6 +392,8 @@
 
       // Mount Transfer Playbook
       mountPlaybook(ch.playbook, sec.querySelector('.slot-playbook'), () => markExplored(ch.id));
+      window.renderPhysicsMath(sec.querySelector('.chapter-header'));
+      window.renderPhysicsMath(sec.querySelector('.intuition-strip'));
     });
 
     updateOutlineProgress();
@@ -625,6 +652,7 @@
       hub.querySelector('#ex-new').addEventListener('click', () => { exam.phase = 'select'; renderKlausurTab(); });
       refreshGrade();
     }
+    window.renderPhysicsMath(hub);
   }
 
   function finishExam() {
@@ -647,7 +675,7 @@
     const q = query.trim().toLowerCase();
     const sections = FORMULAS.map(sec => {
       const items = sec.items.filter(it =>
-        !q || it.name.toLowerCase().includes(q) || it.when.toLowerCase().includes(q) || it.tags.includes(q) || it.expr.toLowerCase().includes(q)
+        !q || it.name.toLowerCase().includes(q) || it.when.toLowerCase().includes(q) || it.tags.includes(q) || (it.latex || '').toLowerCase().includes(q)
       );
       if (items.length === 0) return '';
       return `
@@ -659,7 +687,7 @@
                 <div style="font-weight:800; font-size:0.93rem;">${it.name}</div>
                 <div style="font-size:0.83rem; color:var(--ink-secondary); margin-top:2px;"><strong>Wann nutzen?</strong> ${it.when}</div>
               </div>
-              <div class="formula-expr">${it.expr}</div>
+              <div class="formula-expr">${renderLatexString(it.latex, true)}</div>
             </div>
           `).join('')}
         </div>
@@ -674,13 +702,16 @@
       <div style="margin-bottom:18px;">
         <div class="kicker-sm" style="color:var(--apple-blue);">Dein Wegweiser für die echte Formelsammlung</div>
         <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">📐 Q1 &amp; Q2 Tafelwerk-Wegweiser</h2>
-        <p style="margin:0 0 14px; color:var(--ink-secondary);">Tippe einfach ein Stichwort aus einer Aufgabe ein (z. B. <em>Finger, Parabel, Kreisbahn, Trafo, Steigung, Kepler, PLATO</em>) — und du siehst sofort, welche Formel gemeint ist und wann du sie einsetzt!</p>
+        <p style="margin:0 0 14px; color:var(--ink-secondary);">Tippe einfach ein Stichwort aus einer Aufgabe ein (z. B. <em>Finger, Parabel, Kreisbahn, Trafo, Steigung, Kepler, PLATO</em>) — und du siehst sofort die echte Formel mit Bruchstrichen &amp; Wurzeln und wann du sie einsetzt!</p>
         <input type="search" id="main-formula-search" class="apple-input" placeholder="Stichwort suchen (z. B. Kreisbahn, Finger, Steigung, Trafo)..." />
       </div>
       <div id="main-formula-list">${buildFormulaListHTML()}</div>
     `;
+    const listEl = hub.querySelector('#main-formula-list');
+    window.renderPhysicsMath(listEl);
     hub.querySelector('#main-formula-search').addEventListener('input', (e) => {
-      hub.querySelector('#main-formula-list').innerHTML = buildFormulaListHTML(e.target.value);
+      listEl.innerHTML = buildFormulaListHTML(e.target.value);
+      window.renderPhysicsMath(listEl);
     });
   }
 
@@ -691,6 +722,7 @@
 
   function openDrawer() {
     drawerBody.innerHTML = buildFormulaListHTML(drawerSearch.value);
+    window.renderPhysicsMath(drawerBody);
     drawer.classList.remove('hidden');
   }
   function closeDrawer() {
@@ -700,7 +732,10 @@
   document.getElementById('open-formula-drawer-btn').addEventListener('click', openDrawer);
   document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-  drawerSearch.addEventListener('input', (e) => { drawerBody.innerHTML = buildFormulaListHTML(e.target.value); });
+  drawerSearch.addEventListener('input', (e) => {
+    drawerBody.innerHTML = buildFormulaListHTML(e.target.value);
+    window.renderPhysicsMath(drawerBody);
+  });
 
   // ==================== TAB NAVIGATION & SCROLL SPY ====================
   let renderedTabs = { script: false, cinemas: false, transfer: false, klausur: false, formulas: false };
