@@ -427,57 +427,57 @@ window.SCRIPT_CHAPTERS = [
     id: 'sec-q3-light',
     pill: 'Q3 · Kapitel 8',
     pillClass: 'rose',
-    title: 'Interferenz, Stehende Wellen & Optisches Gitter (Licht)',
-    aha: 'Überlagern sich zwei Wellen derselben Frequenz, entscheidet allein ihr Wegunterschied $\\Delta s$: Ganze Wellenlängen ($n\\lambda$) verstärken sich zu leuchtenden Maxima, halbzahlige ($(n+\\frac{1}{2})\\lambda$) löschen sich zu Dunkelheit aus!',
+    title: 'Doppelspalt, Optisches Gitter & Stehende Wellen',
+    aha: 'Am Doppelspalt (2 Spalte) und am Gitter (viele Spalte) gilt dieselbe Grundidee: Der Gangunterschied $\\Delta s = d\\sin\\alpha$ entscheidet — ganze Wellenlängen ($n\\lambda$) werden hell, halbzahlige ($(n+\\frac{1}{2})\\lambda$) löschen sich aus!',
     intuitions: [
-      { icon: '📡', title: 'Stehende Welle: $\\Delta x = \\frac{\\lambda}{2}$', text: 'Benachbarte Maxima liegen eine HALBE Wellenlänge auseinander — und schwächere Reflexion lässt $I_{\\min} > 0$!' },
-      { icon: '🌈', title: 'Gitter: Violett innen, Rot außen', text: 'Aus $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ folgt: größeres $\\lambda$ (Rot) wird stärker gebeugt als kleines $\\lambda$ (Violett)!' },
-      { icon: '⚡', title: 'Mechanisch vs. EM-Welle', text: 'EM-Wellen (Hertzscher Dipol) brauchen kein Medium, sind immer transversal ($\\vec{E}\\perp\\vec{B}\\perp\\vec{c}$) & laufen mit $c$.' }
+      { icon: '🔬', title: 'Doppelspalt vs. Gitter', text: 'Gleiche Maxima-Lage ($\\sin\\alpha = \\frac{n\\lambda}{d}$), anderes Bild: 2 Spalte = weiche $\\cos^2$-Streifen; viele Spalte = messerscharfe, extrem helle Peaks!' },
+      { icon: '🌈', title: 'Violett innen, Rot außen', text: 'Größeres $\\lambda$ (Rot) oder kleineres $d$ (DVD/Blu-ray) vergrößert $\\frac{n\\cdot\\lambda}{d}$ $\\Rightarrow$ Maxima wandern weiter nach außen!' },
+      { icon: '📡', title: 'Stehende Welle: $\\Delta x = \\frac{\\lambda}{2}$', text: 'Benachbarte Maxima vor einer Metallplatte liegen eine HALBE Wellenlänge auseinander — schwächere Reflexion lässt $I_{\\min} > 0$!' }
     ],
     cinemaId: 'cinema-light',
     labId: 'lab-light',
     causeFlow: {
-      title: 'Wirkungskette: Fehleranalyse & Änderung am Optischen Gitter',
-      normalLabel: '📏 Schirmabstand e zu groß gemessen (Fehler!)',
-      altLabel: 'Was wäre wenn? Gitter durch feinere DVD ($d \\downarrow$) ersetzt!',
+      title: 'Wirkungskette: Doppelspalt-Änderung & Gitter-Fehleranalyse',
+      normalLabel: '🔬 Doppelspalt: Spaltabstand d verkleinern ($d \\downarrow$)',
+      altLabel: 'Was wäre wenn? Schirmabstand e zu groß gemessen (Fehler!)',
       normal: [
-        { k: '1 · Messfehler', sym: '$e_{\\text{mess}} \\uparrow$', dir: 'up', t: 'Maßband hing durch', d: 'Der Abstand $e$ zwischen Gitter und Schirm wird systematisch zu groß abgelesen.' },
-        { k: '2 · Winkel', sym: '$\\alpha \\downarrow$', dir: 'down', t: 'Berechnetes $\\alpha$ zu klein', d: 'In $\\tan\\alpha = \\frac{a}{e}$ steht $e$ im Nenner $\\Rightarrow$ der berechnete Winkel $\\alpha$ wird zu klein!' },
-        { k: '3 · Sinus', sym: '$\\sin\\alpha \\downarrow$', dir: 'down', t: '$\\sin\\alpha$ fällt zu klein aus', d: 'Kleinerer Winkel bedeutet kleinerer Sinuswert in der Gitterformel.' },
-        { k: '4 · Ergebnis', sym: '$\\lambda \\downarrow \\; / \\; d \\uparrow$', dir: 'res', t: 'Systematischer Endfehler!', d: '$\\lambda = d\\cdot\\sin\\alpha$ wird ZU KLEIN — aber $d = \\frac{\\lambda}{\\sin\\alpha}$ wird ZU GROSS berechnet!' }
+        { k: '1 · Spalt', sym: '$d \\downarrow$', dir: 'down', t: 'Spalte rücken enger zusammen', d: 'Man tauscht den Doppelspalt gegen einen mit kleinerem Spaltmittenabstand $d$ (z. B. halb so groß).' },
+        { k: '2 · Winkel', sym: '$\\sin\\alpha \\uparrow$', dir: 'up', t: 'Größerer Beugungswinkel', d: 'In $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ steht $d$ im Nenner $\\Rightarrow$ für denselben Gangunterschied $\\Delta s = n\\lambda$ braucht es einen größeren Winkel!' },
+        { k: '3 · Schirm', sym: '$a_n \\uparrow$', dir: 'up', t: 'Streifen wandern auseinander', d: 'In $a_n \\approx \\frac{n\\cdot\\lambda\\cdot e}{d}$ verdoppelt sich der Abstand zwischen benachbarten Maxima (und Minima)!' },
+        { k: '4 · Grenze', sym: '$n_{\\max} \\downarrow$', dir: 'res', t: 'Weniger Ordnungen sichtbar!', d: 'Da $\\sin\\alpha \\le 1$ bleiben muss, passen insgesamt weniger Ordnungen $n_{\\max} = \\lfloor\\frac{d}{\\lambda}\\rfloor$ in den Halbraum!' }
       ],
       alt: [
-        { k: '1 · Bauteil', sym: '$d \\downarrow\\downarrow$', dir: 'down', t: 'Engerer Spurabstand', d: 'Eine DVD hat $d \\approx 0{,}74\\,\\mu\\text{m}$ — weniger als halb so groß wie eine CD ($1{,}6\\,\\mu\\text{m}$)!' },
-        { k: '2 · Gitterformel', sym: '$\\frac{\\lambda}{d} \\uparrow\\uparrow$', dir: 'up', t: 'Bruch wird viel größer', d: 'In $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ steht das kleinere $d$ im Nenner!' },
-        { k: '3 · Winkel', sym: '$\\alpha \\uparrow\\uparrow$', dir: 'up', t: 'Starke Beugung nach außen', d: 'Die Maxima $1.$ Ordnung wandern extrem weit nach links und rechts auseinander.' },
-        { k: '4 · Folge', sym: 'Weniger Ordn.', dir: 'res', t: 'Höhere Ordnungen weg!', d: 'Sobald $\\frac{n\\cdot\\lambda}{d} > 1$ wird, existiert die $n$-te Ordnung gar nicht mehr (bei rotem Laser & DVD nur noch $n=1$)!' }
+        { k: '1 · Messfehler', sym: '$e_{\\text{mess}} \\uparrow$', dir: 'up', t: 'Maßband hing durch', d: 'Der Abstand $e$ zwischen Doppelspalt/Gitter und Schirm wird systematisch zu groß abgelesen.' },
+        { k: '2 · Winkel', sym: '$\\alpha \\downarrow$', dir: 'down', t: 'Berechnetes $\\alpha$ zu klein', d: 'In $\\tan\\alpha = \\frac{a}{e}$ steht $e$ im Nenner $\\Rightarrow$ der berechnete Winkel $\\alpha$ wird zu klein!' },
+        { k: '3 · Sinus', sym: '$\\sin\\alpha \\downarrow$', dir: 'down', t: '$\\sin\\alpha$ fällt zu klein aus', d: 'Kleinerer Winkel bedeutet kleinerer Sinuswert in der Beugungsgleichung.' },
+        { k: '4 · Ergebnis', sym: '$\\lambda \\downarrow \\; / \\; d \\uparrow$', dir: 'res', t: 'Systematischer Endfehler!', d: '$\\lambda = d\\cdot\\sin\\alpha$ wird ZU KLEIN — aber $d = \\frac{\\lambda}{\\sin\\alpha}$ (CD-Spurabstand!) wird ZU GROSS berechnet!' }
       ]
     },
     playbook: {
       badge: '🧭 Transfer · Unbekanntes Problem #8',
-      title: 'Neues Problem: Noise-Cancelling-Kopfhörer & Blu-ray-Spurabstand',
-      scenario: 'Active-Noise-Cancelling-Kopfhörer blenden Flugzeuglärm aus, indem sie selbst Schall erzeugen. Und beim Wechsel von CD ($d = 1{,}6\\,\\mu\\text{m}$) zu Blu-ray ($d = 0{,}32\\,\\mu\\text{m}$) musste die Industrie von rotem Laser ($650\\,\\text{nm}$) auf blau-violetten Laser ($405\\,\\text{nm}$) wechseln!',
+      title: 'Neues Problem: Laser-Doppelspalt, Noise-Cancelling & Blu-ray',
+      scenario: 'Ein grüner Laser ($\\lambda = 532\\,\\text{nm}$) beleuchtet einen Doppelspalt ($d = 0{,}10\\,\\text{mm}$) im Abstand $e = 2{,}0\\,\\text{m}$ zum Schirm. Außerdem: Noise-Cancelling-Kopfhörer nutzen destruktive Interferenz, und Blu-ray ($d = 0{,}32\\,\\mu\\text{m}$) braucht blaues Licht ($405\\,\\text{nm}$) statt rotem ($650\\,\\text{nm}$)!',
       steps: [
         {
-          q: 'Schritt 1 (Noise Cancelling): Wie erzeugt ein Kopfhörer aus Lärm plötzlich Stille — mit welchem Wellenprinzip?',
+          q: 'Schritt 1 (Doppelspalt — 1. Minimum vs. 1. Maximum): Welchen Gangunterschied $\\Delta s$ haben die beiden Teilwellen im $1.$ DUNKELEN Minimum direkt neben dem zentralen $0.$ Maximum — und was passiert mit den Streifen, wenn man statt Grün einen ROTEN Laser ($650\\,\\text{nm}$) nimmt?',
           options: [
-            { text: 'Destruktive Interferenz! Ein Mikrofon misst den Lärm und sendet exakt dieselbe Welle um eine HALBE Wellenlänge ($\\Delta s = \\frac{\\lambda}{2}$, Phase $\\pi$) verschoben $\\Rightarrow$ Berg trifft Tal!', ok: true, fb: 'Perfekt! Und genau wie bei der stehenden Mikrowelle gilt: Nur wenn die Gegenschall-Amplitude exakt gleich stark ist, wird es komplett still.' },
-            { text: 'Konstruktive Interferenz ($\\Delta s = n \\cdot \\lambda$).', ok: false, fb: 'Konstruktive Interferenz würde den Flugzeuglärm sogar doppelt so laut machen!' },
-            { text: 'Totalreflexion am Trommelfell.', ok: false, fb: 'Hier überlagern sich zwei Schallwellen gegenphasig (destruktive Interferenz)!' }
+            { text: '$\\Delta s = \\frac{1}{2}\\lambda$ (Berg trifft Tal!), und mit rotem Laser ($\\lambda\\uparrow$) wandern die Streifen WEITER AUSEINANDER ($a_n \\propto \\lambda$)!', ok: true, fb: 'Volltreffer! Merke für die Klausur: Das 1. Minimum liegt bei $k = 0 \\Rightarrow \\Delta s = (0 + \\frac{1}{2})\\lambda = \\frac{\\lambda}{2}$ genau in der Mitte zwischen 0. und 1. Maximum!' },
+            { text: '$\\Delta s = \\frac{3}{2}\\lambda$, und mit rotem Laser rücken die Streifen näher zusammen.', ok: false, fb: 'Zwei kleine Fallen: Das ALLERERSTE Minimum hat $\\Delta s = \\frac{1}{2}\\lambda$ (nicht $\\frac{3}{2}\\lambda$), und größere Wellenlänge $\\lambda$ spreizt das Muster weiter auf!' },
+            { text: '$\\Delta s = 1\\cdot\\lambda$ — dort ist es dunkel.', ok: false, fb: 'Bei $\\Delta s = 1\\cdot\\lambda$ treffen Berg auf Berg $\\Rightarrow$ das ist das 1. helle MAXIMUM!' }
           ]
         },
         {
-          q: 'Schritt 2 (Blu-ray-Laser): Warum funktioniert ein roter Laser ($\\lambda = 650\\,\\text{nm}$) an einer Blu-ray ($d = 0{,}32\\,\\mu\\text{m} = 320\\,\\text{nm}$) überhaupt nicht mehr für ein $1.$ Beugungsmaximum?',
+          q: 'Schritt 2 (Doppelspalt vs. Gitter): Du ersetzt den Doppelspalt ($d = 0{,}10\\,\\text{mm}$) durch ein Optisches Gitter mit demselben Spaltabstand $d = 0{,}10\\,\\text{mm}$, aber $100$ Spalten. Wie verändert sich das Schirmbild?',
           options: [
-            { text: 'Weil $\\sin\\alpha = \\frac{\\lambda}{d} = \\frac{650\\,\\text{nm}}{320\\,\\text{nm}} > 1$ wäre — es gibt keinen Winkel mehr (Beugungsgrenze überschritten)! Deshalb braucht man kurzwelliges blaues Licht!', ok: true, fb: 'Riesiges Aha-Erlebnis! Genau deshalb heißt sie „Blu-ray“ — kürzere Wellenlänge $\\lambda$ erlaubt viel dichtere Datenspuren $d$!' },
-            { text: 'Weil rotes Licht nicht reflektiert werden kann.', ok: false, fb: 'Schau in $\\sin\\alpha = \\frac{\\lambda}{d}$: Sobald $\\lambda > d$ ist, hat $\\sin\\alpha > 1$ keine Lösung mehr!' }
+            { text: 'Die Maxima bleiben exakt an DENSELBEN Stellen, werden aber viel schärfer, schmaler und heller — mit breiter Dunkelheit dazwischen!', ok: true, fb: '100 % Abitur-Standardwissen! Die Position hängt nur von $d$ und $\\lambda$ ab; die Spaltanzahl $N$ macht die Hauptmaxima schärfer und intensiver!' },
+            { text: 'Die Maxima wandern doppelt so weit nach außen.', ok: false, fb: 'Da $d$ und $\\lambda$ gleich geblieben sind, bleibt $\\sin\\alpha = \\frac{n\\lambda}{d}$ unverändert — nur die Schärfe & Helligkeit ändern sich!' }
           ]
         },
         {
-          q: 'Schritt 3 (Stehende Mikrowelle): In einer fremden Aufgabe misst du den Abstand zwischen dem $1.$ und dem $4.$ Intensitätsmaximum einer stehenden Welle zu $18\\,\\text{cm}$. Wie groß ist die Wellenlänge $\\lambda$?',
+          q: 'Schritt 3 (Blu-ray & Noise-Cancelling): Warum funktioniert ein roter Laser ($\\lambda = 650\\,\\text{nm}$) an einer Blu-ray ($d = 0{,}32\\,\\mu\\text{m} = 320\\,\\text{nm}$) für ein $1.$ Beugungsmaximum nicht mehr — und wie erzeugt Noise-Cancelling Stille?',
           options: [
-            { text: 'Zwischen dem $1.$ und $4.$ Maximum liegen $3$ Abstände à $\\frac{\\lambda}{2} \\Rightarrow \\frac{3}{2}\\lambda = 18\\,\\text{cm} \\Rightarrow \\lambda = 12\\,\\text{cm}$!', ok: true, fb: 'Meisterhaft! Immer zählen, wie viele Lücken ($4 - 1 = 3$) dazwischen liegen — jede Lücke ist exakt $\\frac{\\lambda}{2}$!' },
-            { text: '$\\lambda = 18\\,\\text{cm}$.', ok: false, fb: 'Achtung: Ein einzelner Abstand zwischen Nachbarmaxima ist $\\frac{\\lambda}{2}$ — von 1 bis 4 sind es drei halbe Wellenlängen!' }
+            { text: 'Weil $\\sin\\alpha = \\frac{\\lambda}{d} = \\frac{650}{320} > 1$ keine Lösung mehr hat (Beugungsgrenze!) — und Noise-Cancelling nutzt destruktive Interferenz ($\\Delta s = \\frac{\\lambda}{2}$, Gegenschall)!', ok: true, fb: 'Genial! Du hast Doppelspalt, Gitter, Beugungsgrenze und destruktive Interferenz komplett in einem System verbunden.' },
+            { text: 'Weil rotes Licht an Kunststoffen nicht reflektiert wird.', ok: false, fb: 'Schau in $\\sin\\alpha = \\frac{\\lambda}{d}$: Sobald $\\lambda > d$, wäre $\\sin\\alpha > 1$ — mathematisch unmöglich!' }
           ]
         }
       ]

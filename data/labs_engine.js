@@ -1480,17 +1480,18 @@ window.LABS_ENGINE = (() => {
     });
   }
 
-  // -------------------- LAB 8 (Q3): OPTISCHES GITTER & STEHENDE WELLE --------------------
+  // -------------------- LAB 8 (Q3): DOPPELSPALT, OPTISCHES GITTER & STEHENDE WELLE --------------------
   function mountLabLight(root) {
     root.innerHTML = `
       <div class="lab-card">
         <div class="lab-head">
           <div>
-            <div class="kicker-sm">Live-Labor 8 · Q3 Licht, Gitter &amp; Stehende Welle</div>
-            <h3>🌈 Optisches Gitter (Huygens) &amp; Stehende Mikrowelle vor Metallplatte</h3>
+            <div class="kicker-sm">Live-Labor 8 · Q3 Doppelspalt, Gitter &amp; Stehende Welle</div>
+            <h3>🔬 Doppelspalt vs. Optisches Gitter (Huygens) &amp; Stehende Mikrowelle</h3>
           </div>
           <div class="chip-row" id="lgt-modes">
-            <button class="y-chip active" data-mode="grating">🌈 Optisches Gitter / CD</button>
+            <button class="y-chip active" data-mode="double">🔬 Doppelspalt (2 Spalte)</button>
+            <button class="y-chip" data-mode="grating">🌈 Optisches Gitter / CD</button>
             <button class="y-chip" data-mode="standing">📡 Stehende Mikrowelle (Δx = λ/2)</button>
           </div>
         </div>
@@ -1502,7 +1503,7 @@ window.LABS_ENGINE = (() => {
               <input type="range" class="yuno-slider" id="sld-lgt-1" min="400" max="700" step="5" value="530"/>
             </div>
             <div class="slider-block">
-              <div class="slider-label"><span id="lbl-lgt-2">Gitterkonstante d</span><span class="val" id="val-lgt-2">1,60 µm (CD)</span></div>
+              <div class="slider-label"><span id="lbl-lgt-2">Spaltabstand d</span><span class="val" id="val-lgt-2">1,60 µm</span></div>
               <input type="range" class="yuno-slider" id="sld-lgt-2" min="10" max="30" step="1" value="16"/>
             </div>
             <div class="live-readout" id="readout-lgt"></div>
@@ -1520,7 +1521,7 @@ window.LABS_ENGINE = (() => {
     const val1 = root.querySelector('#val-lgt-1');
     const val2 = root.querySelector('#val-lgt-2');
     const readout = root.querySelector('#readout-lgt');
-    let mode = 'grating';
+    let mode = 'double';
 
     function lamColor(nm) {
       if (nm < 440) return { hex: '#8B5CF6', name: 'Violett' };
@@ -1543,21 +1544,32 @@ window.LABS_ENGINE = (() => {
     function updateText() {
       const lam = Number(s1.value);
       const d = Number(s2.value) / 10; // 1.0 .. 3.0 um
-      if (mode === 'grating') {
+      if (mode === 'double') {
+        const col = lamColor(lam);
+        const dSlit = d * 10; // 10 .. 30 µm (typical double-slit scale)
+        const sinMax1 = (lam / 1000) / dSlit;
+        const aMax1 = (Math.tan(Math.asin(Math.min(0.95, sinMax1))) * 100).toFixed(2).replace('.', ','); // cm at e=1m
+        const aMin1 = (Math.tan(Math.asin(Math.min(0.95, sinMax1 * 0.5))) * 100).toFixed(2).replace('.', ',');
+        lbl1.textContent = 'Wellenlänge λ (Lichtfarbe)';
+        lbl2.textContent = 'Spaltmittenabstand d';
+        val1.textContent = `${lam} nm (${col.name})`;
+        val2.textContent = `${dSlit.toFixed(0)} µm`;
+        readout.innerHTML = `<strong>Doppelspalt ($e = 1\\,\\text{m}$):</strong> 1. Maximum bei $a_1 \\approx ${aMax1}\\,\\text{cm}$ ($\\Delta s = 1\\lambda$), 1. Minimum genau dazwischen bei $${aMin1}\\,\\text{cm}$ ($\\Delta s = \\frac{1}{2}\\lambda$). Weiche $\\cos^2$-Streifen — vergleiche rechts direkt mit dem <strong>Gitter</strong>!`;
+      } else if (mode === 'grating') {
         const col = lamColor(lam);
         const alpha1 = (Math.asin(Math.min(0.99, (lam / 1000) / d)) * 180 / Math.PI).toFixed(1).replace('.', ',');
         lbl1.textContent = 'Wellenlänge λ (Lichtfarbe)';
         lbl2.textContent = 'Gitterkonstante d';
         val1.textContent = `${lam} nm (${col.name})`;
         val2.textContent = `${d.toFixed(2).replace('.', ',')} µm${Math.abs(d - 1.6) < 0.05 ? ' (CD)' : ''}`;
-        readout.innerHTML = `<strong>Beugungswinkel $\\alpha_1 = ${alpha1}^\\circ$:</strong> Aus $\\sin\\alpha = \\frac{n \\cdot \\lambda}{d}$ folgt: <strong>Rot</strong> ($\\lambda$ groß) wird weit nach außen gebeugt, <strong>Violett</strong> bleibt innen! Kleineres $d$ fächert das Muster breiter auf.`;
+        readout.innerHTML = `<strong>Optisches Gitter ($\\alpha_1 = ${alpha1}^\\circ$):</strong> Gleiche Formel $\\sin\\alpha = \\frac{n \\cdot \\lambda}{d}$ wie beim Doppelspalt — aber durch hunderte Spalte werden die Maxima <strong>messerscharf &amp; extrem hell</strong> mit breiter Dunkelheit dazwischen!`;
       } else {
         const refl = Math.round(((Number(s2.value) - 10) / 20) * 60 + 40); // 40..100%
         lbl1.textContent = 'Wellenlänge λ (Mikrowelle)';
         lbl2.textContent = 'Stärke reflektierte Welle';
         val1.textContent = `${(lam / 40).toFixed(1).replace('.', ',')} cm`;
         val2.textContent = `${refl} %`;
-        readout.innerHTML = `<strong>Stehende Welle (Notizen S. 107/108):</strong> Zwei benachbarte Bäuche liegen genau $\\Delta x = \\frac{\\lambda}{2}$ auseinander! ${
+        readout.innerHTML = `<strong>Stehende Welle:</strong> Zwei benachbarte Bäuche liegen genau $\\Delta x = \\frac{\\lambda}{2}$ auseinander! ${
           refl < 95 ? `Weil die reflektierte Welle nur ${refl} % stark ist, bleiben die Minima <strong>&gt; 0</strong> (keine perfekte Auslöschung)!` : 'Bei 100 % Reflexion entstehen perfekte Nullstellen (Knoten)!'
         }`;
       }
@@ -1573,7 +1585,106 @@ window.LABS_ENGINE = (() => {
       ctx.fillStyle = '#0B1220';
       ctx.fillRect(0, 0, 460, 265);
 
-      if (mode === 'grating') {
+      if (mode === 'double') {
+        const col = lamColor(lam);
+        const gx = 96, sx = 365, midY = 132;
+        const slitSep = 16 + (d - 1.0) * 14; // visual separation 16..44 px
+        const s1y = midY - slitSep / 2;
+        const s2y = midY + slitSep / 2;
+
+        // Incoming planar laser wavefronts
+        ctx.strokeStyle = col.hex; ctx.lineWidth = 2;
+        for (let k = 0; k < 4; k++) {
+          const wx = 12 + ((t * 42 + k * 21) % (gx - 18));
+          ctx.globalAlpha = 0.6;
+          ctx.beginPath(); ctx.moveTo(wx, midY - 46); ctx.lineTo(wx, midY + 46); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Opaque barrier with EXACTLY TWO slits S1 & S2
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillRect(gx - 3, 20, 6, s1y - 4 - 20);
+        ctx.fillRect(gx - 3, s1y + 4, 6, (s2y - 4) - (s1y + 4));
+        ctx.fillRect(gx - 3, s2y + 4, 6, 244 - (s2y + 4));
+
+        // Labels S1, S2 & d
+        ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('S₁', gx - 20, s1y + 3);
+        ctx.fillText('S₂', gx - 20, s2y + 3);
+
+        // Two coherent expanding Huygens wavelets
+        const waveStep = (lam / 400) * 15;
+        ctx.lineWidth = 1.25;
+        [s1y, s2y].forEach(sy => {
+          for (let k = 0; k < 10; k++) {
+            const r = ((t * 38 + k * waveStep) % 235);
+            ctx.strokeStyle = col.hex;
+            ctx.globalAlpha = Math.max(0.04, 0.42 * (1 - r / 235));
+            ctx.beginPath(); ctx.arc(gx, sy, r, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+          }
+        });
+        ctx.globalAlpha = 1;
+
+        // Visual ray pair to 1st Maximum (top) showing path difference Δs = 1·λ!
+        const fringePx = (lam / 530) * (1.6 / d) * 34; // spacing between maxima on screen
+        const targetY = Math.max(28, midY - fringePx);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(gx, s1y); ctx.lineTo(sx, targetY); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx, s2y); ctx.lineTo(sx, targetY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Highlight path difference Δs segment at lower slit S2
+        const dx = sx - gx, dy = targetY - s2y;
+        const len = Math.hypot(dx, dy);
+        const ux = dx / len, uy = dy / len;
+        const dsLen = Math.min(26, Math.max(10, (s2y - s1y) * Math.abs(targetY - midY) / len * 1.4));
+        ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.moveTo(gx, s2y); ctx.lineTo(gx + ux * dsLen, s2y + uy * dsLen); ctx.stroke();
+        ctx.fillStyle = '#FDE68A'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('Δs = d·sin α', gx + 12, s2y + 18);
+
+        // Smooth cos² double-slit intensity pattern on screen + Intensity graph on right!
+        for (let y = 20; y <= 244; y += 2) {
+          const u = (y - midY) / fringePx; // integer = max, half-integer = min
+          const envelope = Math.exp(-0.045 * u * u); // gentle single-slit envelope
+          const I = Math.pow(Math.cos(Math.PI * u), 2) * envelope;
+          ctx.fillStyle = col.hex;
+          ctx.globalAlpha = Math.max(0.04, I);
+          ctx.fillRect(sx - 6, y, 12, 2.5);
+        }
+        ctx.globalAlpha = 1;
+
+        // Screen border
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sx - 6, 18); ctx.lineTo(sx - 6, 246); ctx.stroke();
+
+        // cos² Intensity curve right next to the screen!
+        ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let y = 20; y <= 244; y += 2) {
+          const u = (y - midY) / fringePx;
+          const envelope = Math.exp(-0.045 * u * u);
+          const I = Math.pow(Math.cos(Math.PI * u), 2) * envelope;
+          const px = sx + 12 + I * 54;
+          if (y === 20) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+        }
+        ctx.stroke();
+
+        // Annotations for 0. Max, 1. Min, 1. Max
+        ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('I(α) ∝ cos²', sx + 12, 16);
+        ctx.fillText('0. Max', sx + 14, midY + 3);
+        if (midY - fringePx > 26) {
+          ctx.fillStyle = '#86EFAC';
+          ctx.fillText('1. Max (Δs=λ)', sx + 14, midY - fringePx + 3);
+        }
+        if (midY - fringePx * 0.5 > 26) {
+          ctx.fillStyle = '#FDA4AF';
+          ctx.fillText('1. Min (λ/2)', sx + 14, midY - fringePx * 0.5 + 3);
+        }
+        ctx.fillStyle = '#94A3B8'; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText('2 kohärente Spalte ⇒ breite, weiche Interferenzstreifen', 16, 255);
+      } else if (mode === 'grating') {
         const col = lamColor(lam);
         const gx = 105, sx = 396, midY = 132;
 

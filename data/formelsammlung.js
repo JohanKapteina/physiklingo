@@ -656,13 +656,34 @@ window.PHYSIK_FORMULAS = [
         chapterId: 'sec-q3-light'
       },
       {
-        id: 'f-grating',
-        name: 'Doppelspalt & Optisches Gitter (CD / DVD)',
-        latex: String.raw`\sin(\alpha) = \frac{n \cdot \lambda}{d} \qquad\cdot\qquad \tan(\alpha) = \frac{a}{e} \qquad\cdot\qquad d = \frac{n \cdot \lambda}{\sin(\alpha)}`,
-        when: 'Wellenlänge $\\lambda$ eines Lasers bestimmen oder Spurabstand $d$ einer CD/DVD/Blu-ray messen',
-        tags: 'gitter doppelspalt cd dvd bluray spaltabstand beugung spektrum winkel',
+        id: 'f-doubleslit',
+        name: 'Doppelspalt (Young — Maxima & Minima)',
+        latex: String.raw`\text{Max: }\sin(\alpha_n) = \frac{n \cdot \lambda}{d} \qquad\cdot\qquad \text{Min: }\sin(\alpha_k) = \frac{\left(k + \frac{1}{2}\right)\lambda}{d}`,
+        when: 'Zwei kohärente Spalte im Abstand $d$: breite, weiche $\\cos^2$-Interferenzstreifen (Maxima UND Minima berechnen!)',
+        tags: 'doppelspalt young interferenz streifen minimum maximum kleinwinkel spaltabstand',
         vars: [
-          { s: '$d$', d: 'Gitterkonstante / Spaltmittenabstand $[\\text{m}]$ (bei $500\\,\\frac{\\text{Spalte}}{\\text{mm}}$: $d = \\frac{1\\,\\text{mm}}{500} = 2\\,\\mu\\text{m}$)' },
+          { s: '$d$', d: 'Spaltmittenabstand der beiden Spalte $[\\text{m}]$' },
+          { s: '$a_n$', d: 'Abstand des $n$-ten Maximums vom $0.$ Maximum auf dem Schirm $[\\text{m}]$' },
+          { s: '$e$', d: 'Abstand Doppelspalt ↔ Schirm $[\\text{m}]$' },
+          { s: '$k$', d: 'Minimum-Index: $1.$ Minimum hat $k = 0 \\Rightarrow \\Delta s = \\frac{1}{2}\\lambda$!' }
+        ],
+        rearranged: [
+          String.raw`a_n \approx \frac{n \cdot \lambda \cdot e}{d} \quad (\text{für }\alpha < 10^\circ)`,
+          String.raw`\lambda \approx \frac{a_n \cdot d}{n \cdot e}`,
+          String.raw`d \approx \frac{n \cdot \lambda \cdot e}{a_n}`,
+          String.raw`a_{\text{Min},1} \approx \frac{\lambda \cdot e}{2 \cdot d}`
+        ],
+        pitfall: 'DOPPELSPALT-FALLE: Das $1.$ dunkle Minimum liegt bei $\\Delta s = \\frac{1}{2}\\lambda$ ($k=0$), NICHT bei $\\frac{3}{2}\\lambda$! Und verglichen mit einem Gitter (gleiches $d$): Maxima liegen am SELBEN Ort, sind beim Doppelspalt aber breit und weich ($\\cos^2$) statt messerscharf!',
+        chapterId: 'sec-q3-light'
+      },
+      {
+        id: 'f-grating',
+        name: 'Optisches Gitter (CD / DVD / Spektroskopie)',
+        latex: String.raw`\sin(\alpha) = \frac{n \cdot \lambda}{d} \qquad\cdot\qquad \tan(\alpha) = \frac{a}{e} \qquad\cdot\qquad d = \frac{n \cdot \lambda}{\sin(\alpha)}`,
+        when: 'Viele Spalte ($N \\gg 2$): extrem scharfe, helle Hauptmaxima, Wellenlänge $\\lambda$ oder CD-/DVD-Spurabstand $d$ bestimmen',
+        tags: 'gitter cd dvd bluray spaltabstand beugung spektrum winkel gitterkonstante',
+        vars: [
+          { s: '$d$', d: 'Gitterkonstante $[\\text{m}]$ (bei $500\\,\\frac{\\text{Spalte}}{\\text{mm}}$: $d = \\frac{1\\,\\text{mm}}{500} = 2\\,\\mu\\text{m}$)' },
           { s: '$a$', d: 'Abstand des $n$-ten Maximums vom $0.$ Maximum auf dem Schirm $[\\text{m}]$' },
           { s: '$e$', d: 'Abstand Gitter ↔ Schirm $[\\text{m}]$' },
           { s: '$n$', d: 'Beugungsordnung ($1, 2, 3, \\dots$)' }
@@ -670,10 +691,9 @@ window.PHYSIK_FORMULAS = [
         rearranged: [
           String.raw`\alpha = \arctan\!\left(\frac{a}{e}\right)`,
           String.raw`\lambda = \frac{d \cdot \sin(\alpha)}{n}`,
-          String.raw`n_{\max} = \left\lfloor \frac{d}{\lambda} \right\rfloor \quad (\text{da }\sin\alpha \le 1)`,
-          String.raw`a \approx \frac{n \cdot \lambda \cdot e}{d} \quad (\text{nur für }\alpha < 10^\circ!)`
+          String.raw`n_{\max} = \left\lfloor \frac{d}{\lambda} \right\rfloor \quad (\text{da }\sin\alpha \le 1)`
         ],
-        pitfall: 'CD-KLAUSUR-FALLE: Beim Auflösen nach $d$ wird GETEILT ($d = \\frac{n\\lambda}{\\sin\\alpha}$), NICHT multipliziert! Und bei großen Winkeln ($\\alpha > 10^\\circ$, typisch für CD!) NICHT $\\sin\\alpha \\approx \\tan\\alpha$ schummeln, sondern erst exakt $\\alpha = \\arctan(\\frac{a}{e})$ ausrechnen (GTR auf DEG)!',
+        pitfall: 'CD-KLAUSUR-FALLE: Beim Auflösen nach $d$ wird GETEILT ($d = \\frac{n\\lambda}{\\sin\\alpha}$), NICHT multipliziert! Und bei großen Winkeln ($\\alpha > 10^\\circ$, typisch für CD/Gitter!) NICHT $\\sin\\alpha \\approx \\tan\\alpha$ schummeln, sondern erst exakt $\\alpha = \\arctan(\\frac{a}{e})$ ausrechnen (GTR auf DEG)!',
         chapterId: 'sec-q3-light'
       }
     ]
@@ -727,7 +747,7 @@ window.PHYSIK_REFERENCE_TOOLS = {
       branches: [
         { label: 'Brechung / Totalreflexion / Glasfaser?', formulaIds: ['f-refract', 'f-wave'] },
         { label: 'Bewegte Quelle (Sirene / Ultraschall)?', formulaIds: ['f-doppler', 'f-wave'] },
-        { label: 'Gitter, CD, Doppelspalt, Mikrowelle?', formulaIds: ['f-grating', 'f-standing', 'f-interf'] },
+        { label: 'Doppelspalt, Gitter, CD, Mikrowelle?', formulaIds: ['f-doubleslit', 'f-grating', 'f-standing', 'f-interf'] },
         { label: 'Messwerte linearisieren (Gerade)?', formulaIds: ['f-lin', 'f-rc', 'f-pendel'] }
       ]
     }

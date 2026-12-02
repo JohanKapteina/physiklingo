@@ -220,30 +220,35 @@ window.FORMULA_CINEMAS = [
   {
     id: 'cinema-light',
     chapterId: 'sec-q3-light',
-    kicker: '🎬 Formel-Kino 8 · Q3 Interferenz & Optisches Gitter',
-    title: 'Wie am Gitter aus Gangunterschied & Winkel Wellenlänge λ oder CD-Spurabstand d werden',
-    transferHint: 'Passt für: Doppelspalt, Optisches Gitter, CD/DVD/Blu-ray-Spurabstand & stehende Mikrowellen.',
+    kicker: '🎬 Formel-Kino 8 · Q3 Doppelspalt & Optisches Gitter',
+    title: 'Wie am Doppelspalt & Gitter aus dem Gangunterschied Δs alle Maxima, Minima & CD-Spurabstände folgen',
+    transferHint: 'Passt für: Young-Doppelspalt (Maxima & Minima), Kleinwinkelnäherung, Optisches Gitter & CD/DVD/Blu-ray.',
     beats: [
       {
-        label: '1 · Zwei Bedingungen',
-        latex: String.raw`\color{#38bdf8}{\Delta s = n \cdot \lambda \;\text{(Maximum)}} \qquad \text{und} \qquad \color{#fbbf24}{\sin(\alpha) = \frac{\Delta s}{d}}`,
-        caption: '<strong>Konstruktive Interferenz:</strong> Helle Maxima entstehen nur dort, wo der Gangunterschied $\\Delta s$ ein ganzes Vielfaches $n \\cdot \\lambda$ beträgt. Am Spaltabstand $d$ gilt geometrisch $\\sin\\alpha = \\frac{\\Delta s}{d}$.'
+        label: '1 · Gangunterschied Δs am Doppelspalt',
+        latex: String.raw`\color{#fbbf24}{\Delta s = d \cdot \sin(\alpha)} \qquad \Longrightarrow \qquad \begin{cases} \color{#34d399}{\Delta s = n \cdot \lambda} & \text{(Maximum)} \\ \color{#fb7185}{\Delta s = \bigl(n + \tfrac{1}{2}\bigr)\lambda} & \text{(Minimum)} \end{cases}`,
+        caption: '<strong>Der Kern von Doppelspalt &amp; Gitter:</strong> Der untere Strahl läuft um $\\Delta s = d\\sin\\alpha$ weiter. Passt da eine ganze Zahl von Wellenlängen rein $\\Rightarrow$ <strong>helles Maximum</strong>; eine halbzahlige ($\\frac{1}{2}\\lambda, \\frac{3}{2}\\lambda$) $\\Rightarrow$ <strong>dunkles Minimum</strong>!'
       },
       {
-        label: '2 · Gittergleichung',
-        latex: String.raw`\sin(\alpha) \;=\; \frac{n \cdot \lambda}{d} \qquad \text{mit} \qquad \tan(\alpha) \;=\; \frac{a}{e}`,
-        caption: '<strong>Winkel aus dem Schirmbild:</strong> Misst du Abstand $a$ zwischen $0.$ und $n.$ Maximum sowie Schirmabstand $e$, liefert $\\alpha = \\arctan\\!\\left(\\frac{a}{e}\\right)$ den genauen Beugungswinkel!'
+        label: '2 · Exakte Gleichung (Doppelspalt & Gitter)',
+        latex: String.raw`\sin(\alpha_n) \;=\; \frac{n \cdot \lambda}{d} \qquad \text{mit} \qquad \tan(\alpha_n) \;=\; \frac{a_n}{e}`,
+        caption: '<strong>Winkel aus dem Schirmbild:</strong> Misst du Abstand $a_n$ vom $0.$ Maximum sowie Schirmabstand $e$, liefert $\\alpha_n = \\arctan\\!\\left(\\frac{a_n}{e}\\right)$ den genauen Winkel — gilt exakt für <strong>Doppelspalt UND Gitter</strong>!'
       },
       {
-        label: '3 · Nach λ umstellen',
-        latex: String.raw`\lambda \;=\; \frac{d \cdot \sin(\alpha)}{n}`,
-        caption: '<strong>Lichtfarbe vermessen:</strong> Kennst du das Gitter (z. B. $570$ Spalte/mm $\\Rightarrow d = \\frac{1}{570}\\,\\text{mm}$), liefert diese Formel sofort $\\lambda$ (z. B. $447\\,\\text{nm}$ für blaues Licht!).'
+        label: '3 · Kleinwinkelnäherung am Doppelspalt',
+        latex: String.raw`\alpha < 10^\circ:\; \sin(\alpha) \approx \tan(\alpha) \;\Longrightarrow\; \frac{n\cdot\lambda}{d} \approx \frac{a_n}{e} \;\Longrightarrow\; \color{#38bdf8}{a_n \approx \frac{n \cdot \lambda \cdot e}{d}}`,
+        caption: '<strong>Doppelspalt-Spezialtrick:</strong> Beim Doppelspalt ist $d$ oft größer ($\\sim 50\\,\\mu\\text{m}$) $\\Rightarrow$ Winkel sind klein! Dann liegen alle Maxima fast <strong>äquidistant</strong> mit Abstand $\\Delta a = \\frac{\\lambda \\cdot e}{d}$ — doppeltes $d$ halbiert den Streifenabstand!'
       },
       {
-        label: '4 · Nach d umstellen (CD-Falle!)',
+        label: '4 · Nach λ umstellen (Laser vermessen)',
+        latex: String.raw`\lambda \;=\; \frac{d \cdot \sin(\alpha)}{n} \qquad \Bigl(\text{bzw. kleinwinklig: }\; \lambda \approx \frac{a_n \cdot d}{n \cdot e}\Bigr)`,
+        caption: '<strong>Lichtfarbe bestimmen:</strong> Kennst du den Spaltabstand $d$ (z. B. $570$ Spalte/mm $\\Rightarrow d = \\frac{1}{570}\\,\\text{mm}$), liefert diese Formel direkt die Wellenlänge $\\lambda$!'
+      },
+      {
+        label: '5 · Nach d umstellen (CD-Falle!)',
         latex: String.raw`d \;=\; \frac{n \cdot \lambda}{\sin(\alpha)} \qquad \Bigl(\text{GETEILT durch }\sin\alpha\text{, nicht mal!}\Bigr)`,
         isResult: true,
-        caption: '<strong>Klausur-Falle entschärft!</strong> Um die Gitterkonstante $d$ einer CD zu bestimmen, wandert $d$ nach links und $\\sin\\alpha$ in den <strong>Nenner</strong> — mit $651\\,\\text{nm}$ und $25{,}54^\\circ$ kommt exakt $d \\approx 1{,}51\\,\\mu\\text{m}$ heraus!'
+        caption: '<strong>Klausur-Falle entschärft!</strong> Beim Auflösen nach $d$ wandert $\\sin\\alpha$ in den <strong>Nenner</strong> — und bei großen Winkeln (CD: $25{,}54^\\circ$) immer die exakte $\\sin$/$\\tan$-Formel nutzen ($d \\approx 1{,}51\\,\\mu\\text{m}$), nie die Kleinwinkelnäherung!'
       }
     ]
   }
