@@ -175,6 +175,65 @@ window.PHYSIK_KLAUSUR = {
           solution: '1) Aus $U(t) = U_0 \\cdot e^{-\\frac{t}{R \\cdot C}}$ folgt durch Logarithmieren $\\ln\\!\\bigl(U(t)\\bigr) = \\ln(U_0) - \\frac{1}{R \\cdot C} \\cdot t$. Das hat die Geradenform $y = b + m \\cdot t$ mit Steigung $m = -\\frac{1}{R \\cdot C}$.<br>2) $C = -\\frac{1}{m \\cdot R} = \\frac{1}{1{,}6\\,\\text{s}^{-1} \\cdot 5000\\,\\Omega} = 1{,}25 \\cdot 10^{-4}\\,\\text{F} = 125\\,\\mu\\text{F}$!'
         }
       ]
+    },
+    {
+      id: 'exam_D',
+      code: 'Aufgabenstellung D (Q3 · Wellen & Licht)',
+      title: 'Stehende Mikrowellen, CD-Gitter & Brechung',
+      subtitle: 'Q3-Komplettaufgabe: Reflexion an Metallplatte, Optisches Gitter (CD), Fehleranalyse & Dopplereffekt',
+      totalBE: 50,
+      topics: ['Q3: Stehende Welle', 'Optisches Gitter', 'Brechung', 'Dopplereffekt'],
+      materials: [
+        {
+          title: 'Material 1: Stehende Mikrowelle & CD-Reflexionsgitter',
+          body: 'Vor einer Metallplatte entsteht durch Reflexion eine stehende Mikrowelle; benachbarte Intensitätsmaxima werden bei $x_1 = 3{,}9\\,\\text{cm}$ und $x_2 = 11{,}8\\,\\text{cm}$ gemessen. In einem zweiten Versuch beleuchtet ein roter Laser ($\\lambda = 651\\,\\text{nm}$) eine CD als Gitter; bei Schirmabstand $e = 9{,}0\\,\\text{cm}$ liegt das $1.$ Maximum im Abstand $a = 4{,}3\\,\\text{cm}$ vom $0.$ Maximum.'
+        },
+        {
+          title: 'Material 2: Schallbrechung & Dopplereffekt',
+          body: 'Eine Schallwelle tritt aus $20\\,{}^\\circ\\text{C}$ warmer Luft ($v_1 = 343\\,\\frac{\\text{m}}{\\text{s}}$) unter $\\alpha = 30^\\circ$ in $0\\,{}^\\circ\\text{C}$ kalte Luft ($v_2 = 331\\,\\frac{\\text{m}}{\\text{s}}$) ein. Zudem nähert sich ein Einsatzfahrzeug ($f_0 = 440\\,\\text{Hz}$) mit $v_Q = 34{,}3\\,\\frac{\\text{m}}{\\text{s}}$ einem ruhenden Beobachter.'
+        }
+      ],
+      subtasks: [
+        {
+          id: 'exD_1',
+          num: '1.',
+          be: 10,
+          prompt: 'Erkläre die Entstehung der stehenden Mikrowelle vor der Metallplatte (und warum die gemessene Intensität in den Minima nicht exakt $0$ erreicht) und berechne die Frequenz $f$ in $\\text{MHz}$.',
+          numericCheck: { label: 'Mikrowellenfrequenz f', unit: 'MHz', answer: 1899, tolerance: 25 },
+          solution: '1) Überlagerung von gesendeter und reflektierter Welle gleicher Frequenz $\\Rightarrow$ konstruktive (Maxima) und destruktive (Minima) Interferenz. Da die reflektierte Welle durch längeren Weg schwächer ist, löschen sich die Amplituden nicht vollständig aus ($I_{\\min} > 0$).<br>2) $\\Delta x = 11{,}8 - 3{,}9 = 7{,}9\\,\\text{cm} = \\frac{\\lambda}{2} \\Rightarrow \\lambda = 0{,}158\\,\\text{m} \\Rightarrow f = \\frac{c}{\\lambda} = \\frac{3{,}0 \\cdot 10^8}{0{,}158} \\approx 1899\\,\\text{MHz}$.'
+        },
+        {
+          id: 'exD_2',
+          num: '2.',
+          be: 10,
+          prompt: 'Bestimme aus Material 1 die Gitterkonstante (Spurabstand) $d$ der CD in $\\mu\\text{m}$ und erläutere die Auswirkung eines systematisch ZU GROSS gemessenen Schirmabstands $e$ auf das Ergebnis $d$.',
+          numericCheck: { label: 'CD-Spurabstand d', unit: 'µm', answer: 1.51, tolerance: 0.06 },
+          solution: '1) $\\alpha = \\arctan\\!\\left(\\frac{a}{e}\\right) = \\arctan\\!\\left(\\frac{4{,}3}{9{,}0}\\right) \\approx 25{,}54^\\circ$. Aus $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ folgt $d = \\frac{\\lambda}{\\sin\\alpha} = \\frac{651\\,\\text{nm}}{\\sin(25{,}54^\\circ)} \\approx 1510\\,\\text{nm} = 1{,}51\\,\\mu\\text{m}$!<br>2) Ist $e$ zu groß $\\Rightarrow \\alpha$ zu klein $\\Rightarrow \\sin\\alpha$ im Nenner zu klein $\\Rightarrow$ berechnetes $d$ fällt ZU GROSS aus!'
+        },
+        {
+          id: 'exD_3',
+          num: '3.',
+          be: 10,
+          prompt: 'Vergleiche mechanische Wellen (z. B. Schall) und elektromagnetische Wellen (z. B. Licht, Mikrowellen) hinsichtlich Medium, Schwingungsart, Ausbreitungsgeschwindigkeit und Brechung beim Übergang ins dichtere Medium.',
+          solution: '• Gemeinsamkeiten: Interferenz, Beugung, Brechung, Reflexion, stehende Wellen, $v = \\lambda \\cdot f$.<br>• Unterschiede: Mechanische Wellen brauchen Materie (longitudinal oder transversal) und werden im dichteren Medium SCHNELLER; EM-Wellen laufen auch im Vakuum mit $c$, sind stets transversal ($\\vec{E} \\perp \\vec{B} \\perp \\vec{c}$, polarisierbar) und werden im dichteren Medium LANGSAMER.'
+        },
+        {
+          id: 'exD_4',
+          num: '4.',
+          be: 10,
+          prompt: 'Berechne den Brechungswinkel $\\beta$ (in Grad) der Schallwelle in Material 2 und begründe, welche physikalische Größe beim Übergang in die kalte Luftschicht konstant bleibt.',
+          numericCheck: { label: 'Brechungswinkel β', unit: '°', answer: 28.85, tolerance: 0.3 },
+          solution: '1) $\\sin\\beta = \\frac{v_2}{v_1} \\cdot \\sin\\alpha = \\frac{331}{343} \\cdot \\sin(30^\\circ) \\approx 0{,}4825 \\Rightarrow \\beta \\approx 28{,}85^\\circ$ (zum Lot hin, da Schall in kalter Luft langsamer ist!).<br>2) Die Frequenz $f$ bleibt konstant; $v$ und $\\lambda$ verringern sich proportional.'
+        },
+        {
+          id: 'exD_5',
+          num: '5.',
+          be: 10,
+          prompt: 'Berechne die beobachtete Frequenz $f_B$ (in $\\text{Hz}$) des sich nähernden Einsatzfahrzeugs in Material 2 und erkläre anschaulich, warum der Ton beim Vorbeifahren plötzlich tiefer wird.',
+          numericCheck: { label: 'Beobachtete Frequenz f_B', unit: 'Hz', answer: 488.9, tolerance: 2.0 },
+          solution: '1) Annäherung (Minus im Nenner): $f_B = \\frac{f_0}{1 - \\frac{v_Q}{v}} = \\frac{440\\,\\text{Hz}}{1 - \\frac{34{,}3}{343}} = \\frac{440}{0{,}9} \\approx 488{,}9\\,\\text{Hz}$.<br>2) Beim Näherkommen werden Wellenberge zusammengeschoben ($\\lambda$ kürzer $\\Rightarrow f$ höher); beim Entfernen ziehen sie sich auseinander ($f = \\frac{440}{1{,}1} = 400\\,\\text{Hz}$).'
+        }
+      ]
     }
   ]
 };

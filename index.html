@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physik Studio — Q1 &amp; Q2 Interaktives System-Skript</title>
+  <title>Physik Studio — Q1, Q2 &amp; Q3 Interaktives System-Skript</title>
   <link rel="stylesheet" href="vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,7 +15,7 @@
         <span class="brand-dot" aria-hidden="true">Φ</span>
         <div>
           <span class="brand-title">Physik Studio</span>
-          <span class="brand-tag">Q1 &amp; Q2 · System-Skript</span>
+          <span class="brand-tag">Q1 · Q2 · Q3 · System-Skript</span>
         </div>
       </div>
 
@@ -43,7 +43,7 @@
         <!-- Left Sticky Chapter Outline -->
         <aside class="outline-rail" aria-label="Kapitelnavigation">
           <div class="outline-card apple-card">
-            <div class="outline-kicker">Q1 &amp; Q2 · Fahrplan</div>
+            <div class="outline-kicker">Q1 · Q2 · Q3 · Fahrplan</div>
             <div class="outline-group-title">Q1 · Felder &amp; Teilchen</div>
             <a href="#sec-q1-grav" class="outline-link active" data-sec="sec-q1-grav">
               <span class="dot green"></span> 1. Gravitation &amp; Kepler
@@ -66,10 +66,18 @@
               <span class="dot amber"></span> 6. Messdaten &amp; Linearisierung
             </a>
 
+            <div class="outline-group-title" style="margin-top:14px;">Q3 · Wellen &amp; Licht</div>
+            <a href="#sec-q3-waves" class="outline-link" data-sec="sec-q3-waves">
+              <span class="dot rose"></span> 7. Wellen, Brechung &amp; Doppler
+            </a>
+            <a href="#sec-q3-light" class="outline-link" data-sec="sec-q3-light">
+              <span class="dot rose"></span> 8. Interferenz, Gitter &amp; Stehende W.
+            </a>
+
             <div class="outline-footer">
               <div class="outline-progress-label">
                 <span>Durchgearbeitet</span>
-                <strong id="script-explored-count">0 / 6</strong>
+                <strong id="script-explored-count">0 / 8</strong>
               </div>
               <div class="mini-progress-track">
                 <div class="mini-progress-fill" id="script-explored-bar" style="width:0%"></div>
@@ -112,12 +120,12 @@
       <div class="drawer-head">
         <div>
           <div class="kicker-sm">Schnell-Nachschlagewerk</div>
-          <h3>📐 Q1 &amp; Q2 Tafelwerk-Wegweiser</h3>
+          <h3>📐 Q1, Q2 &amp; Q3 Tafelwerk-Wegweiser</h3>
         </div>
         <button class="icon-close" id="close-drawer-btn" aria-label="Schließen">✕</button>
       </div>
       <div class="drawer-search-wrap">
-        <input type="search" id="drawer-search" class="apple-input" placeholder="Suche z. B. Kreisbahn, Trafo, Parabel, Finger, Steigung..." />
+        <input type="search" id="drawer-search" class="apple-input" placeholder="Suche z. B. Kreisbahn, Trafo, Gitter, CD, Doppler, Totalreflexion..." />
       </div>
       <div class="drawer-body" id="drawer-body"></div>
     </div>

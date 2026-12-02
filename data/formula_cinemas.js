@@ -186,5 +186,65 @@ window.FORMULA_CINEMAS = [
         caption: '<strong>Wurzel ziehen — fertig!</strong> Direkt ablesbar für jedes Gerät: Finger am S-Bahn-Taster ⇒ $C\\uparrow$ im Nenner ⇒ <strong>$f_0$ sinkt</strong>! Metallstück senkt $L$ ⇒ <strong>$f_0$ steigt</strong>!'
       }
     ]
+  },
+  {
+    id: 'cinema-waves',
+    chapterId: 'sec-q3-waves',
+    kicker: '🎬 Formel-Kino 7 · Q3 Mechanische Wellen & Brechung',
+    title: 'Wie aus einer einfachen Schwingung die Wellengleichung y(x,t) & das Brechungsgesetz entstehen',
+    transferHint: 'Passt für: Schall-, Wasser-, Seil- und Erdbebenwellen, Brechung an Grenzflächen & Totalreflexion (Glasfaser).',
+    beats: [
+      {
+        label: '1 · Ein einzelner Oszillator',
+        latex: String.raw`\color{#38bdf8}{y(t) = y_{\max} \cdot \sin(\omega \cdot t)} \qquad \text{und} \qquad \color{#fbbf24}{v = \lambda \cdot f}`,
+        caption: '<strong>Start am Erreger ($x = 0$):</strong> Der erste Punkt schwingt harmonisch auf und ab. Die Welle breitet sich mit Geschwindigkeit $v = \\lambda \\cdot f$ nach rechts aus.'
+      },
+      {
+        label: '2 · La-Ola-Verzögerung',
+        latex: String.raw`y(x,t) \;=\; y_{\max} \cdot \sin\!\left(\omega \cdot \Bigl(t \;-\; \color{#a78bfa}{\frac{x}{v}}\Bigr)\right)`,
+        caption: '<strong>Warum das Minus?</strong> Bis die Welle den Ort $x$ erreicht, vergeht die Laufzeit $\\Delta t = \\frac{x}{v}$! Deshalb schwingt ein weiter rechts liegender Punkt zeitlich verzögert.'
+      },
+      {
+        label: '3 · ω & v einsetzen → f kürzt sich!',
+        latex: String.raw`\omega \cdot \frac{x}{v} \;=\; \frac{2\pi \cdot \color{#fb7185}{\cancel{f}} \cdot x}{\lambda \cdot \color{#fb7185}{\cancel{f}}} \;=\; 2\pi \cdot \frac{x}{\lambda}`,
+        caption: '<strong>Sauberes Kürzen!</strong> Setzen wir $\\omega = 2\\pi f$ und $v = \\lambda f$ ein, kürzt sich die Frequenz $f$ direkt heraus — übrig bleibt der räumliche Phasenanteil $2\\pi \\frac{x}{\\lambda}$!'
+      },
+      {
+        label: '4 · Wellengleichung & Brechung!',
+        latex: String.raw`y(x,t) = y_{\max}\cdot\sin\!\left(2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right) \qquad\cdot\qquad \frac{\sin\alpha}{\sin\beta} = \frac{v_1}{v_2} = \frac{\lambda_1}{\lambda_2}`,
+        isResult: true,
+        caption: '<strong>Fertig!</strong> Und beim Medienwechsel (Brechung) bleibt $f$ konstant — also kürzt sich $f$ auch in $\\frac{v_1}{v_2} = \\frac{\\lambda_1 \\cdot f}{\\lambda_2 \\cdot f}$ heraus!'
+      }
+    ]
+  },
+  {
+    id: 'cinema-light',
+    chapterId: 'sec-q3-light',
+    kicker: '🎬 Formel-Kino 8 · Q3 Interferenz & Optisches Gitter',
+    title: 'Wie am Gitter aus Gangunterschied & Winkel Wellenlänge λ oder CD-Spurabstand d werden',
+    transferHint: 'Passt für: Doppelspalt, Optisches Gitter, CD/DVD/Blu-ray-Spurabstand & stehende Mikrowellen.',
+    beats: [
+      {
+        label: '1 · Zwei Bedingungen',
+        latex: String.raw`\color{#38bdf8}{\Delta s = n \cdot \lambda \;\text{(Maximum)}} \qquad \text{und} \qquad \color{#fbbf24}{\sin(\alpha) = \frac{\Delta s}{d}}`,
+        caption: '<strong>Konstruktive Interferenz:</strong> Helle Maxima entstehen nur dort, wo der Gangunterschied $\\Delta s$ ein ganzes Vielfaches $n \\cdot \\lambda$ beträgt. Am Spaltabstand $d$ gilt geometrisch $\\sin\\alpha = \\frac{\\Delta s}{d}$.'
+      },
+      {
+        label: '2 · Gittergleichung',
+        latex: String.raw`\sin(\alpha) \;=\; \frac{n \cdot \lambda}{d} \qquad \text{mit} \qquad \tan(\alpha) \;=\; \frac{a}{e}`,
+        caption: '<strong>Winkel aus dem Schirmbild:</strong> Misst du Abstand $a$ zwischen $0.$ und $n.$ Maximum sowie Schirmabstand $e$, liefert $\\alpha = \\arctan\\!\\left(\\frac{a}{e}\\right)$ den genauen Beugungswinkel!'
+      },
+      {
+        label: '3 · Nach λ umstellen',
+        latex: String.raw`\lambda \;=\; \frac{d \cdot \sin(\alpha)}{n}`,
+        caption: '<strong>Lichtfarbe vermessen:</strong> Kennst du das Gitter (z. B. $570$ Spalte/mm $\\Rightarrow d = \\frac{1}{570}\\,\\text{mm}$), liefert diese Formel sofort $\\lambda$ (z. B. $447\\,\\text{nm}$ für blaues Licht!).'
+      },
+      {
+        label: '4 · Nach d umstellen (CD-Falle!)',
+        latex: String.raw`d \;=\; \frac{n \cdot \lambda}{\sin(\alpha)} \qquad \Bigl(\text{GETEILT durch }\sin\alpha\text{, nicht mal!}\Bigr)`,
+        isResult: true,
+        caption: '<strong>Klausur-Falle entschärft!</strong> Um die Gitterkonstante $d$ einer CD zu bestimmen, wandert $d$ nach links und $\\sin\\alpha$ in den <strong>Nenner</strong> — mit $651\\,\\text{nm}$ und $25{,}54^\\circ$ kommt exakt $d \\approx 1{,}51\\,\\mu\\text{m}$ heraus!'
+      }
+    ]
   }
 ];

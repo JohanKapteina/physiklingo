@@ -1,4 +1,4 @@
-// ==================== YUNO-STYLE CAUSE-EFFECT FLOWS & TRANSFER PLAYBOOKS (TRUE LATEX!) ====================
+// ==================== YUNO-STYLE ANIMATED DOMINO CAUSE-EFFECT FLOWS & TRANSFER PLAYBOOKS (Q1, Q2 & Q3) ====================
 window.SCRIPT_CHAPTERS = [
   {
     id: 'sec-q1-grav',
@@ -14,20 +14,20 @@ window.SCRIPT_CHAPTERS = [
     cinemaId: 'cinema-grav',
     labId: 'lab-grav',
     causeFlow: {
-      title: 'Kausalkette: Weltraumteleskop außerhalb der Erdbahn',
+      title: 'Wirkungskette: Weltraumteleskop außerhalb der Erdbahn',
       normalLabel: 'Kepler-Teleskop (ohne Erdhilfe)',
       altLabel: 'Was wäre wenn? PLATO am Punkt L₂!',
       normal: [
-        { k: '1 · Start', t: 'Größerer Bahnradius $r$', d: 'Kepler kreist weiter außen als die Erde ($150{,}1$ vs. $149{,}6\\,\\text{Mio. km}$).' },
-        { k: '2 · Kraft', t: 'Schwächere Gravitation', d: '$F_G \\propto \\frac{1}{r^2}$ nimmt nach außen quadratisch ab.' },
-        { k: '3 · Tempo', t: 'Kleineres Bahntempo $v$', d: 'Wegen $v \\propto \\frac{1}{\\sqrt{r}}$ läuft Kepler langsamer als die Erde.' },
-        { k: '4 · Folge', t: 'Abstand wächst stetig', d: 'Die Erde zieht davon — das Teleskop fällt jedes Jahr weiter zurück.' }
+        { k: '1 · Ursache', sym: '$r \\uparrow$', dir: 'up', t: 'Größerer Bahnradius', d: 'Kepler kreist weiter außen als die Erde ($150{,}1$ vs. $149{,}6\\,\\text{Mio. km}$).' },
+        { k: '2 · Feld', sym: '$F_G \\downarrow$', dir: 'down', t: 'Schwächere Gravitation', d: '$F_G \\propto \\frac{1}{r^2}$ nimmt nach außen quadratisch ab.' },
+        { k: '3 · Tempo', sym: '$v \\downarrow$', dir: 'down', t: 'Kleineres Bahntempo', d: 'Wegen $v = \\sqrt{\\frac{G\\cdot M}{r}} \\propto \\frac{1}{\\sqrt{r}}$ läuft Kepler langsamer als die Erde.' },
+        { k: '4 · Folge', sym: '$\\Delta s \\uparrow$', dir: 'res', t: 'Abstand wächst stetig', d: 'Die Erde zieht davon — das Teleskop fällt jedes Jahr weiter zurück.' }
       ],
       alt: [
-        { k: '1 · Position', t: 'Exakt hinter der Erde ($L_2$)', d: 'PLATO liegt auf der Linie Sonne–Erde ($1{,}5\\,\\text{Mio. km}$ hinter der Erde).' },
-        { k: '2 · Zusatzkraft', t: 'Erde + Sonne ziehen gemeinsam', d: '$F_{\\text{ges}} = F_{\\text{Sonne}} + F_{\\text{Erde}} = 12{,}50\\,\\text{N} + 0{,}38\\,\\text{N} = 12{,}88\\,\\text{N}$!' },
-        { k: '3 · Effekt', t: 'Höhere Radialkraft $F_R$', d: 'Durch den Extra-Zug der Erde kann PLATO trotz größerem $r$ schneller kreisen.' },
-        { k: '4 · Folge', t: 'Synchron mit der Erde!', d: 'Umlaufzeit beträgt exakt $365\\,\\text{Tage}$ — PLATO bleibt dauerhaft im Erdschatten!' }
+        { k: '1 · Position', sym: '$L_2$', dir: 'const', t: 'Exakt hinter der Erde', d: 'PLATO liegt auf der Linie Sonne–Erde ($1{,}5\\,\\text{Mio. km}$ hinter der Erde).' },
+        { k: '2 · Zusatzkraft', sym: '$F_S + F_E$', dir: 'up', t: 'Erde + Sonne ziehen mit', d: '$F_{\\text{ges}} = F_{\\text{Sonne}} + F_{\\text{Erde}} = 12{,}51\\,\\text{N} + 0{,}38\\,\\text{N} = 12{,}89\\,\\text{N}$!' },
+        { k: '3 · Effekt', sym: '$F_R \\uparrow$', dir: 'up', t: 'Höhere Radialkraft', d: 'Durch den Extra-Zug der Erde kann PLATO trotz größerem $r$ schneller kreisen.' },
+        { k: '4 · Folge', sym: '$T = 365\\,\\text{d}$', dir: 'res', t: 'Synchron im Erdschatten!', d: 'Die Umlaufzeit beträgt exakt $1$ Jahr — PLATO fliegt immer im Schatten der Erde mit!' }
       ]
     },
     playbook: {
@@ -75,20 +75,20 @@ window.SCRIPT_CHAPTERS = [
     cinemaId: 'cinema-rc',
     labId: 'lab-cap',
     causeFlow: {
-      title: 'Kausalkette: Plattenabstand $d$ wird verdoppelt!',
+      title: 'Wirkungskette: Plattenabstand $d$ wird verdoppelt!',
       normalLabel: 'Batterie ABGETRENNT (Q konstant)',
       altLabel: 'Was wäre wenn? Batterie BLEIBT DRAN!',
       normal: [
-        { k: '1 · Eingriff', t: 'Platten auseinanderziehen ($2d$)', d: 'Die Ladung $Q$ kann nirgendwo abfließen — sie bleibt fest auf den Platten.' },
-        { k: '2 · Kapazität', t: '$C$ halbiert sich', d: 'Wegen $C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$ sinkt die Speicherfähigkeit auf die Hälfte.' },
-        { k: '3 · Spannung', t: '$U$ verdoppelt sich!', d: 'Aus $U = \\frac{Q}{C}$ folgt doppelte Spannung — $E = \\frac{U}{d}$ bleibt dabei konstant!' },
-        { k: '4 · Energie', t: '$W = \\frac{1}{2} Q U$ verdoppelt sich', d: 'Woher kommt die Extra-Energie? Aus deiner mechanischen Zugarbeit gegen die Anziehung!' }
+        { k: '1 · Eingriff', sym: '$d \\cdot 2$', dir: 'up', t: 'Platten auseinanderziehen', d: 'Die Ladung $Q$ kann nirgendwo abfließen — sie bleibt fest auf den Platten gefangen.' },
+        { k: '2 · Kapazität', sym: '$C \\div 2$', dir: 'down', t: 'Kapazität halbiert sich', d: 'Wegen $C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$ sinkt die Speicherfähigkeit auf die Hälfte.' },
+        { k: '3 · Spannung', sym: '$U \\cdot 2$', dir: 'up', t: 'Spannung verdoppelt sich!', d: 'Aus $U = \\frac{Q}{C}$ folgt doppelte Spannung — die Feldstärke $E = \\frac{U}{d}$ bleibt konstant!' },
+        { k: '4 · Energie', sym: '$W \\cdot 2$', dir: 'res', t: 'Feldenergie verdoppelt', d: 'Woher kommt die Extra-Energie? Aus deiner mechanischen Zugarbeit gegen die Anziehung!' }
       ],
       alt: [
-        { k: '1 · Eingriff', t: 'Platten auseinanderziehen ($2d$)', d: 'Die Batterie hält die Spannung $U$ dauerhaft konstant.' },
-        { k: '2 · Kapazität', t: '$C$ halbiert sich', d: 'Geometrie-Effekt ist identisch: $C \\propto \\frac{1}{d}$.' },
-        { k: '3 · Ladung', t: '$Q$ halbiert sich!', d: 'Aus $Q = C \\cdot U$ fließt die Hälfte der Ladung zurück in die Batterie.' },
-        { k: '4 · Feld & Energie', t: '$E = \\frac{U}{d}$ und $W = \\frac{1}{2} C U^2$ halbieren sich', d: 'Das Feld zwischen den Platten wird halb so stark!' }
+        { k: '1 · Eingriff', sym: '$d \\cdot 2$', dir: 'up', t: 'Platten auseinanderziehen', d: 'Die angeschlossene Batterie hält die Spannung $U$ dauerhaft konstant.' },
+        { k: '2 · Kapazität', sym: '$C \\div 2$', dir: 'down', t: 'Kapazität halbiert sich', d: 'Der Geometrie-Effekt ist derselbe: $C \\propto \\frac{1}{d}$.' },
+        { k: '3 · Ladung', sym: '$Q \\div 2$', dir: 'down', t: 'Ladung fließt zurück!', d: 'Aus $Q = C \\cdot U$ fließt die Hälfte der Ladung zurück in die Batterie.' },
+        { k: '4 · Feld & Energie', sym: '$E, W \\div 2$', dir: 'res', t: 'Feld & Energie halbieren sich', d: '$E = \\frac{U}{d}$ und $W = \\frac{1}{2} C U^2$ sinken beide auf die Hälfte!' }
       ]
     },
     playbook: {
@@ -136,20 +136,20 @@ window.SCRIPT_CHAPTERS = [
     secondCinemaId: 'cinema-parabel',
     labId: 'lab-mag',
     causeFlow: {
-      title: 'Kausalkette: Zwei Ionen (Argon-38 vs. Argon-40) im Massenspektrometer',
+      title: 'Wirkungskette: Argon-38 vs. Argon-40 im Massenspektrometer',
       normalLabel: 'Langsames, leichtes Argon-38',
       altLabel: 'Was wäre wenn? Schnelles, schweres Argon-40!',
       normal: [
-        { k: '1 · Eintritt', t: 'Kleines $m$ & kleines $v$', d: 'Das leichte Ion verbringt viel Zeit $t = \\frac{s}{v}$ im elektrischen Querfeld.' },
-        { k: '2 · E-Feld', t: 'Starke Parabel-Ablenkung', d: 'Wegen $y \\propto \\frac{1}{m \\cdot v^2}$ wird es kräftig nach unten abgelenkt.' },
-        { k: '3 · B-Feld', t: 'Sehr enger Kreisradius $r$', d: 'Aus $r = \\frac{m \\cdot v}{q \\cdot B}$ ergibt kleines $m \\cdot v$ die engste Kurve.' },
-        { k: '4 · Detektor', t: 'Trifft ganz INNEN auf (Kurve 4)', d: 'Maximale Gesamtablenkung — eindeutig identifizierbar!' }
+        { k: '1 · Eintritt', sym: '$m\\downarrow, v\\downarrow$', dir: 'down', t: 'Leichtes, langsames Ion', d: 'Das leichte Ion verbringt viel Zeit $t = \\frac{s}{v}$ im elektrischen Querfeld.' },
+        { k: '2 · E-Feld', sym: '$y \\uparrow\\uparrow$', dir: 'up', t: 'Starke Parabel-Ablenkung', d: 'Wegen $y \\propto \\frac{1}{m \\cdot v^2}$ wird es kräftig nach unten abgelenkt.' },
+        { k: '3 · B-Feld', sym: '$r \\downarrow$', dir: 'down', t: 'Sehr enger Kreisradius', d: 'Aus $r = \\frac{m \\cdot v}{q \\cdot B}$ ergibt kleines $m \\cdot v$ die engste Kurve.' },
+        { k: '4 · Detektor', sym: 'Kurve (4)', dir: 'res', t: 'Trifft ganz INNEN auf!', d: 'Maximale Gesamtablenkung — eindeutig als langsames Ar-38 identifiziert!' }
       ],
       alt: [
-        { k: '1 · Eintritt', t: 'Großes $m$ & großes $v$', d: 'Das schwere Ion rast extrem schnell durch das E-Feld (kurze Zeit $t$).' },
-        { k: '2 · E-Feld', t: 'Winzige Ablenkung', d: 'Große Trägheit $m$ und großes $v^2$ machen den Strahl sehr „steif“.' },
-        { k: '3 · B-Feld', t: 'Großer Kreisradius $r$', d: 'Großer Impuls $m \\cdot v$ wehrt sich gegen die Kurve $\\Rightarrow$ weiter Bogen!' },
-        { k: '4 · Detektor', t: 'Trifft ganz AUSSEN auf (Kurve 1)', d: 'Minimale Gesamtablenkung — sauber getrennt von Ar-38!' }
+        { k: '1 · Eintritt', sym: '$m\\uparrow, v\\uparrow$', dir: 'up', t: 'Schweres, schnelles Ion', d: 'Das schwere Ion rast extrem schnell durch das E-Feld (kurze Zeit $t$).' },
+        { k: '2 · E-Feld', sym: '$y \\downarrow$', dir: 'down', t: 'Winzige Ablenkung', d: 'Große Trägheit $m$ und großes $v^2$ machen den Strahl sehr „steif“.' },
+        { k: '3 · B-Feld', sym: '$r \\uparrow\\uparrow$', dir: 'up', t: 'Großer Kreisradius', d: 'Großer Impuls $m \\cdot v$ wehrt sich gegen die Kurve $\\Rightarrow$ weiter Bogen!' },
+        { k: '4 · Detektor', sym: 'Kurve (1)', dir: 'res', t: 'Trifft ganz AUSSEN auf!', d: 'Minimale Gesamtablenkung — sauber getrennt von Argon-38!' }
       ]
     },
     playbook: {
@@ -196,20 +196,20 @@ window.SCRIPT_CHAPTERS = [
     cinemaId: 'cinema-ind',
     labId: 'lab-ind',
     causeFlow: {
-      title: 'Kausalkette: Warum der Transformator nur mit Wechselspannung arbeitet',
+      title: 'Wirkungskette: Warum der Transformator nur mit Wechselspannung arbeitet',
       normalLabel: 'Wechselspannung (~ AC) an Primärspule',
       altLabel: 'Was wäre wenn? Gleichspannung (⎓ DC) angeschlossen!',
       normal: [
-        { k: '1 · Primärstrom', t: '$I_p(t)$ wechselt ständig', d: 'Sinusförmiger Wechselstrom ändert dauernd Betrag und Richtung.' },
-        { k: '2 · Eisenkern', t: 'Pulsierender Fluss $\\Phi(t)$', d: 'Der ferromagnetische Kern führt das Wechselfeld zur Sekundärspule.' },
-        { k: '3 · Induktion', t: '$\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} \\neq 0$ dauerhaft!', d: 'In jeder Windung von $N_s$ wird ständig Spannung induziert.' },
-        { k: '4 · Ergebnis', t: '$U_s = U_p \\cdot \\frac{N_s}{N_p}$', d: 'Spannung lässt sich hoch- oder runtertransformieren (bei $P_p = P_s$)!' }
+        { k: '1 · Primärstrom', sym: '$I_p(t)\\sim$', dir: 'up', t: 'Strom wechselt ständig', d: 'Sinusförmiger Wechselstrom ändert dauernd Betrag und Richtung.' },
+        { k: '2 · Eisenkern', sym: '$\\Phi(t)\\sim$', dir: 'up', t: 'Pulsierender Fluss', d: 'Der ferromagnetische Kern führt das Wechselfeld verlustarm zur Sekundärspule.' },
+        { k: '3 · Induktion', sym: '$\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}\\neq 0$', dir: 'const', t: 'Dauerhafte Induktion', d: 'In jeder Windung von $N_s$ wird ständig Spannung induziert.' },
+        { k: '4 · Ausgang', sym: '$U_s = U_p\\frac{N_s}{N_p}$', dir: 'res', t: 'Lampe leuchtet!', d: 'Spannung lässt sich hoch- oder runtertransformieren (bei $P_p = P_s$)!' }
       ],
       alt: [
-        { k: '1 · Primärstrom', t: '$I_p = \\text{konstant}$ (nach Einschalten)', d: 'Aus einer Batterie fließt ein völlig gleichmäßiger Strom.' },
-        { k: '2 · Eisenkern', t: 'Starres Magnetfeld $\\Phi = \\text{const.}$', d: 'Es gibt zwar ein Magnetfeld, aber es ändert sich nicht mehr.' },
-        { k: '3 · Induktion', t: '$\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} = 0$!', d: 'Ohne Flussänderung existiert keine Induktionsspannung.' },
-        { k: '4 · Ergebnis', t: '$U_s = 0\\,\\text{V}$ (Lampe AUS!)', d: 'Nur im winzigen Einschalt- und Ausschaltmoment zuckt die Spannung kurz!' }
+        { k: '1 · Primärstrom', sym: '$I_p = \\text{const}$', dir: 'const', t: 'Gleichmäßiger DC-Strom', d: 'Aus einer Batterie fließt nach dem Einschalten ein völlig starrer Strom.' },
+        { k: '2 · Eisenkern', sym: '$\\Phi = \\text{const}$', dir: 'const', t: 'Starres Magnetfeld', d: 'Es gibt zwar ein starkes Magnetfeld, aber es verändert sich nicht mehr.' },
+        { k: '3 · Induktion', sym: '$\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t} = 0$', dir: 'down', t: 'Keine Flussänderung!', d: 'Ohne Änderung von $\\Phi$ entsteht laut Faraday keinerlei Induktionsspannung.' },
+        { k: '4 · Ausgang', sym: '$U_s = 0\\,\\text{V}$', dir: 'down', t: 'Lampe bleibt AUS!', d: 'Nur im winzigen Einschalt- und Ausschaltmoment zuckt die Spannung kurz!' }
       ]
     },
     playbook: {
@@ -256,20 +256,20 @@ window.SCRIPT_CHAPTERS = [
     cinemaId: 'cinema-lc',
     labId: 'lab-lc',
     causeFlow: {
-      title: 'Kausalkette: Berliner S-Bahn-Taster (Abi 2020 B) — 5 BE auf einen Blick!',
+      title: 'Wirkungskette: Berliner S-Bahn-Taster (Abi 2020 B) — 5 BE auf einen Blick!',
       normalLabel: '👆 Finger nähert sich dem Taster',
-      altLabel: 'Was wäre wenn? Metalldetektor (Spule nähert sich Alu)!',
+      altLabel: 'Was wäre wenn? Metalldetektor (Spule über Alu)!',
       normal: [
-        { k: '1 · Dielektrikum', t: 'Wasser ($\\varepsilon_r \\approx 80$) im Streufeld', d: 'Der Finger besteht überwiegend aus Wasser und tritt ins E-Feld des Tasters ein.' },
-        { k: '2 · Bauteil', t: 'Kapazität $C$ steigt', d: 'Wegen $C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$ wird der Kondensator deutlich größer.' },
-        { k: '3 · Frequenz', t: 'Eigenfrequenz $f_0$ sinkt', d: 'In $f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}}$ wird der Nenner größer $\\Rightarrow$ Peak rutscht nach links!' },
-        { k: '4 · Schalter', t: 'Strom fällt ab $\\Rightarrow$ Tür AUF!', d: 'Da die feste Erregerfrequenz $f_E \\neq f_0$ ist, geht die Resonanz verloren $\\Rightarrow$ Schaltimpuls!' }
+        { k: '1 · Dielektrikum', sym: '$\\varepsilon_r \\uparrow$', dir: 'up', t: 'Wasser ($\\varepsilon_r \\approx 80$) im Feld', d: 'Der Finger besteht überwiegend aus Wasser und tritt ins Streufeld des Tasters ein.' },
+        { k: '2 · Bauteil', sym: '$C \\uparrow$', dir: 'up', t: 'Kapazität $C$ steigt', d: 'Wegen $C = \\varepsilon_0 \\varepsilon_r \\frac{A}{d}$ wird die Kondensatorkapazität deutlich größer.' },
+        { k: '3 · Frequenz', sym: '$f_0 \\downarrow$', dir: 'down', t: 'Eigenfrequenz sinkt', d: 'In $f_0 = \\frac{1}{2\\pi\\sqrt{L \\cdot C}}$ wird der Nenner größer $\\Rightarrow$ Peak rutscht nach links!' },
+        { k: '4 · Schalter', sym: '$I \\downarrow\\downarrow$', dir: 'res', t: 'Strom fällt ⇒ 🚪 TÜR AUF!', d: 'Da die feste Erregerfrequenz $f_E \\neq f_0$ ist, geht die Resonanz verloren $\\Rightarrow$ Schaltimpuls!' }
       ],
       alt: [
-        { k: '1 · Wirbelströme', t: 'Gegenfeld im Aluminium', d: 'Das Spulen-Wechselfeld induziert Wirbelströme im Metallstück (Lenz).' },
-        { k: '2 · Bauteil', t: 'Induktivität $L$ sinkt ($\\Delta L < 0$)', d: 'Das geschwächte Gesamtfeld verkleinert effektiv die Induktivität $L$.' },
-        { k: '3 · Frequenz', t: 'Eigenfrequenz $f_0$ STEIGT!', d: 'Kleineres $L$ im Nenner von $\\frac{1}{2\\pi\\sqrt{L \\cdot C}} \\Rightarrow f_0$ verschiebt sich nach oben!' },
-        { k: '4 · Alarm', t: 'Tonhöhe / Strom ändert sich $\\Rightarrow$ PIEP!', d: 'Die Elektronik misst die Verstimmung $\\frac{\\Delta L}{L}$ und schlägt Alarm!' }
+        { k: '1 · Wirbelströme', sym: '$B_{\\text{gegen}}$', dir: 'down', t: 'Gegenfeld im Aluminium', d: 'Das Spulen-Wechselfeld induziert Wirbelströme im Metallstück (Lenzsche Regel).' },
+        { k: '2 · Bauteil', sym: '$L \\downarrow$', dir: 'down', t: 'Induktivität $L$ sinkt', d: 'Das geschwächte Gesamtfeld verkleinert effektiv die Induktivität $L$ ($\\Delta L < 0$).' },
+        { k: '3 · Frequenz', sym: '$f_0 \\uparrow$', dir: 'up', t: 'Eigenfrequenz STEIGT!', d: 'Kleineres $L$ im Nenner von $\\frac{1}{2\\pi\\sqrt{L \\cdot C}} \\Rightarrow f_0$ verschiebt sich nach oben!' },
+        { k: '4 · Alarm', sym: '🔊 PIEP!', dir: 'res', t: 'Verstimmung erkannt!', d: 'Die Elektronik misst die Verstimmung $\\frac{\\Delta L}{L}$ und löst den Metall-Alarm aus!' }
       ]
     },
     playbook: {
@@ -317,19 +317,19 @@ window.SCRIPT_CHAPTERS = [
     labId: 'lab-lin',
     causeFlow: {
       title: '3-Schritt-Rezept für JEDE unbekannte Formel in der Klausur',
-      normalLabel: 'Fadenpendel: T = 2π·√(l/g) → g bestimmen',
-      altLabel: 'Was wäre wenn? Schwingkreis: T = 2π·√(L·C) → L bestimmen!',
+      normalLabel: 'Fadenpendel → g bestimmen',
+      altLabel: 'Was wäre wenn? Schwingkreis → L bestimmen!',
       normal: [
-        { k: '1 · Wurzel weg', t: 'Beide Seiten quadrieren', d: 'Aus $T = 2\\pi\\sqrt{\\frac{l}{g}}$ wird $T^2 = \\frac{4\\pi^2}{g} \\cdot l$.' },
-        { k: '2 · Achsen wählen', t: '$y = T^2$ über $x = l$', d: 'Sieht exakt aus wie $y = m \\cdot x$ (Ursprungsgerade)!' },
-        { k: '3 · Steigung', t: '$m = \\frac{\\Delta(T^2)}{\\Delta l}$ messen', d: 'Großes Steigungsdreieck direkt an der Ausgleichsgeraden ablesen.' },
-        { k: '4 · Konstante', t: '$g = \\frac{4\\pi^2}{m}$ berechnen', d: 'Fertig — aus der Steigung fällt direkt $g = 9{,}81\\,\\frac{\\text{m}}{\\text{s}^2}$ heraus!' }
+        { k: '1 · Wurzel weg', sym: '$(\\dots)^2$', dir: 'const', t: 'Beide Seiten quadrieren', d: 'Aus $T = 2\\pi\\sqrt{\\frac{l}{g}}$ wird $T^2 = \\frac{4\\pi^2}{g} \\cdot l$.' },
+        { k: '2 · Achsen', sym: '$T^2(l)$', dir: 'up', t: '$y = T^2$ über $x = l$', d: 'Sieht exakt aus wie $y = m \\cdot x$ (Ursprungsgerade)!' },
+        { k: '3 · Steigung', sym: '$m = \\frac{\\Delta T^2}{\\Delta l}$', dir: 'const', t: 'Steigungsdreieck messen', d: 'Großes Steigungsdreieck direkt an der Ausgleichsgeraden ablesen.' },
+        { k: '4 · Konstante', sym: '$g = \\frac{4\\pi^2}{m}$', dir: 'res', t: '$g$ aus Steigung!', d: 'Fertig — aus der Steigung fällt direkt $g = 9{,}81\\,\\frac{\\text{m}}{\\text{s}^2}$ heraus!' }
       ],
       alt: [
-        { k: '1 · Wurzel weg', t: 'Beide Seiten quadrieren', d: 'Aus $T = 2\\pi\\sqrt{L \\cdot C}$ wird $T^2 = (4\\pi^2 \\cdot L) \\cdot C$.' },
-        { k: '2 · Achsen wählen', t: '$y = T^2$ über $x = C$', d: 'Wieder eine perfekte Ursprungsgerade $y = m \\cdot x$!' },
-        { k: '3 · Steigung', t: '$m = \\frac{\\Delta(T^2)}{\\Delta C}$ messen', d: 'Einheit prüfen: $\\frac{\\text{s}^2}{\\text{F}} = \\text{H}$ (Henry)!' },
-        { k: '4 · Konstante', t: '$L = \\frac{m}{4\\pi^2}$ berechnen', d: 'Präziser als jede Einzelmessung, weil zufällige Fehler sich mitteln!' }
+        { k: '1 · Wurzel weg', sym: '$(\\dots)^2$', dir: 'const', t: 'Beide Seiten quadrieren', d: 'Aus $T = 2\\pi\\sqrt{L \\cdot C}$ wird $T^2 = (4\\pi^2 \\cdot L) \\cdot C$.' },
+        { k: '2 · Achsen', sym: '$T^2(C)$', dir: 'up', t: '$y = T^2$ über $x = C$', d: 'Wieder eine perfekte Ursprungsgerade $y = m \\cdot x$!' },
+        { k: '3 · Steigung', sym: '$m = \\frac{\\Delta T^2}{\\Delta C}$', dir: 'const', t: 'Einheit prüfen', d: 'Einheit: $\\frac{\\text{s}^2}{\\text{F}} = \\text{H}$ (Henry)!' },
+        { k: '4 · Konstante', sym: '$L = \\frac{m}{4\\pi^2}$', dir: 'res', t: '$L$ aus Steigung!', d: 'Präziser als jede Einzelmessung, weil zufällige Fehler sich mitteln!' }
       ]
     },
     playbook: {
@@ -357,6 +357,127 @@ window.SCRIPT_CHAPTERS = [
           options: [
             { text: 'Einen SYSTEMATISCHEN Messfehler (z. B. Nullpunkt-Versatz bei der Höhenmessung oder Messgerät nicht tariert)!', ok: true, fb: 'Perfekt! Zufällige Fehler streuen die Punkte um die Gerade herum; ein konstanter Versatz ist fast immer ein systematischer Fehler.' },
             { text: 'Dass das physikalische Gesetz komplett falsch ist.', ok: false, fb: 'Wenn die Punkte trotzdem sauber auf einer Geraden liegen, stimmt das Gesetz — meist liegt nur ein Nullpunkt-Offset vor!' }
+          ]
+        }
+      ]
+    }
+  },
+  // ==================== Q3: WELLEN & LICHT ====================
+  {
+    id: 'sec-q3-waves',
+    pill: 'Q3 · Kapitel 7',
+    pillClass: 'rose',
+    title: 'Mechanische Wellen, Brechung & Dopplereffekt',
+    aha: 'Eine Welle transportiert Energie ohne Materie zu bewegen. Und beim Übergang in ein neues Medium bleibt EINE Größe immer heilig: die Frequenz $f$ — nur Tempo $v$ und Wellenlänge $\\lambda$ knicken ab!',
+    intuitions: [
+      { icon: '🌊', title: 'Energie fließt, Materie bleibt', text: 'Jedes Teilchen schwingt nur am Ort auf & ab; die Störung wandert mit $v = \\lambda \\cdot f$ weiter.' },
+      { icon: '📐', title: 'Licht vs. Schall beim Brechen', text: 'Im dichteren Medium wird <strong>Licht langsamer</strong> (zum Lot hin), <strong>Schall aber schneller</strong> (vom Lot weg)!' },
+      { icon: '🚑', title: 'Doppler = gestauchte Fronten', text: 'Nähert sich die Quelle, schiebt sie die Wellenberge zusammen ($\\lambda\\downarrow \\Rightarrow f_B = \\frac{f_0}{1 - v_Q/v}\\uparrow$).' }
+    ],
+    cinemaId: 'cinema-waves',
+    labId: 'lab-waves',
+    causeFlow: {
+      title: 'Wirkungskette: Welle trifft schräg auf eine Grenzfläche',
+      normalLabel: '💡 Licht: Luft → Glas (dichter)',
+      altLabel: 'Was wäre wenn? 🔊 Schall: Luft → Wasser!',
+      normal: [
+        { k: '1 · Übergang', sym: '$v_2 < v_1$', dir: 'down', t: 'Licht wird langsamer', d: 'In Glas breitet sich Licht nur noch mit ca. $\\frac{2}{3} c$ aus (Wechselwirkung mit Materie).' },
+        { k: '2 · Konstante', sym: '$f = \\text{const}$', dir: 'const', t: 'Frequenz bleibt gleich', d: 'Die Lichtfarbe/Schwingungsfrequenz wird von der Quelle fest vorgegeben.' },
+        { k: '3 · Wellenlänge', sym: '$\\lambda \\downarrow$', dir: 'down', t: 'Wellenlänge schrumpft', d: 'Wegen $v = \\lambda \\cdot f$ rücken die Wellenfronten im Glas enger zusammen.' },
+        { k: '4 · Knick', sym: '$\\beta < \\alpha$', dir: 'res', t: 'ZUM Lot hin gebrochen!', d: 'Aus $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{v_1}{v_2} > 1$ folgt $\\beta < \\alpha$ — keine Totalreflexion möglich!' }
+      ],
+      alt: [
+        { k: '1 · Übergang', sym: '$v_2 > v_1$', dir: 'up', t: 'Schall wird VIEL schneller!', d: 'In Wasser ($1480\\,\\frac{\\text{m}}{\\text{s}}$) läuft Schall über $4\\times$ schneller als in Luft ($343\\,\\frac{\\text{m}}{\\text{s}}$)!' },
+        { k: '2 · Konstante', sym: '$f = \\text{const}$', dir: 'const', t: 'Tonhöhe bleibt gleich', d: 'Die Frequenz $f$ ändert sich beim Eintritt ins Wasser nicht.' },
+        { k: '3 · Wellenlänge', sym: '$\\lambda \\uparrow\\uparrow$', dir: 'up', t: 'Wellenlänge dehnt sich', d: 'Wegen $\\lambda = \\frac{v}{f}$ wird die Wellenlänge unter Wasser mehr als $4\\times$ so lang!' },
+        { k: '4 · Knick', sym: '$\\beta > \\alpha$', dir: 'res', t: 'VOM Lot weg / Totalref.!', d: 'Ab $\\alpha_g = \\arcsin\\!\\left(\\frac{343}{1480}\\right) \\approx 13{,}4^\\circ$ prallt Schall komplett an der Wasseroberfläche ab!' }
+      ]
+    },
+    playbook: {
+      badge: '🧭 Transfer · Unbekanntes Problem #7',
+      title: 'Neues Problem: Glasfaser-Internet & Ultraschall-Blutflussmessung',
+      scenario: 'Glasfaserkabel leiten Laserimpulse kilometerweit um Kurven, ohne dass Licht austritt. Und in der Medizin messen Ärzte mit Ultraschall von außen, wie schnell Blut durch eine Arterie fließt.',
+      steps: [
+        {
+          q: 'Schritt 1 (Glasfaserkabel): Der Glaskern hat innen eine niedrigere Lichtgeschwindigkeit ($v_{\\text{Kern}}$) als der Mantel außen ($v_{\\text{Mantel}} > v_{\\text{Kern}}$). Warum bleibt das Licht im Kabel gefangen?',
+          options: [
+            { text: 'Weil es vom langsameren Kern auf den schnelleren Mantel unter flachem Winkel ($\\alpha > \\alpha_g$) trifft $\\Rightarrow$ 100 % Totalreflexion an der Innenwand!', ok: true, fb: 'Genau! Totalreflexion klappt immer nur von langsam nach schnell (optisch dichter $\\to$ optisch dünner) ab $\\sin\\alpha_g = \\frac{v_1}{v_2}$.' },
+            { text: 'Weil die Außenwand aus einem Magnetfeld besteht.', ok: false, fb: 'Licht ist eine ungeladene EM-Welle und reagiert nicht auf Magnetfelder — es ist reine Totalreflexion!' },
+            { text: 'Weil Licht im Mantel langsamer ist als im Kern.', ok: false, fb: 'Wäre es außen langsamer, würde das Licht zum Lot hin gebrochen und aus dem Kabel entweichen!' }
+          ]
+        },
+        {
+          q: 'Schritt 2 (Blutfluss-Ultraschall): Ultraschall wird an roten Blutkörperchen reflektiert, die auf die Sonde ZU strömen. Was misst das Gerät?',
+          options: [
+            { text: 'Eine HÖHERE Frequenz als gesendet (Dopplereffekt!) — aus der Frequenzverschiebung $\\Delta f$ berechnet der Computer direkt das Bluttempo $v$!', ok: true, fb: 'Genial! Dasselbe System wie beim Krankenwagen — nur mit Ultraschall statt Sirene (Farbdoppler-Sonografie)!' },
+            { text: 'Gar keine Veränderung, weil Blut flüssig ist.', ok: false, fb: 'Bewegte Reflektoren erzeugen genau wie bewegte Quellen eine Doppler-Frequenzverschiebung!' }
+          ]
+        },
+        {
+          q: 'Schritt 3 (Reflexion am Seil/Rohr): Eine mechanische Welle läuft gegen eine starre, feste Wand. Was passiert beim Zurückwerfen?',
+          options: [
+            { text: 'Phasensprung um $\\pi$ (halbe Wellenlänge): Aus einem Wellenberg wird beim Zurücklaufen ein Wellental!', ok: true, fb: 'Richtig! Am festen Ende kehrt sich die Auslenkung um; am losen Ende bleibt ein Berg ein Berg.' },
+            { text: 'Kein Phasensprung — ein Berg bleibt immer ein Berg.', ok: false, fb: 'Das gilt nur für ein LOSES Ende (z. B. freies Seilende oder Wasseroberfläche)!' }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: 'sec-q3-light',
+    pill: 'Q3 · Kapitel 8',
+    pillClass: 'rose',
+    title: 'Interferenz, Stehende Wellen & Optisches Gitter (Licht)',
+    aha: 'Überlagern sich zwei Wellen derselben Frequenz, entscheidet allein ihr Wegunterschied $\\Delta s$: Ganze Wellenlängen ($n\\lambda$) verstärken sich zu leuchtenden Maxima, halbzahlige ($(n+\\frac{1}{2})\\lambda$) löschen sich zu Dunkelheit aus!',
+    intuitions: [
+      { icon: '📡', title: 'Stehende Welle: $\\Delta x = \\frac{\\lambda}{2}$', text: 'Benachbarte Maxima liegen eine HALBE Wellenlänge auseinander — und schwächere Reflexion lässt $I_{\\min} > 0$!' },
+      { icon: '🌈', title: 'Gitter: Violett innen, Rot außen', text: 'Aus $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ folgt: größeres $\\lambda$ (Rot) wird stärker gebeugt als kleines $\\lambda$ (Violett)!' },
+      { icon: '⚡', title: 'Mechanisch vs. EM-Welle', text: 'EM-Wellen (Hertzscher Dipol) brauchen kein Medium, sind immer transversal ($\\vec{E}\\perp\\vec{B}\\perp\\vec{c}$) & laufen mit $c$.' }
+    ],
+    cinemaId: 'cinema-light',
+    labId: 'lab-light',
+    causeFlow: {
+      title: 'Wirkungskette: Fehleranalyse & Änderung am Optischen Gitter',
+      normalLabel: '📏 Schirmabstand e zu groß gemessen (Fehler!)',
+      altLabel: 'Was wäre wenn? Gitter durch feinere DVD ($d \\downarrow$) ersetzt!',
+      normal: [
+        { k: '1 · Messfehler', sym: '$e_{\\text{mess}} \\uparrow$', dir: 'up', t: 'Maßband hing durch', d: 'Der Abstand $e$ zwischen Gitter und Schirm wird systematisch zu groß abgelesen.' },
+        { k: '2 · Winkel', sym: '$\\alpha \\downarrow$', dir: 'down', t: 'Berechnetes $\\alpha$ zu klein', d: 'In $\\tan\\alpha = \\frac{a}{e}$ steht $e$ im Nenner $\\Rightarrow$ der berechnete Winkel $\\alpha$ wird zu klein!' },
+        { k: '3 · Sinus', sym: '$\\sin\\alpha \\downarrow$', dir: 'down', t: '$\\sin\\alpha$ fällt zu klein aus', d: 'Kleinerer Winkel bedeutet kleinerer Sinuswert in der Gitterformel.' },
+        { k: '4 · Ergebnis', sym: '$\\lambda \\downarrow \\; / \\; d \\uparrow$', dir: 'res', t: 'Systematischer Endfehler!', d: '$\\lambda = d\\cdot\\sin\\alpha$ wird ZU KLEIN — aber $d = \\frac{\\lambda}{\\sin\\alpha}$ wird ZU GROSS berechnet!' }
+      ],
+      alt: [
+        { k: '1 · Bauteil', sym: '$d \\downarrow\\downarrow$', dir: 'down', t: 'Engerer Spurabstand', d: 'Eine DVD hat $d \\approx 0{,}74\\,\\mu\\text{m}$ — weniger als halb so groß wie eine CD ($1{,}6\\,\\mu\\text{m}$)!' },
+        { k: '2 · Gitterformel', sym: '$\\frac{\\lambda}{d} \\uparrow\\uparrow$', dir: 'up', t: 'Bruch wird viel größer', d: 'In $\\sin\\alpha = \\frac{n\\cdot\\lambda}{d}$ steht das kleinere $d$ im Nenner!' },
+        { k: '3 · Winkel', sym: '$\\alpha \\uparrow\\uparrow$', dir: 'up', t: 'Starke Beugung nach außen', d: 'Die Maxima $1.$ Ordnung wandern extrem weit nach links und rechts auseinander.' },
+        { k: '4 · Folge', sym: 'Weniger Ordn.', dir: 'res', t: 'Höhere Ordnungen weg!', d: 'Sobald $\\frac{n\\cdot\\lambda}{d} > 1$ wird, existiert die $n$-te Ordnung gar nicht mehr (bei rotem Laser & DVD nur noch $n=1$)!' }
+      ]
+    },
+    playbook: {
+      badge: '🧭 Transfer · Unbekanntes Problem #8',
+      title: 'Neues Problem: Noise-Cancelling-Kopfhörer & Blu-ray-Spurabstand',
+      scenario: 'Active-Noise-Cancelling-Kopfhörer blenden Flugzeuglärm aus, indem sie selbst Schall erzeugen. Und beim Wechsel von CD ($d = 1{,}6\\,\\mu\\text{m}$) zu Blu-ray ($d = 0{,}32\\,\\mu\\text{m}$) musste die Industrie von rotem Laser ($650\\,\\text{nm}$) auf blau-violetten Laser ($405\\,\\text{nm}$) wechseln!',
+      steps: [
+        {
+          q: 'Schritt 1 (Noise Cancelling): Wie erzeugt ein Kopfhörer aus Lärm plötzlich Stille — mit welchem Wellenprinzip?',
+          options: [
+            { text: 'Destruktive Interferenz! Ein Mikrofon misst den Lärm und sendet exakt dieselbe Welle um eine HALBE Wellenlänge ($\\Delta s = \\frac{\\lambda}{2}$, Phase $\\pi$) verschoben $\\Rightarrow$ Berg trifft Tal!', ok: true, fb: 'Perfekt! Und genau wie bei der stehenden Mikrowelle gilt: Nur wenn die Gegenschall-Amplitude exakt gleich stark ist, wird es komplett still.' },
+            { text: 'Konstruktive Interferenz ($\\Delta s = n \\cdot \\lambda$).', ok: false, fb: 'Konstruktive Interferenz würde den Flugzeuglärm sogar doppelt so laut machen!' },
+            { text: 'Totalreflexion am Trommelfell.', ok: false, fb: 'Hier überlagern sich zwei Schallwellen gegenphasig (destruktive Interferenz)!' }
+          ]
+        },
+        {
+          q: 'Schritt 2 (Blu-ray-Laser): Warum funktioniert ein roter Laser ($\\lambda = 650\\,\\text{nm}$) an einer Blu-ray ($d = 0{,}32\\,\\mu\\text{m} = 320\\,\\text{nm}$) überhaupt nicht mehr für ein $1.$ Beugungsmaximum?',
+          options: [
+            { text: 'Weil $\\sin\\alpha = \\frac{\\lambda}{d} = \\frac{650\\,\\text{nm}}{320\\,\\text{nm}} > 1$ wäre — es gibt keinen Winkel mehr (Beugungsgrenze überschritten)! Deshalb braucht man kurzwelliges blaues Licht!', ok: true, fb: 'Riesiges Aha-Erlebnis! Genau deshalb heißt sie „Blu-ray“ — kürzere Wellenlänge $\\lambda$ erlaubt viel dichtere Datenspuren $d$!' },
+            { text: 'Weil rotes Licht nicht reflektiert werden kann.', ok: false, fb: 'Schau in $\\sin\\alpha = \\frac{\\lambda}{d}$: Sobald $\\lambda > d$ ist, hat $\\sin\\alpha > 1$ keine Lösung mehr!' }
+          ]
+        },
+        {
+          q: 'Schritt 3 (Stehende Mikrowelle): In einer fremden Aufgabe misst du den Abstand zwischen dem $1.$ und dem $4.$ Intensitätsmaximum einer stehenden Welle zu $18\\,\\text{cm}$. Wie groß ist die Wellenlänge $\\lambda$?',
+          options: [
+            { text: 'Zwischen dem $1.$ und $4.$ Maximum liegen $3$ Abstände à $\\frac{\\lambda}{2} \\Rightarrow \\frac{3}{2}\\lambda = 18\\,\\text{cm} \\Rightarrow \\lambda = 12\\,\\text{cm}$!', ok: true, fb: 'Meisterhaft! Immer zählen, wie viele Lücken ($4 - 1 = 3$) dazwischen liegen — jede Lücke ist exakt $\\frac{\\lambda}{2}$!' },
+            { text: '$\\lambda = 18\\,\\text{cm}$.', ok: false, fb: 'Achtung: Ein einzelner Abstand zwischen Nachbarmaxima ist $\\frac{\\lambda}{2}$ — von 1 bis 4 sind es drei halbe Wellenlängen!' }
           ]
         }
       ]

@@ -52,5 +52,16 @@ window.PHYSIK_FORMULAS = [
       { name: 'Schwingkreis-Energie & Dämpfung', latex: String.raw`\frac{1}{2} C U_{\max}^2 = \frac{1}{2} L I_{\max}^2 \qquad\cdot\qquad \delta = \frac{R}{2 \cdot L}`, when: 'Maximalstrom $I_{\\max}$ aus $U_{\\max}$ berechnen ODER gedämpfte Schwingung $U(t) = U_0 \\cos(\\omega t) e^{-\\delta t}$', tags: 'energie maximalstrom dämpfung kriechfall schwingfall' },
       { name: 'Linearisierungs-Rezepte', latex: String.raw`T^2 = 4\pi^2 L \cdot C \quad\cdot\quad \frac{1}{f^2} = \frac{4\pi^2}{D} \cdot m \quad\cdot\quad \ln(U) = \ln(U_0) - \frac{1}{R C}\,t`, when: 'Messreihe in eine Gerade verwandeln, um $L$, $D$, $C$ oder $g$ aus der Steigung zu bestimmen!', tags: 'linearisierung gerade steigung auswertung grafik' }
     ]
+  },
+  {
+    title: '🌹 Q3 · Wellen, Optik & Interferenz',
+    items: [
+      { name: 'Wellengleichung & Ausbreitung', latex: String.raw`v = \lambda \cdot f \qquad\cdot\qquad y(x,t) = y_{\max} \cdot \sin\!\left(2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right)`, when: 'Fortschreitende harmonische Welle (Energie wandert ohne Materietransport; $y$-$x$- vs. $y$-$t$-Diagramm)', tags: 'welle wellengleichung frequenz wellenlänge ausbreitung' },
+      { name: 'Brechungsgesetz & Totalreflexion', latex: String.raw`\frac{\sin(\alpha)}{\sin(\beta)} = \frac{v_1}{v_2} = \frac{\lambda_1}{\lambda_2} \qquad\cdot\qquad \sin(\alpha_g) = \frac{v_1}{v_2}`, when: 'Medienwechsel ($f$ bleibt konstant! Schall im dichteren Medium schneller, Licht langsamer!)', tags: 'brechung snellius totalreflexion glasfaser schall licht' },
+      { name: 'Schwebung & Dopplereffekt', latex: String.raw`f_{\text{Schweb}} = \left|f_1 - f_2\right| \qquad\cdot\qquad f_B = \frac{f_0}{1 \pm \frac{v_Q}{v}}`, when: 'Zwei ähnliche Frequenzen oder bewegte Quelle (Minus im Nenner bei Annäherung $\\Rightarrow f_B$ höher!)', tags: 'schwebung doppler sirene krankenwagen ultraschall' },
+      { name: 'Stehende Welle & EM-Wellen', latex: String.raw`\Delta x = \frac{\lambda}{2} \;\Longrightarrow\; \lambda = 2\cdot\Delta x \qquad\cdot\qquad c = \lambda \cdot f`, when: 'Abstand zweier Maxima/Knoten vor Metallplatte (Mikrowellen, Bluetooth/WLAN, Hertzscher Dipol)', tags: 'stehende welle metallplatte mikrowelle bluetooth dipol' },
+      { name: 'Interferenz (Konstruktiv / Destruktiv)', latex: String.raw`\text{Max: }\Delta s = n\cdot\lambda \qquad\cdot\qquad \text{Min: }\Delta s = \left(n + \frac{1}{2}\right)\lambda`, when: 'Phasendifferenz $\\Delta\\varphi = \\frac{2\\pi}{\\lambda}\\Delta s$: ganze Vielfache verstärken, halbzahlige löschen aus!', tags: 'interferenz konstruktiv destruktiv gangunterschied phase' },
+      { name: 'Doppelspalt & Optisches Gitter', latex: String.raw`\sin(\alpha) = \frac{n \cdot \lambda}{d} \qquad\cdot\qquad \tan(\alpha) = \frac{a}{e} \qquad\cdot\qquad d = \frac{n \cdot \lambda}{\sin(\alpha)}`, when: 'Wellenlänge $\\lambda$ oder CD-/DVD-Gitterkonstante $d$ bestimmen (GETEILT durch $\\sin\\alpha$, nicht mal!)', tags: 'gitter doppelspalt cd spaltabstand beugung spektrum' }
+    ]
   }
 ];

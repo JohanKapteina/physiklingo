@@ -306,6 +306,7 @@ button, input, textarea, select {
 .dot.purple { background: var(--violet); }
 .dot.blue { background: var(--apple-blue); }
 .dot.amber { background: var(--amber); }
+.dot.rose { background: var(--rose); }
 
 .outline-footer {
   margin-top: 16px;
@@ -436,6 +437,7 @@ button, input, textarea, select {
 .chapter-pill.purple { background: var(--violet-soft); color: #6D28D9; }
 .chapter-pill.blue { background: var(--apple-blue-soft); color: var(--apple-blue); }
 .chapter-pill.amber { background: var(--amber-soft); color: #B45309; }
+.chapter-pill.rose { background: var(--rose-soft); color: #BE123C; }
 
 .chapter-header h2 {
   margin: 0 0 6px;
@@ -890,12 +892,13 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
   line-height: 1.46;
 }
 
-/* ==================== YUNO CAUSE-EFFECT FLOW ==================== */
+/* ==================== ANIMATED DOMINO CAUSE-EFFECT FLOW (YUNO 2.0+) ==================== */
 .cause-flow {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 20px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
 }
 
 .cause-head {
@@ -903,59 +906,271 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
 .cause-head h4 {
-  margin: 0;
-  font-size: 0.98rem;
+  margin: 2px 0 0;
+  font-size: 1.05rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.cause-chain {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+.cause-branch-pill {
+  display: inline-flex;
+  background: #ECEEF2;
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+  flex-wrap: wrap;
 }
 
-.cause-node {
-  background: var(--surface-subtle);
-  border-radius: 14px;
-  padding: 12px 13px;
+.cause-branch-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cause-branch-btn.active {
+  background: #1D1D1F;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.cause-branch-btn.active.alt-branch {
+  background: var(--rose);
+}
+
+/* Visual horizontal domino pipeline with animated connectors */
+.cause-pipeline {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.cause-node-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 14px 10px 13px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
   position: relative;
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cause-node.alt {
-  background: rgba(225, 29, 72, 0.06);
-  border-color: rgba(225, 29, 72, 0.22);
+.cause-node-btn:hover {
+  border-color: var(--apple-blue);
+  transform: translateY(-2px);
+}
+
+.cause-node-btn.reached {
+  border-color: rgba(0, 113, 227, 0.35);
+  background: #F7FBFF;
+}
+
+.cause-node-btn.active {
+  border-color: var(--apple-blue);
+  background: linear-gradient(180deg, #EFF7FF 0%, #FFFFFF 100%);
+  box-shadow: 0 8px 22px -10px rgba(0, 113, 227, 0.38);
+  transform: translateY(-3px);
+}
+
+.cause-flow.is-alt .cause-node-btn.reached {
+  border-color: rgba(225, 29, 72, 0.35);
+  background: #FFF5F7;
+}
+
+.cause-flow.is-alt .cause-node-btn.active {
+  border-color: var(--rose);
+  background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%);
+  box-shadow: 0 8px 22px -10px rgba(225, 29, 72, 0.36);
+}
+
+.cause-sym-badge {
+  min-width: 58px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.96rem;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  transition: all 0.22s ease;
+}
+
+.cause-sym-badge.dir-up { background: #DCFCE7; color: #166534; }
+.cause-sym-badge.dir-down { background: #FEE2E2; color: #991B1B; }
+.cause-sym-badge.dir-const { background: #E0F2FE; color: #075985; }
+.cause-sym-badge.dir-res { background: #FEF3C7; color: #92400E; }
+
+.cause-node-btn.active .cause-sym-badge {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .cause-step-num {
-  font-size: 0.7rem;
+  font-size: 0.67rem;
   font-weight: 900;
   text-transform: uppercase;
-  color: var(--apple-blue);
-  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
 }
 
-.cause-node.alt .cause-step-num {
+.cause-node-btn.active .cause-step-num {
+  color: var(--apple-blue);
+}
+
+.cause-flow.is-alt .cause-node-btn.active .cause-step-num {
   color: var(--rose);
 }
 
-.cause-node strong {
-  display: block;
-  font-size: 0.86rem;
+.cause-node-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+/* Flowing arrow connector between domino nodes */
+.cause-arrow {
+  width: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cause-arrow-line {
+  width: 100%;
+  height: 3px;
+  background: #CBD5E1;
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.cause-arrow-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--apple-blue), #38BDF8);
+  transition: width 0.35s ease;
+}
+
+.cause-flow.is-alt .cause-arrow-line::after {
+  background: linear-gradient(90deg, var(--rose), #FB923C);
+}
+
+.cause-arrow.lit .cause-arrow-line::after {
+  width: 100%;
+}
+
+.cause-arrow-head {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #94A3B8;
+  margin-left: -4px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.cause-arrow.lit .cause-arrow-head {
+  color: var(--apple-blue);
+  transform: translateX(2px);
+}
+
+.cause-flow.is-alt .cause-arrow.lit .cause-arrow-head {
+  color: var(--rose);
+}
+
+/* Spotlight Detail Card beneath the pipeline */
+.cause-spotlight {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--apple-blue);
+  border-radius: 16px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.22s ease;
+}
+
+.cause-flow.is-alt .cause-spotlight {
+  border-left-color: var(--rose);
+}
+
+.cause-spot-main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.cause-spot-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--apple-blue);
   margin-bottom: 3px;
 }
 
-.cause-node span {
-  font-size: 0.8rem;
+.cause-flow.is-alt .cause-spot-kicker {
+  color: var(--rose);
+}
+
+.cause-spot-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.cause-spot-desc {
+  margin: 0;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
-  line-height: 1.38;
-  display: block;
+  line-height: 1.48;
+}
+
+.cause-spot-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+  .cause-pipeline {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cause-arrow {
+    width: 28px;
+    height: 24px;
+    margin: 0 auto;
+    transform: rotate(90deg);
+  }
 }
 
 /* ==================== TRANSFER PLAYBOOK (ZERO FRICTION!) ==================== */
@@ -1123,7 +1338,7 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
 /* ==================== KLAUSUR SIMULATOR ==================== */
 .exam-grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 18px 0 22px;
 }

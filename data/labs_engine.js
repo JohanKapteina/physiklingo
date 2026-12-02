@@ -1251,6 +1251,449 @@ window.LABS_ENGINE = (() => {
     });
   }
 
+  // -------------------- LAB 7 (Q3): WELLEN, BRECHUNG & DOPPLEREFFEKT --------------------
+  function mountLabWaves(root) {
+    root.innerHTML = `
+      <div class="lab-card">
+        <div class="lab-head">
+          <div>
+            <div class="kicker-sm">Live-Labor 7 · Q3 Wellen, Brechung &amp; Doppler</div>
+            <h3>🌊 Fortschreitende Welle, Totalreflexion &amp; Dopplereffekt</h3>
+          </div>
+          <div class="chip-row" id="wav-modes">
+            <button class="y-chip active" data-mode="wave">🌊 Welle y(x,t)</button>
+            <button class="y-chip" data-mode="refract">📐 Brechung &amp; Totalreflexion</button>
+            <button class="y-chip" data-mode="doppler">🚑 Dopplereffekt</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-canvas-wrap"><canvas id="cvs-wav"></canvas></div>
+          <div class="lab-controls">
+            <div class="slider-block">
+              <div class="slider-label"><span id="lbl-wav-p1">Wellenlänge λ</span><span class="val" id="val-wav-p1">4,0 m</span></div>
+              <input type="range" class="yuno-slider" id="sld-wav-p1" min="1" max="100" step="1" value="50"/>
+            </div>
+            <div class="slider-block">
+              <div class="slider-label"><span id="lbl-wav-p2">Frequenz f</span><span class="val" id="val-wav-p2">0,8 Hz</span></div>
+              <input type="range" class="yuno-slider" id="sld-wav-p2" min="1" max="100" step="1" value="40"/>
+            </div>
+            <div class="chip-row" id="ref-sub" style="display:none;">
+              <button class="y-chip active" id="btn-ref-light">💡 Licht: Glas → Luft</button>
+              <button class="y-chip" id="btn-ref-sound">🔊 Schall: Luft → Wasser</button>
+            </div>
+            <div class="live-readout" id="readout-wav"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const canvas = root.querySelector('#cvs-wav');
+    const ctx = setupHiDPI(canvas, 460, 265);
+    const s1 = root.querySelector('#sld-wav-p1');
+    const s2 = root.querySelector('#sld-wav-p2');
+    const lbl1 = root.querySelector('#lbl-wav-p1');
+    const lbl2 = root.querySelector('#lbl-wav-p2');
+    const val1 = root.querySelector('#val-wav-p1');
+    const val2 = root.querySelector('#val-wav-p2');
+    const refSub = root.querySelector('#ref-sub');
+    const readout = root.querySelector('#readout-wav');
+    let mode = 'wave';
+    let refType = 'light'; // light (glass->air) vs sound (air->water)
+
+    root.querySelectorAll('#wav-modes .y-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        root.querySelectorAll('#wav-modes .y-chip').forEach(x => x.classList.toggle('active', x === b));
+        refSub.style.display = mode === 'refract' ? 'flex' : 'none';
+        updateText();
+      });
+    });
+
+    root.querySelector('#btn-ref-light').addEventListener('click', (e) => {
+      refType = 'light';
+      e.target.classList.add('active');
+      root.querySelector('#btn-ref-sound').classList.remove('active');
+      updateText();
+    });
+    root.querySelector('#btn-ref-sound').addEventListener('click', (e) => {
+      refType = 'sound';
+      e.target.classList.add('active');
+      root.querySelector('#btn-ref-light').classList.remove('active');
+      updateText();
+    });
+
+    function updateText() {
+      const p1 = Number(s1.value);
+      const p2 = Number(s2.value);
+      if (mode === 'wave') {
+        const lam = (1.5 + (p1 / 100) * 5.0);
+        const f = (0.3 + (p2 / 100) * 1.7);
+        lbl1.textContent = 'Wellenlänge λ';
+        lbl2.textContent = 'Frequenz f';
+        val1.textContent = `${lam.toFixed(1).replace('.', ',')} m`;
+        val2.textContent = `${f.toFixed(2).replace('.', ',')} Hz`;
+        readout.innerHTML = `<strong>Schau auf den roten Punkt:</strong> Er bewegt sich <strong>nur auf und ab</strong> — kein Materietransport! Die Welle läuft mit $v = \\lambda \\cdot f = ${(lam * f).toFixed(1).replace('.', ',')}\\,\\frac{\\text{m}}{\\text{s}}$ nach rechts.`;
+      } else if (mode === 'refract') {
+        const alpha = Math.round(5 + (p1 / 100) * 70);
+        lbl1.textContent = 'Einfallswinkel α';
+        lbl2.textContent = 'Brechungsverhältnis';
+        val1.textContent = `${alpha}°`;
+        const ratio = refType === 'light' ? 1.5 : 4.3; // v2 / v1
+        val2.textContent = refType === 'light' ? 'v₂ = 1,5 · v₁' : 'v₂ = 4,3 · v₁';
+        const sinB = ratio * Math.sin(alpha * Math.PI / 180);
+        const alphaG = (Math.asin(1 / ratio) * 180 / Math.PI).toFixed(1).replace('.', ',');
+        if (sinB >= 1) {
+          readout.innerHTML = `<strong>✨ TOTALREFLEXION!</strong> Bei $\\alpha = ${alpha}^\\circ > \\alpha_g = ${alphaG}^\\circ$ existiert kein Brechungswinkel mehr — 100 % der Welle wird zurückgespiegelt (Glasfaser-Prinzip)!`;
+        } else {
+          const beta = (Math.asin(sinB) * 180 / Math.PI).toFixed(1).replace('.', ',');
+          readout.innerHTML = `<strong>Brechung vom Lot weg ($v_2 > v_1$):</strong> $\\beta = ${beta}^\\circ > \\alpha = ${alpha}^\\circ$. Wichtig: Die <strong>Frequenz $f$ bleibt konstant</strong>! Grenzwinkel: $\\alpha_g = ${alphaG}^\\circ$.`;
+        }
+      } else {
+        const vqRatio = (p1 / 100) * 0.72; // v_Q / v
+        lbl1.textContent = 'Tempo der Quelle (v_Q / v)';
+        lbl2.textContent = 'Sendefrequenz f₀';
+        val1.textContent = `${Math.round(vqRatio * 100)} % von v`;
+        val2.textContent = '440 Hz';
+        const fFront = Math.round(440 / (1 - vqRatio));
+        const fBack = Math.round(440 / (1 + vqRatio));
+        readout.innerHTML = `<strong>Dopplereffekt live:</strong> Vor dem Fahrzeug stauchen sich die Wellenfronten $\\Rightarrow f_{\\text{vorne}} = \\frac{f_0}{1 - v_Q/v} = ${fFront}\\,\\text{Hz}$ (höher!). Dahinter dehnen sie sich $\\Rightarrow f_{\\text{hinten}} = ${fBack}\\,\\text{Hz}$ (tiefer!).`;
+      }
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
+    }
+    [s1, s2].forEach(el => el.addEventListener('input', updateText));
+    updateText();
+
+    const rings = [];
+    let lastEmit = 0;
+    registerLoop(canvas, (t) => {
+      const p1 = Number(s1.value);
+      const p2 = Number(s2.value);
+      ctx.clearRect(0, 0, 460, 265);
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(0, 0, 460, 265);
+
+      if (mode === 'wave') {
+        const lamPx = 65 + (p1 / 100) * 155;
+        const freq = 0.4 + (p2 / 100) * 1.5;
+        const midY = 132, amp = 54;
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(20, midY); ctx.lineTo(440, midY); ctx.stroke();
+
+        // Wave curve
+        ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let x = 24; x <= 436; x += 3) {
+          const y = midY - amp * Math.sin(2 * Math.PI * (freq * t - (x - 24) / lamPx));
+          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Highlight one fixed particle moving ONLY vertically
+        const fx = 190;
+        const fy = midY - amp * Math.sin(2 * Math.PI * (freq * t - (fx - 24) / lamPx));
+        ctx.strokeStyle = 'rgba(251,113,133,0.4)'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(fx, midY - amp - 10); ctx.lineTo(fx, midY + amp + 10); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath(); ctx.arc(fx, fy, 7.5, 0, Math.PI * 2); ctx.fill();
+
+        // Lambda bracket
+        ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(60, 46); ctx.lineTo(60 + lamPx, 46);
+        ctx.moveTo(60, 40); ctx.lineTo(60, 52); ctx.moveTo(60 + lamPx, 40); ctx.lineTo(60 + lamPx, 52); ctx.stroke();
+        ctx.fillStyle = '#FDE68A'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('Wellenlänge λ', 60 + lamPx / 2 - 36, 36);
+        ctx.fillStyle = '#FDA4AF';
+        ctx.fillText('● Teilchen schwingt nur hoch/runter!', 110, 245);
+      } else if (mode === 'refract') {
+        const alpha = (5 + (p1 / 100) * 70) * Math.PI / 180;
+        const ratio = refType === 'light' ? 1.5 : 4.3;
+        const sinB = ratio * Math.sin(alpha);
+        const cx = 230, cy = 132;
+
+        // Top medium (dense/slow) vs Bottom medium (fast)
+        ctx.fillStyle = refType === 'light' ? 'rgba(56,189,248,0.16)' : 'rgba(148,163,184,0.12)';
+        ctx.fillRect(0, 0, 460, cy);
+        ctx.fillStyle = refType === 'light' ? 'rgba(15,23,42,0.8)' : 'rgba(37,99,235,0.22)';
+        ctx.fillRect(0, cy, 460, 265 - cy);
+
+        // Interface & normal
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(460, cy); ctx.stroke();
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, 250); ctx.stroke(); ctx.setLineDash([]);
+
+        // Incoming ray
+        const inX = cx - Math.sin(alpha) * 125, inY = cy - Math.cos(alpha) * 125;
+        drawArrow(ctx, inX, inY, cx, cy, '#FBBF24', 3.2);
+
+        if (sinB >= 1) {
+          // Total internal reflection!
+          const rX = cx + Math.sin(alpha) * 125, rY = cy - Math.cos(alpha) * 125;
+          drawArrow(ctx, cx, cy, rX, rY, '#FB7185', 3.4);
+          ctx.fillStyle = '#FDA4AF'; ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('100 % Totalreflexion!', 290, 52);
+        } else {
+          const beta = Math.asin(sinB);
+          const outX = cx + Math.sin(beta) * 125, outY = cy + Math.cos(beta) * 125;
+          drawArrow(ctx, cx, cy, outX, outY, '#34D399', 3.4);
+          // Weak reflected ray
+          const rX = cx + Math.sin(alpha) * 90, rY = cy - Math.cos(alpha) * 90;
+          drawArrow(ctx, cx, cy, rX, rY, 'rgba(251,191,36,0.3)', 1.5);
+        }
+
+        ctx.fillStyle = '#CBD5E1'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(refType === 'light' ? 'Medium 1: Glas (Licht langsamer)' : 'Medium 1: Luft (Schall 343 m/s)', 14, 24);
+        ctx.fillText(refType === 'light' ? 'Medium 2: Luft (Licht schneller)' : 'Medium 2: Wasser (Schall 1480 m/s!)', 14, 250);
+      } else {
+        // Doppler expanding circles
+        const vRatio = (p1 / 100) * 0.72;
+        const cSpeed = 72; // px/s
+        const srcX = 70 + ((t * cSpeed * vRatio) % 330);
+        const srcY = 132;
+
+        if (t - lastEmit > 0.32 || t < lastEmit) {
+          rings.push({ x: srcX, y: srcY, t0: t });
+          lastEmit = t;
+          if (rings.length > 14) rings.shift();
+        }
+
+        rings.forEach(rg => {
+          const r = (t - rg.t0) * cSpeed;
+          if (r > 0 && r < 280) {
+            ctx.strokeStyle = `rgba(56,189,248,${Math.max(0.08, 1 - r / 260).toFixed(2)})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(rg.x, rg.y, r, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+
+        // Source dot
+        ctx.fillStyle = '#FB7185';
+        ctx.beginPath(); ctx.arc(srcX, srcY, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🚑', srcX - 6, srcY + 3.5);
+
+        ctx.fillStyle = '#86EFAC'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('Vorne: λ kurz ⇒ Ton HÖHER', 265, 248);
+        ctx.fillStyle = '#FDBA74';
+        ctx.fillText('Hinten: λ lang ⇒ Ton TIEFER', 16, 248);
+      }
+    });
+  }
+
+  // -------------------- LAB 8 (Q3): OPTISCHES GITTER & STEHENDE WELLE --------------------
+  function mountLabLight(root) {
+    root.innerHTML = `
+      <div class="lab-card">
+        <div class="lab-head">
+          <div>
+            <div class="kicker-sm">Live-Labor 8 · Q3 Licht, Gitter &amp; Stehende Welle</div>
+            <h3>🌈 Optisches Gitter (Huygens) &amp; Stehende Mikrowelle vor Metallplatte</h3>
+          </div>
+          <div class="chip-row" id="lgt-modes">
+            <button class="y-chip active" data-mode="grating">🌈 Optisches Gitter / CD</button>
+            <button class="y-chip" data-mode="standing">📡 Stehende Mikrowelle (Δx = λ/2)</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-canvas-wrap"><canvas id="cvs-lgt"></canvas></div>
+          <div class="lab-controls">
+            <div class="slider-block">
+              <div class="slider-label"><span id="lbl-lgt-1">Wellenlänge λ (Lichtfarbe)</span><span class="val" id="val-lgt-1">530 nm</span></div>
+              <input type="range" class="yuno-slider" id="sld-lgt-1" min="400" max="700" step="5" value="530"/>
+            </div>
+            <div class="slider-block">
+              <div class="slider-label"><span id="lbl-lgt-2">Gitterkonstante d</span><span class="val" id="val-lgt-2">1,60 µm (CD)</span></div>
+              <input type="range" class="yuno-slider" id="sld-lgt-2" min="10" max="30" step="1" value="16"/>
+            </div>
+            <div class="live-readout" id="readout-lgt"></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const canvas = root.querySelector('#cvs-lgt');
+    const ctx = setupHiDPI(canvas, 460, 265);
+    const s1 = root.querySelector('#sld-lgt-1');
+    const s2 = root.querySelector('#sld-lgt-2');
+    const lbl1 = root.querySelector('#lbl-lgt-1');
+    const lbl2 = root.querySelector('#lbl-lgt-2');
+    const val1 = root.querySelector('#val-lgt-1');
+    const val2 = root.querySelector('#val-lgt-2');
+    const readout = root.querySelector('#readout-lgt');
+    let mode = 'grating';
+
+    function lamColor(nm) {
+      if (nm < 440) return { hex: '#8B5CF6', name: 'Violett' };
+      if (nm < 490) return { hex: '#3B82F6', name: 'Blau' };
+      if (nm < 525) return { hex: '#06B6D4', name: 'Cyan' };
+      if (nm < 565) return { hex: '#22C55E', name: 'Grün' };
+      if (nm < 595) return { hex: '#EAB308', name: 'Gelb' };
+      if (nm < 625) return { hex: '#F97316', name: 'Orange' };
+      return { hex: '#EF4444', name: 'Rot' };
+    }
+
+    root.querySelectorAll('#lgt-modes .y-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        root.querySelectorAll('#lgt-modes .y-chip').forEach(x => x.classList.toggle('active', x === b));
+        updateText();
+      });
+    });
+
+    function updateText() {
+      const lam = Number(s1.value);
+      const d = Number(s2.value) / 10; // 1.0 .. 3.0 um
+      if (mode === 'grating') {
+        const col = lamColor(lam);
+        const alpha1 = (Math.asin(Math.min(0.99, (lam / 1000) / d)) * 180 / Math.PI).toFixed(1).replace('.', ',');
+        lbl1.textContent = 'Wellenlänge λ (Lichtfarbe)';
+        lbl2.textContent = 'Gitterkonstante d';
+        val1.textContent = `${lam} nm (${col.name})`;
+        val2.textContent = `${d.toFixed(2).replace('.', ',')} µm${Math.abs(d - 1.6) < 0.05 ? ' (CD)' : ''}`;
+        readout.innerHTML = `<strong>Beugungswinkel $\\alpha_1 = ${alpha1}^\\circ$:</strong> Aus $\\sin\\alpha = \\frac{n \\cdot \\lambda}{d}$ folgt: <strong>Rot</strong> ($\\lambda$ groß) wird weit nach außen gebeugt, <strong>Violett</strong> bleibt innen! Kleineres $d$ fächert das Muster breiter auf.`;
+      } else {
+        const refl = Math.round(((Number(s2.value) - 10) / 20) * 60 + 40); // 40..100%
+        lbl1.textContent = 'Wellenlänge λ (Mikrowelle)';
+        lbl2.textContent = 'Stärke reflektierte Welle';
+        val1.textContent = `${(lam / 40).toFixed(1).replace('.', ',')} cm`;
+        val2.textContent = `${refl} %`;
+        readout.innerHTML = `<strong>Stehende Welle (Notizen S. 107/108):</strong> Zwei benachbarte Bäuche liegen genau $\\Delta x = \\frac{\\lambda}{2}$ auseinander! ${
+          refl < 95 ? `Weil die reflektierte Welle nur ${refl} % stark ist, bleiben die Minima <strong>&gt; 0</strong> (keine perfekte Auslöschung)!` : 'Bei 100 % Reflexion entstehen perfekte Nullstellen (Knoten)!'
+        }`;
+      }
+      if (window.renderPhysicsMath) window.renderPhysicsMath(readout);
+    }
+    [s1, s2].forEach(el => el.addEventListener('input', updateText));
+    updateText();
+
+    registerLoop(canvas, (t) => {
+      const lam = Number(s1.value);
+      const d = Number(s2.value) / 10;
+      ctx.clearRect(0, 0, 460, 265);
+      ctx.fillStyle = '#0B1220';
+      ctx.fillRect(0, 0, 460, 265);
+
+      if (mode === 'grating') {
+        const col = lamColor(lam);
+        const gx = 105, sx = 396, midY = 132;
+
+        // Incoming animated laser wave
+        ctx.strokeStyle = col.hex; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(14, midY); ctx.lineTo(gx, midY); ctx.stroke();
+
+        // Grating slits
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 5;
+        ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.moveTo(gx, 24); ctx.lineTo(gx, 240); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Expanding Huygens wavelets from 3 slits!
+        const slitYs = [midY - 24, midY, midY + 24];
+        const waveStep = (lam / 400) * 18;
+        ctx.lineWidth = 1.2;
+        slitYs.forEach(sy => {
+          for (let k = 0; k < 6; k++) {
+            const r = ((t * 36 + k * waveStep) % 145);
+            ctx.strokeStyle = col.hex;
+            ctx.globalAlpha = Math.max(0.05, 0.35 * (1 - r / 145));
+            ctx.beginPath(); ctx.arc(gx, sy, r, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+          }
+        });
+        ctx.globalAlpha = 1;
+
+        // Interference rays & bright screen spots
+        const sin1 = (lam / 1000) / d;
+        const a1 = Math.asin(Math.min(0.95, sin1));
+        const y1 = Math.min(106, Math.tan(a1) * 145);
+
+        const orders = [0, y1, -y1];
+        const sin2 = (2 * lam / 1000) / d;
+        if (sin2 < 0.88) {
+          const y2 = Math.tan(Math.asin(sin2)) * 145;
+          if (y2 < 114) orders.push(y2, -y2);
+        }
+
+        orders.forEach((dy, idx) => {
+          ctx.strokeStyle = col.hex;
+          ctx.lineWidth = idx === 0 ? 3 : idx <= 2 ? 2.2 : 1.5;
+          ctx.globalAlpha = idx === 0 ? 0.95 : idx <= 2 ? 0.82 : 0.55;
+          ctx.beginPath(); ctx.moveTo(gx, midY); ctx.lineTo(sx, midY + dy); ctx.stroke();
+          ctx.globalAlpha = 1;
+          // Glow spot on screen
+          const g = ctx.createRadialGradient(sx, midY + dy, 2, sx, midY + dy, idx === 0 ? 14 : 10);
+          g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.4, col.hex); g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(sx, midY + dy, idx === 0 ? 14 : 10, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Screen bar
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(sx, 16); ctx.lineTo(sx, 248); ctx.stroke();
+        ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('0.', sx + 12, midY + 4);
+        ctx.fillText('1.', sx + 12, midY - y1 + 4);
+        ctx.fillText('1.', sx + 12, midY + y1 + 4);
+      } else {
+        // Standing wave before metal plate!
+        const lamPx = 90 + ((lam - 400) / 300) * 110;
+        const reflAmp = ((Number(s2.value) - 10) / 20) * 0.6 + 0.4; // 0.4 .. 1.0
+        const midY = 132, amp = 34;
+        const plateX = 415;
+
+        // Metal plate
+        ctx.fillStyle = '#94A3B8'; ctx.fillRect(plateX, 34, 12, 196);
+        ctx.fillStyle = '#CBD5E1'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('Metall', plateX - 8, 26);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(24, midY); ctx.lineTo(plateX, midY); ctx.stroke();
+
+        // Forward wave (red thin)
+        ctx.strokeStyle = 'rgba(251,113,133,0.45)'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let x = 24; x <= plateX; x += 3) {
+          const y = midY - amp * Math.sin(2 * Math.PI * (t * 0.9 - (x - 24) / lamPx));
+          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Reflected wave (blue thin)
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        for (let x = 24; x <= plateX; x += 3) {
+          const dPlate = plateX - x;
+          const phaseAtPlate = 2 * Math.PI * (t * 0.9 - (plateX - 24) / lamPx);
+          const y = midY + (amp * reflAmp) * Math.sin(phaseAtPlate - 2 * Math.PI * (dPlate / lamPx));
+          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Sum wave (bright emerald!)
+        ctx.strokeStyle = '#34D399'; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let x = 24; x <= plateX; x += 3) {
+          const y1 = -amp * Math.sin(2 * Math.PI * (t * 0.9 - (x - 24) / lamPx));
+          const dPlate = plateX - x;
+          const phaseAtPlate = 2 * Math.PI * (t * 0.9 - (plateX - 24) / lamPx);
+          const y2 = (amp * reflAmp) * Math.sin(phaseAtPlate - 2 * Math.PI * (dPlate / lamPx));
+          if (x === 24) ctx.moveTo(x, midY + y1 + y2); else ctx.lineTo(x, midY + y1 + y2);
+        }
+        ctx.stroke();
+
+        // Bracket showing Δx = λ/2 between adjacent antinodes
+        const b1 = plateX - lamPx * 0.75, b2 = plateX - lamPx * 0.25;
+        if (b1 > 30) {
+          ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(b1, 224); ctx.lineTo(b2, 224);
+          ctx.moveTo(b1, 218); ctx.lineTo(b1, 230); ctx.moveTo(b2, 218); ctx.lineTo(b2, 230); ctx.stroke();
+          ctx.fillStyle = '#FDE68A'; ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('Abstand Maxima: Δx = λ/2', b1 - 24, 246);
+        }
+        ctx.fillStyle = '#86EFAC'; ctx.font = 'bold 10.5px sans-serif';
+        ctx.fillText('━ Grün: Überlagerung (Stehende Welle) · Rot/Blau: Hin & Zurück', 24, 24);
+      }
+    });
+  }
+
   return {
     stopAll() {
       activeLoops.forEach(l => l.stop());
@@ -1263,6 +1706,8 @@ window.LABS_ENGINE = (() => {
       else if (id === 'lab-ind') mountLabInd(root);
       else if (id === 'lab-lc') mountLabLC(root);
       else if (id === 'lab-lin') mountLabLin(root);
+      else if (id === 'lab-waves') mountLabWaves(root);
+      else if (id === 'lab-light') mountLabLight(root);
     }
   };
 })();

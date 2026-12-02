@@ -95,6 +95,8 @@
       </div>
     `;
 
+    window.renderPhysicsMath(container);
+
     const stage = container.querySelector('[data-el="stage"]');
     const pill = container.querySelector('[data-el="pill"]');
     const caption = container.querySelector('[data-el="caption"]');
@@ -184,45 +186,147 @@
     renderBeat();
   }
 
-  // ==================== COMPONENT 2: YUNO CAUSE-EFFECT FLOW ====================
+  // ==================== COMPONENT 2: ANIMATED DOMINO CAUSE-EFFECT FLOW ====================
   function mountCauseFlow(flow, container, onInteract) {
     let showAlt = false;
+    let activeIdx = 0;
+    let playing = false;
+    let playTimer = null;
+
+    function stopCascade() {
+      playing = false;
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+    }
+
+    function startCascade() {
+      const nodes = showAlt ? flow.alt : flow.normal;
+      stopCascade();
+      playing = true;
+      activeIdx = 0;
+      render();
+      if (onInteract) onInteract();
+
+      playTimer = setInterval(() => {
+        if (!document.body.contains(container)) {
+          stopCascade();
+          return;
+        }
+        if (activeIdx < nodes.length - 1) {
+          activeIdx++;
+          render();
+        } else {
+          stopCascade();
+          render();
+        }
+      }, 950);
+    }
 
     function render() {
       const nodes = showAlt ? flow.alt : flow.normal;
+      const cur = nodes[activeIdx] || nodes[0];
+      const isLast = activeIdx >= nodes.length - 1;
+
       container.innerHTML = `
-        <div class="cause-flow">
+        <div class="cause-flow ${showAlt ? 'is-alt' : ''}">
           <div class="cause-head">
             <div>
-              <div class="kicker-sm">Wirkungskette · Ursache → Folge</div>
+              <div class="kicker-sm">Wirkungskette · Domino-Kaskade</div>
               <h4>${flow.title}</h4>
             </div>
-            <div class="chip-row">
-              <button class="y-chip ${!showAlt ? 'active' : ''}" data-alt="0">${flow.normalLabel}</button>
-              <button class="y-chip ${showAlt ? 'warn-active' : ''}" data-alt="1">🔀 ${flow.altLabel}</button>
+            <div class="cause-branch-pill" role="tablist">
+              <button class="cause-branch-btn ${!showAlt ? 'active' : ''}" data-alt="0">${flow.normalLabel}</button>
+              <button class="cause-branch-btn alt-branch ${showAlt ? 'active' : ''}" data-alt="1">🔀 ${flow.altLabel}</button>
             </div>
           </div>
-          <div class="cause-chain">
-            ${nodes.map(n => `
-              <div class="cause-node ${showAlt ? 'alt' : ''}">
-                <div class="cause-step-num">${n.k}</div>
-                <strong>${n.t}</strong>
-                <span>${n.d}</span>
-              </div>
-            `).join('')}
+
+          <div class="cause-pipeline">
+            ${nodes.map((n, idx) => {
+              const isReached = idx <= activeIdx;
+              const isActive = idx === activeIdx;
+              const dirClass = n.dir ? `dir-${n.dir}` : 'dir-const';
+              const symHtml = n.sym ? `<div class="cause-sym-badge ${dirClass}">${n.sym}</div>` : '';
+              const arrowHtml = idx < nodes.length - 1 ? `
+                <div class="cause-arrow ${idx < activeIdx ? 'lit' : ''}" aria-hidden="true">
+                  <div class="cause-arrow-line"></div>
+                  <span class="cause-arrow-head">▶</span>
+                </div>
+              ` : '';
+              return `
+                <button type="button" class="cause-node-btn ${isReached ? 'reached' : ''} ${isActive ? 'active' : ''}" data-idx="${idx}">
+                  <span class="cause-step-num">${n.k}</span>
+                  ${symHtml}
+                  <span class="cause-node-title">${n.t}</span>
+                </button>
+                ${arrowHtml}
+              `;
+            }).join('')}
+          </div>
+
+          <div class="cause-spotlight">
+            <div class="cause-spot-main">
+              <div class="cause-spot-kicker">${cur.k} · Stufe ${activeIdx + 1} von ${nodes.length} ${showAlt ? '· Alternativ-Szenario' : '· Standardszenario'}</div>
+              <div class="cause-spot-title">${cur.t}</div>
+              <p class="cause-spot-desc">${cur.d}</p>
+            </div>
+            <div class="cause-spot-actions">
+              <button type="button" class="btn btn-subtle" data-act="play" style="padding:8px 13px; font-size:0.82rem;">
+                ${playing ? '⏸ Stopp' : '▶ Kette abspielen'}
+              </button>
+              <button type="button" class="btn btn-primary" data-act="next" style="padding:8px 14px; font-size:0.82rem;">
+                ${isLast ? '↺ Von vorn' : 'Weiter →'}
+              </button>
+            </div>
           </div>
         </div>
       `;
 
-      container.querySelectorAll('.y-chip').forEach(btn => {
+      container.querySelectorAll('.cause-branch-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          showAlt = btn.dataset.alt === '1';
+          const nextAlt = btn.dataset.alt === '1';
+          if (nextAlt !== showAlt) {
+            showAlt = nextAlt;
+            startCascade();
+          }
+        });
+      });
+
+      container.querySelectorAll('.cause-node-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopCascade();
+          activeIdx = Number(btn.dataset.idx);
           render();
           if (onInteract) onInteract();
         });
       });
+
+      const playBtn = container.querySelector('[data-act="play"]');
+      if (playBtn) {
+        playBtn.addEventListener('click', () => {
+          if (playing) {
+            stopCascade();
+            render();
+          } else {
+            startCascade();
+          }
+        });
+      }
+
+      const nextBtn = container.querySelector('[data-act="next"]');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          stopCascade();
+          activeIdx = (activeIdx + 1) % nodes.length;
+          render();
+          if (onInteract) onInteract();
+        });
+      }
+
       window.renderPhysicsMath(container);
     }
+
     render();
   }
 
@@ -321,21 +425,21 @@
     const stream = document.getElementById('script-stream');
     stream.innerHTML = `
       <div class="hero-editorial">
-        <span class="hero-badge">⚛️ Physik Leistungskurs · Fokus Q1 &amp; Q2</span>
+        <span class="hero-badge">⚛️ Physik Leistungskurs · Q1, Q2 &amp; Q3</span>
         <h1>Systeme wirklich verstehen — statt Formeln stumpf auswendig lernen.</h1>
-        <p>In der Klausur liegt die Formelsammlung neben dir. Dieses interaktive Skript zeigt dir mit <strong>animierten Formel-Herleitungen</strong>, <strong>6 Echtzeit-Laboren</strong> und <strong>Transfer-Playbooks</strong>, wie Q1 (Felder &amp; Teilchen) und Q2 (Induktion &amp; Schwingkreis) im Kern funktionieren — damit du sie mühelos auf jedes unbekannte Problem anwenden kannst.</p>
+        <p>In der Klausur liegt die Formelsammlung neben dir. Dieses interaktive Skript zeigt dir mit <strong>8 animierten Formel-Kinos</strong>, <strong>8 Echtzeit-Laboren</strong>, <strong>interaktiven Domino-Wirkungsketten</strong> und <strong>Transfer-Playbooks</strong>, wie Q1 (Felder &amp; Teilchen), Q2 (Induktion &amp; Schwingkreis) und Q3 (Wellen &amp; Optik) im Kern funktionieren — damit du sie mühelos auf jedes unbekannte Problem anwenden kannst.</p>
         <div class="hero-pillars">
           <div class="hero-pillar">
-            <strong>🎬 6 Formel-Kinos</strong>
+            <strong>🎬 8 Formel-Kinos</strong>
             <span>Schau live zu, wie sich Grundgesetze zusammensetzen, kürzen und verwandeln.</span>
           </div>
           <div class="hero-pillar">
-            <strong>🔬 6 Echtzeit-Labore</strong>
-            <span>Fliegende Ionen, drehende Spulen, schwingende Elektronen &amp; S-Bahn-Taster.</span>
+            <strong>🔬 8 Echtzeit-Labore</strong>
+            <span>Ionen, Spulen, Schwingkreise, Brechung, Doppler &amp; optisches Gitter live steuern.</span>
           </div>
           <div class="hero-pillar">
-            <strong>🧭 6 Transfer-Playbooks</strong>
-            <span>Trainiere ohne Widerstand, das Tafelwerk auf völlig neue Geräte anzuwenden.</span>
+            <strong>🔗 Domino-Wirkungsketten</strong>
+            <span>Sieh visuell mit Symbol-Kaskaden, wie eine Änderung das ganze System kippt.</span>
           </div>
         </div>
       </div>
@@ -404,9 +508,9 @@
     const hub = document.getElementById('cinemas-hub');
     hub.innerHTML = `
       <div style="margin-bottom:22px;">
-        <div class="kicker-sm" style="color:var(--apple-blue);">Alle 6 animierten Herleitungen auf einer Seite</div>
-        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🎬 Formel-Kino (Q1 &amp; Q2)</h2>
-        <p style="margin:0; color:var(--ink-secondary); max-width:720px;">Drücke bei jeder Herleitung einfach auf <strong>▶ Abspielen</strong> und beobachte Schritt für Schritt, welche Größen sich wegkürzen, was eingesetzt wird und welches Muster hinter jeder Formel steckt.</p>
+        <div class="kicker-sm" style="color:var(--apple-blue);">Alle 8 animierten Herleitungen auf einer Seite</div>
+        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🎬 Formel-Kino (Q1, Q2 &amp; Q3)</h2>
+        <p style="margin:0; color:var(--ink-secondary); max-width:720px;">Drücke bei jeder Herleitung einfach auf <strong>▶ Abspielen</strong> und beobachte Schritt für Schritt mit echten Bruchstrichen &amp; Wurzeln, welche Größen sich wegkürzen, was eingesetzt wird und welches Muster hinter jeder Formel steckt.</p>
       </div>
       <div id="cinemas-list" style="display:flex; flex-direction:column; gap:20px;"></div>
     `;
@@ -423,9 +527,9 @@
     const hub = document.getElementById('transfer-hub');
     hub.innerHTML = `
       <div style="margin-bottom:22px;">
-        <div class="kicker-sm" style="color:var(--emerald);">Vom Lehrbuch auf unbekannte Klausur-Geräte</div>
-        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🧭 Transfer-Werkstatt: Neue Probleme knacken</h2>
-        <p style="margin:0; color:var(--ink-secondary); max-width:740px;">In der Klausur bekommst du selten das identische Schulbeispiel — sondern ein <strong>neues Gerät</strong> (Zyklotron, Regensensor, Induktionsherd, Ampelschleife). Trainiere hier völlig entspannt die 3-Schritt-Strategie: <em>1. System erkennen → 2. Tafelwerk-Formel wählen → 3. Folgen vorhersagen!</em></p>
+        <div class="kicker-sm" style="color:var(--emerald);">Vom Lehrbuch auf unbekannte Klausur-Geräte (Q1, Q2 &amp; Q3)</div>
+        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">🧭 Transfer-Werkstatt: 8 neue Probleme knacken</h2>
+        <p style="margin:0; color:var(--ink-secondary); max-width:740px;">In der Klausur bekommst du selten das identische Schulbeispiel — sondern ein <strong>neues Gerät</strong> (Zyklotron, Regensensor, Induktionsherd, Glasfaserkabel, Noise-Cancelling, Blu-ray). Trainiere hier völlig entspannt die 3-Schritt-Strategie: <em>1. System erkennen → 2. Tafelwerk-Formel wählen → 3. Folgen vorhersagen!</em></p>
       </div>
       <div id="transfer-list" style="display:flex; flex-direction:column; gap:20px;"></div>
     `;
@@ -481,9 +585,9 @@
       const canStart = exam.selectedIds.length === 2;
       hub.innerHTML = `
         <div class="hero-editorial" style="margin-bottom:22px;">
-          <span class="hero-badge">⏱️ Berlin LK Original-Format · Q1 &amp; Q2</span>
-          <h1 style="font-size:1.9rem;">300-Minuten Klausur-Simulator (2 aus 3 wählen)</h1>
-          <p>Genau wie in deiner echten Klausur: <strong>3 Aufgabenstellungen aus Q1 &amp; Q2</strong> (je 50 BE), du wählst genau <strong>2 aus</strong> (100 BE gesamt) und wertest am Ende mit Musterlösung &amp; Berliner Abitur-Notenpunkten (0–15 NP) aus.</p>
+          <span class="hero-badge">⏱️ Berlin LK Original-Format · Q1, Q2 &amp; Q3</span>
+          <h1 style="font-size:1.9rem;">300-Minuten Klausur-Simulator (2 Aufgaben wählen)</h1>
+          <p>Genau wie in deiner echten 300-Minuten-Klausur: Du bearbeitest genau <strong>2 Aufgabenstellungen</strong> (je 50 BE → 100 BE gesamt). Hier stehen dir <strong>4 komplette Aufgabenstellungen aus Q1, Q2 &amp; Q3</strong> zur Wahl, inklusive Musterlösung &amp; Berliner Abitur-Notenpunkten (0–15 NP).</p>
           <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
             <label style="font-size:0.84rem; font-weight:700; color:#CBD5E1;">Zeitrahmen:</label>
             <select id="exam-dur" class="apple-input" style="width:auto; padding:7px 12px; font-weight:700;">
@@ -494,7 +598,7 @@
           </div>
         </div>
 
-        <h3 style="margin:0 0 8px; font-weight:800;">Wähle genau 2 der 3 Aufgabenstellungen (${exam.selectedIds.length}/2 gewählt):</h3>
+        <h3 style="margin:0 0 8px; font-weight:800;">Wähle genau 2 der ${KLAUSUR.tasks.length} Aufgabenstellungen (${exam.selectedIds.length}/2 gewählt):</h3>
         <div class="exam-grid-3">
           ${KLAUSUR.tasks.map(t => {
             const sel = exam.selectedIds.includes(t.id);
@@ -615,7 +719,7 @@
           <div class="kicker-sm" style="color:#047857;">Selbstauswertung mit Erwartungshorizont</div>
           <div id="np-big" style="font-size:2.6rem; font-weight:900; letter-spacing:-0.03em; color:#065F46; margin:4px 0;">—</div>
           <div id="np-sub" style="font-weight:700; color:var(--ink-secondary); margin-bottom:14px;"></div>
-          <button class="btn btn-primary" id="ex-new">Neue 2-aus-3-Auswahl starten</button>
+          <button class="btn btn-primary" id="ex-new">Neue Aufgaben-Auswahl starten</button>
         </div>
         ${chosen.map(task => `
           <div class="apple-card exam-paper">
@@ -701,9 +805,9 @@
     hub.innerHTML = `
       <div style="margin-bottom:18px;">
         <div class="kicker-sm" style="color:var(--apple-blue);">Dein Wegweiser für die echte Formelsammlung</div>
-        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">📐 Q1 &amp; Q2 Tafelwerk-Wegweiser</h2>
-        <p style="margin:0 0 14px; color:var(--ink-secondary);">Tippe einfach ein Stichwort aus einer Aufgabe ein (z. B. <em>Finger, Parabel, Kreisbahn, Trafo, Steigung, Kepler, PLATO</em>) — und du siehst sofort die echte Formel mit Bruchstrichen &amp; Wurzeln und wann du sie einsetzt!</p>
-        <input type="search" id="main-formula-search" class="apple-input" placeholder="Stichwort suchen (z. B. Kreisbahn, Finger, Steigung, Trafo)..." />
+        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">📐 Q1, Q2 &amp; Q3 Tafelwerk-Wegweiser</h2>
+        <p style="margin:0 0 14px; color:var(--ink-secondary);">Tippe einfach ein Stichwort aus einer Aufgabe ein (z. B. <em>Finger, Kreisbahn, Trafo, Steigung, Gitter, CD, Totalreflexion, Doppler, Mikrowelle</em>) — und du siehst sofort die echte Formel mit Bruchstrichen &amp; Wurzeln und wann du sie einsetzt!</p>
+        <input type="search" id="main-formula-search" class="apple-input" placeholder="Stichwort suchen (z. B. Kreisbahn, Trafo, Gitter, CD, Doppler, Totalreflexion)..." />
       </div>
       <div id="main-formula-list">${buildFormulaListHTML()}</div>
     `;
