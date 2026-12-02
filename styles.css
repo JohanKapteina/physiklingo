@@ -1414,7 +1414,456 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
   color: #064E3B;
 }
 
-/* ==================== FORMULAS / DRAWER ==================== */
+/* ==================== FORMULAS / TAFELWERK REFERENCE ==================== */
+.ref-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ref-search-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ref-search-row .apple-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ref-tool-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ref-tool-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ref-tool-btn:hover {
+  border-color: var(--apple-blue);
+  color: var(--ink);
+}
+
+.ref-tool-btn.active {
+  background: #1D1D1F;
+  border-color: #1D1D1F;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.ref-tool-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.2s ease;
+}
+
+/* 2-Click Decision Tree */
+.dt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dt-cat-btn {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-subtle);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dt-cat-btn:hover {
+  border-color: var(--apple-blue);
+  background: #F5FAFF;
+}
+
+.dt-cat-btn.active {
+  border-color: var(--apple-blue);
+  background: var(--apple-blue-soft);
+}
+
+.dt-cat-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.dt-cat-btn strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.dt-cat-btn span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.dt-branches {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dt-branch-pill {
+  border: 1.5px solid rgba(0, 113, 227, 0.25);
+  background: #F0F7FF;
+  color: #0B4A8B;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dt-branch-pill:hover,
+.dt-branch-pill.active {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+  color: #fff;
+}
+
+/* SI Prefix Strip & Live Converter */
+.si-prefix-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.si-prefix-chip {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 6px;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.si-prefix-chip strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--apple-blue);
+}
+
+.si-prefix-chip span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.si-conv-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--surface-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.si-conv-result {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: #065F46;
+  background: var(--emerald-soft);
+  padding: 8px 14px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+
+/* Cheat Sheets (RAD/DEG, Hand Rules, Operators) */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cheat-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px 15px;
+}
+
+.cheat-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cheat-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Filter Pills Row */
+.ref-filter-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ref-cat-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ref-cat-pill:hover {
+  border-color: var(--apple-blue);
+  color: var(--ink);
+}
+
+.ref-cat-pill.active {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+  color: #fff;
+}
+
+.ref-cat-pill.pin-pill.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+.ref-active-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--apple-blue-soft);
+  border: 1px solid rgba(0, 113, 227, 0.25);
+  color: #0B4A8B;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+/* Rich Interactive Formula Card */
+.formula-card-rich {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 12px -8px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.formula-card-rich:hover {
+  border-color: rgba(0, 113, 227, 0.35);
+}
+
+.formula-card-rich.is-pinned {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+}
+
+.formula-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.formula-head-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.formula-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.formula-when {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.44;
+}
+
+.formula-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.f-mini-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.f-mini-btn:hover {
+  border-color: var(--apple-blue);
+  color: var(--apple-blue);
+  background: #F0F7FF;
+}
+
+.f-mini-btn.pinned {
+  background: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #B45309;
+}
+
+.f-mini-btn.open {
+  background: var(--apple-blue-soft);
+  border-color: rgba(0, 113, 227, 0.3);
+  color: var(--apple-blue);
+}
+
+.formula-details {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeUp 0.18s ease;
+}
+
+.formula-details.hidden {
+  display: none;
+}
+
+.f-sub-label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.f-vars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.f-var-item {
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.f-var-sym {
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.f-rearr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.f-rearr-pill {
+  background: #F8FAFC;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  padding: 8px 13px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.f-rearr-pill .katex-display {
+  margin: 0;
+}
+
+.f-pitfall-box {
+  background: #FFFBEB;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-left: 4px solid var(--amber);
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: 0.82rem;
+  color: #78350F;
+  line-height: 1.46;
+}
+
+.drawer-sheet .formula-card-top {
+  grid-template-columns: 1fr;
+}
+
+.drawer-sheet .f-vars-grid {
+  grid-template-columns: 1fr;
+}
+
 .formula-card-item {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1439,6 +1888,10 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.formula-expr .katex-display {
+  margin: 0;
 }
 
 .drawer-backdrop {
@@ -1536,7 +1989,17 @@ input[type="range"].yuno-slider::-webkit-slider-thumb:hover {
   .cause-chain {
     grid-template-columns: 1fr;
   }
-  .formula-card-item {
+  .formula-card-item,
+  .formula-card-top,
+  .f-vars-grid,
+  .dt-grid,
+  .cheat-grid {
     grid-template-columns: 1fr;
+  }
+  .si-prefix-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .si-conv-result {
+    margin-left: 0;
   }
 }

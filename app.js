@@ -774,59 +774,510 @@
     renderKlausurTab();
   }
 
-  // ==================== TAB 5 & DRAWER: TAFELWERK FINDER ====================
-  function buildFormulaListHTML(query = '') {
-    const q = query.trim().toLowerCase();
-    const sections = FORMULAS.map(sec => {
-      const items = sec.items.filter(it =>
-        !q || it.name.toLowerCase().includes(q) || it.when.toLowerCase().includes(q) || it.tags.includes(q) || (it.latex || '').toLowerCase().includes(q)
-      );
+  // ==================== TAB 5 & DRAWER: INTERAKTIVES TAFELWERK-NACHSCHLAGEWERK ====================
+  const PIN_STORAGE_KEY = 'physik_studio_pinned_formulas_v1';
+  const REF_TOOLS = window.PHYSIK_REFERENCE_TOOLS || { decisionTree: [], prefixes: [], cheatSheets: [] };
+
+  let pinnedFormulas = loadPinned();
+  const expandedFormulaIds = new Set();
+
+  function loadPinned() {
+    try {
+      const raw = localStorage.getItem(PIN_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function savePinned() {
+    try { localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(pinnedFormulas)); } catch {}
+  }
+
+  function countPinned() {
+    return Object.keys(pinnedFormulas).filter(k => pinnedFormulas[k]).length;
+  }
+
+  function jumpToChapter(chapterId) {
+    if (!chapterId) return;
+    closeDrawer();
+    switchTab('script');
+    setTimeout(() => {
+      const target = document.getElementById(chapterId);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+
+  function formatSciDE(num) {
+    if (!Number.isFinite(num)) return '—';
+    if (num === 0) return '0';
+    const abs = Math.abs(num);
+    if (abs >= 0.01 && abs < 100000) {
+      return Number(num.toPrecision(5)).toString().replace('.', ',');
+    }
+    const exp = Math.floor(Math.log10(abs));
+    const mant = num / Math.pow(10, exp);
+    return `${Number(mant.toPrecision(4)).toString().replace('.', ',')} · 10^${exp}`;
+  }
+
+  function convertUnitValue(val, mode) {
+    if (Number.isNaN(val)) return 'Bitte Zahl eingeben';
+    const map = {
+      'G': { f: 1e9, u: 'SI-Basis (z. B. Hz, m)' },
+      'M': { f: 1e6, u: 'SI-Basis (z. B. Hz, Ω)' },
+      'k': { f: 1e3, u: 'SI-Basis (z. B. V, m, Ω)' },
+      'c': { f: 1e-2, u: 'm' },
+      'm': { f: 1e-3, u: 'SI-Basis (m, A, T, s)' },
+      'u': { f: 1e-6, u: 'SI-Basis (m, F, A)' },
+      'n': { f: 1e-9, u: 'm / F / s' },
+      'p': { f: 1e-12, u: 'F / m' },
+      'cm2_m2': { f: 1e-4, u: 'm²' },
+      'mm2_m2': { f: 1e-6, u: 'm²' },
+      'ev_j': { f: 1.6021766e-19, u: 'J' },
+      'j_ev': { f: 1 / 1.6021766e-19, u: 'eV' },
+      'u_kg': { f: 1.660539e-27, u: 'kg' },
+      'deg_rad': { f: Math.PI / 180, u: 'rad' },
+      'rad_deg': { f: 180 / Math.PI, u: '°' }
+    };
+    const cfg = map[mode];
+    if (!cfg) return '—';
+    return `${formatSciDE(val * cfg.f)} ${cfg.u}`;
+  }
+
+  function buildFormulaListHTML(opts = {}) {
+    const query = (opts.query || '').trim().toLowerCase();
+    const catId = opts.catId || 'all';
+    const onlyIds = Array.isArray(opts.onlyIds) && opts.onlyIds.length ? new Set(opts.onlyIds) : null;
+    const expandAll = !!opts.expandAll || !!onlyIds;
+
+    let totalShown = 0;
+
+    const sectionsHTML = FORMULAS.map(sec => {
+      if (!onlyIds && catId !== 'all' && catId !== 'pinned' && sec.id !== catId) return '';
+
+      const items = sec.items.filter(it => {
+        if (onlyIds && !onlyIds.has(it.id)) return false;
+        if (!onlyIds && catId === 'pinned' && !pinnedFormulas[it.id]) return false;
+        if (!query) return true;
+        const varsText = (it.vars || []).map(v => `${v.s} ${v.d}`).join(' ').toLowerCase();
+        const pitText = (it.pitfall || '').toLowerCase();
+        return (
+          it.name.toLowerCase().includes(query) ||
+          it.when.toLowerCase().includes(query) ||
+          (it.tags || '').toLowerCase().includes(query) ||
+          (it.latex || '').toLowerCase().includes(query) ||
+          varsText.includes(query) ||
+          pitText.includes(query)
+        );
+      });
+
       if (items.length === 0) return '';
+      totalShown += items.length;
+
       return `
-        <div style="margin-bottom:20px;">
+        <div style="margin-bottom:22px;">
           <h3 style="margin:0 0 10px; font-size:1.05rem; font-weight:800;">${sec.title}</h3>
-          ${items.map(it => `
-            <div class="formula-card-item">
-              <div>
-                <div style="font-weight:800; font-size:0.93rem;">${it.name}</div>
-                <div style="font-size:0.83rem; color:var(--ink-secondary); margin-top:2px;"><strong>Wann nutzen?</strong> ${it.when}</div>
+          ${items.map(it => {
+            const isPinned = !!pinnedFormulas[it.id];
+            const isOpen = expandAll || expandedFormulaIds.has(it.id);
+            const hasDetails = (it.vars && it.vars.length) || (it.rearranged && it.rearranged.length) || it.pitfall;
+            return `
+              <div class="formula-card-rich ${isPinned ? 'is-pinned' : ''}" data-fid="${it.id}">
+                <div class="formula-card-top">
+                  <div>
+                    <div class="formula-head-meta">
+                      <span class="formula-title">${it.name}</span>
+                    </div>
+                    <div class="formula-when"><strong>Wann nutzen?</strong> ${it.when}</div>
+                    <div class="formula-actions-bar">
+                      ${hasDetails ? `
+                        <button type="button" class="f-mini-btn ${isOpen ? 'open' : ''}" data-act="toggle-detail" data-fid="${it.id}">
+                          ${isOpen ? '▴ Details ausblenden' : '▾ Größen, Umstellen &amp; Falle'}
+                        </button>
+                      ` : ''}
+                      <button type="button" class="f-mini-btn ${isPinned ? 'pinned' : ''}" data-act="toggle-pin" data-fid="${it.id}">
+                        ${isPinned ? '★ Gemerkt' : '☆ Merken'}
+                      </button>
+                      ${it.chapterId ? `
+                        <button type="button" class="f-mini-btn" data-act="jump-chapter" data-ch="${it.chapterId}">
+                          📖 Zum Kapitel →
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  <div class="formula-expr">${renderLatexString(it.latex, true)}</div>
+                </div>
+
+                ${hasDetails ? `
+                  <div class="formula-details ${isOpen ? '' : 'hidden'}">
+                    ${it.vars && it.vars.length ? `
+                      <div>
+                        <div class="f-sub-label">🔤 Formelzeichen &amp; SI-Einheiten</div>
+                        <div class="f-vars-grid">
+                          ${it.vars.map(v => `
+                            <div class="f-var-item">
+                              <span class="f-var-sym">${v.s}</span>
+                              <span>${v.d}</span>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    ${it.rearranged && it.rearranged.length ? `
+                      <div>
+                        <div class="f-sub-label">🔄 Fertig umgestellte Klausur-Varianten</div>
+                        <div class="f-rearr-row">
+                          ${it.rearranged.map(r => `<div class="f-rearr-pill">${renderLatexString(r, true)}</div>`).join('')}
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    ${it.pitfall ? `
+                      <div class="f-pitfall-box">
+                        <strong>⚠️ Typische Klausur-Falle:</strong> ${it.pitfall}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
               </div>
-              <div class="formula-expr">${renderLatexString(it.latex, true)}</div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }).join('');
-    return sections || `<div class="apple-card" style="padding:24px; text-align:center; color:var(--ink-muted);">Kein Eintrag für „${query}“ gefunden.</div>`;
+
+    if (totalShown === 0) {
+      if (catId === 'pinned') {
+        return `<div class="apple-card" style="padding:26px; text-align:center; color:var(--ink-secondary);">Noch keine Formeln gemerkt. Klicke bei wichtigen Formeln auf <strong>☆ Merken</strong>, um dir deinen persönlichen Spickzettel zusammenzustellen!</div>`;
+      }
+      return `<div class="apple-card" style="padding:24px; text-align:center; color:var(--ink-muted);">Kein Eintrag für „${opts.query || ''}“ gefunden. Probiere z. B. <em>Kreisbahn, Finger, Steigung, Gitter, Doppler, Falle</em>.</div>`;
+    }
+    return sectionsHTML;
+  }
+
+  function wireFormulaCardEvents(container, rerenderFn) {
+    container.querySelectorAll('[data-act="toggle-detail"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.fid;
+        if (expandedFormulaIds.has(fid)) expandedFormulaIds.delete(fid);
+        else expandedFormulaIds.add(fid);
+        rerenderFn();
+      });
+    });
+
+    container.querySelectorAll('[data-act="toggle-pin"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.fid;
+        if (pinnedFormulas[fid]) delete pinnedFormulas[fid];
+        else pinnedFormulas[fid] = true;
+        savePinned();
+        rerenderFn();
+        // Keep the other view (tab or drawer) in sync if open
+        if (!drawer.classList.contains('hidden')) renderDrawerContent();
+        if (renderedTabs.formulas && container.id === 'drawer-body') refreshMainFormulasUI();
+      });
+    });
+
+    container.querySelectorAll('[data-act="jump-chapter"]').forEach(btn => {
+      btn.addEventListener('click', () => jumpToChapter(btn.dataset.ch));
+    });
+  }
+
+  // State for Main Tafelwerk Tab
+  let refState = {
+    query: '',
+    catId: 'all',
+    activeTool: 'finder', // 'finder' | 'converter' | 'cheats' | null
+    dtCatId: REF_TOOLS.decisionTree[0] ? REF_TOOLS.decisionTree[0].id : null,
+    dtBranchLabel: null,
+    dtFormulaIds: null,
+    expandAll: false,
+    convVal: '651',
+    convMode: 'n'
+  };
+
+  function refreshMainFormulasUI() {
+    const hub = document.getElementById('formulas-hub');
+    if (!hub || !renderedTabs.formulas) return;
+
+    // 1. Tool panel
+    const toolHost = hub.querySelector('#ref-tool-host');
+    if (toolHost) {
+      hub.querySelectorAll('.ref-tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === refState.activeTool));
+      if (!refState.activeTool) {
+        toolHost.innerHTML = '';
+      } else if (refState.activeTool === 'finder') {
+        const curCat = REF_TOOLS.decisionTree.find(c => c.id === refState.dtCatId) || REF_TOOLS.decisionTree[0];
+        toolHost.innerHTML = `
+          <div class="ref-tool-panel">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--ink-secondary); margin-bottom:10px;">
+              1. Worum geht es in deiner Aufgabe? → 2. Wähle die konkrete Situation — passende Formeln &amp; Umstellungen klappen sofort auf!
+            </div>
+            <div class="dt-grid">
+              ${REF_TOOLS.decisionTree.map(c => `
+                <button type="button" class="dt-cat-btn ${curCat && curCat.id === c.id ? 'active' : ''}" data-dtcat="${c.id}">
+                  <span class="dt-cat-icon">${c.icon}</span>
+                  <div>
+                    <strong>${c.title}</strong>
+                    <span>${c.subtitle}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+            ${curCat ? `
+              <div class="dt-branches">
+                <span style="font-size:0.76rem; font-weight:800; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.05em;">Konkret:</span>
+                ${curCat.branches.map((br, idx) => `
+                  <button type="button" class="dt-branch-pill ${refState.dtBranchLabel === br.label ? 'active' : ''}" data-dtbr="${idx}">
+                    ${br.label}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        toolHost.querySelectorAll('[data-dtcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            refState.dtCatId = btn.dataset.dtcat;
+            refreshMainFormulasUI();
+          });
+        });
+        toolHost.querySelectorAll('[data-dtbr]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const br = curCat.branches[Number(btn.dataset.dtbr)];
+            if (refState.dtBranchLabel === br.label) {
+              refState.dtBranchLabel = null;
+              refState.dtFormulaIds = null;
+            } else {
+              refState.dtBranchLabel = br.label;
+              refState.dtFormulaIds = br.formulaIds;
+              refState.catId = 'all';
+            }
+            refreshMainFormulasUI();
+          });
+        });
+        window.renderPhysicsMath(toolHost);
+      } else if (refState.activeTool === 'converter') {
+        const parsed = parseGermanNumber(refState.convVal);
+        toolHost.innerHTML = `
+          <div class="ref-tool-panel">
+            <div class="f-sub-label">⚡ SI-Vorsilben auf einen Blick</div>
+            <div class="si-prefix-grid">
+              ${REF_TOOLS.prefixes.map(p => `
+                <div class="si-prefix-chip">
+                  <strong>${p.sym}</strong>
+                  <div>$${p.ex}$</div>
+                  <span>${p.name}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="f-sub-label">🔄 Live-Klausur-Umrechner (Einheiten-Fallen vermeiden!)</div>
+            <div class="si-conv-row">
+              <input type="text" inputmode="decimal" id="si-conv-in" class="apple-input" style="width:120px; padding:7px 10px; font-weight:700;" value="${refState.convVal}" />
+              <select id="si-conv-mode" class="apple-input" style="width:auto; padding:7px 12px; font-weight:700;">
+                <option value="n" ${refState.convMode === 'n' ? 'selected' : ''}>nm / nF / ns → SI (×10⁻⁹)</option>
+                <option value="u" ${refState.convMode === 'u' ? 'selected' : ''}>µm / µF / µA → SI (×10⁻⁶)</option>
+                <option value="m" ${refState.convMode === 'm' ? 'selected' : ''}>mm / mT / mA → SI (×10⁻³)</option>
+                <option value="c" ${refState.convMode === 'c' ? 'selected' : ''}>cm → m (×10⁻²)</option>
+                <option value="k" ${refState.convMode === 'k' ? 'selected' : ''}>kV / km / kHz → SI (×10³)</option>
+                <option value="M" ${refState.convMode === 'M' ? 'selected' : ''}>MHz / MΩ → SI (×10⁶)</option>
+                <option value="G" ${refState.convMode === 'G' ? 'selected' : ''}>GHz → Hz (×10⁹)</option>
+                <option value="cm2_m2" ${refState.convMode === 'cm2_m2' ? 'selected' : ''}>cm² → m² (×10⁻⁴!)</option>
+                <option value="mm2_m2" ${refState.convMode === 'mm2_m2' ? 'selected' : ''}>mm² → m² (×10⁻⁶!)</option>
+                <option value="ev_j" ${refState.convMode === 'ev_j' ? 'selected' : ''}>eV → Joule (J)</option>
+                <option value="j_ev" ${refState.convMode === 'j_ev' ? 'selected' : ''}>Joule (J) → eV</option>
+                <option value="u_kg" ${refState.convMode === 'u_kg' ? 'selected' : ''}>Atommasse u → kg</option>
+                <option value="deg_rad" ${refState.convMode === 'deg_rad' ? 'selected' : ''}>Grad (°) → Bogenmaß (rad)</option>
+                <option value="rad_deg" ${refState.convMode === 'rad_deg' ? 'selected' : ''}>Bogenmaß (rad) → Grad (°)</option>
+              </select>
+              <span style="font-weight:900; color:var(--ink-muted);">=</span>
+              <div class="si-conv-result" id="si-conv-out">${convertUnitValue(parsed, refState.convMode)}</div>
+            </div>
+          </div>
+        `;
+        window.renderPhysicsMath(toolHost);
+        const inp = toolHost.querySelector('#si-conv-in');
+        const sel = toolHost.querySelector('#si-conv-mode');
+        const out = toolHost.querySelector('#si-conv-out');
+        const updateConv = () => {
+          refState.convVal = inp.value;
+          refState.convMode = sel.value;
+          out.textContent = convertUnitValue(parseGermanNumber(refState.convVal), refState.convMode);
+        };
+        inp.addEventListener('input', updateConv);
+        sel.addEventListener('change', updateConv);
+      } else if (refState.activeTool === 'cheats') {
+        toolHost.innerHTML = `
+          <div class="ref-tool-panel">
+            <div class="cheat-grid">
+              ${REF_TOOLS.cheatSheets.map(cs => `
+                <div class="cheat-card">
+                  <h4><span>${cs.icon}</span> ${cs.title}</h4>
+                  <ul>
+                    ${cs.items.map(li => `<li>${li}</li>`).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        window.renderPhysicsMath(toolHost);
+      }
+    }
+
+    // 2. Category filter pills
+    const filterBar = hub.querySelector('#ref-filter-bar');
+    if (filterBar) {
+      const pinCount = countPinned();
+      filterBar.innerHTML = `
+        <button type="button" class="ref-cat-pill ${refState.catId === 'all' && !refState.dtFormulaIds ? 'active' : ''}" data-cat="all">Alle (${FORMULAS.reduce((a, s) => a + s.items.length, 0)})</button>
+        <button type="button" class="ref-cat-pill pin-pill ${refState.catId === 'pinned' ? 'active' : ''}" data-cat="pinned">★ Gemerkt (${pinCount})</button>
+        ${FORMULAS.map(sec => `
+          <button type="button" class="ref-cat-pill ${refState.catId === sec.id && !refState.dtFormulaIds ? 'active' : ''}" data-cat="${sec.id}">${sec.badge}</button>
+        `).join('')}
+      `;
+      filterBar.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          refState.catId = btn.dataset.cat;
+          refState.dtBranchLabel = null;
+          refState.dtFormulaIds = null;
+          refreshMainFormulasUI();
+        });
+      });
+    }
+
+    // 3. Active decision-tree filter banner
+    const bannerEl = hub.querySelector('#ref-active-banner');
+    if (bannerEl) {
+      if (refState.dtFormulaIds) {
+        bannerEl.innerHTML = `
+          <div class="ref-active-banner">
+            <span>🧭 Formelfinder aktiv: <strong>${refState.dtBranchLabel}</strong> (${refState.dtFormulaIds.length} passende Formeln — alle Umstellungen &amp; Fallen aufgeklappt!)</span>
+            <button type="button" class="f-mini-btn" id="clear-dt-filter" style="background:#fff;">✕ Alle zeigen</button>
+          </div>
+        `;
+        window.renderPhysicsMath(bannerEl);
+        bannerEl.querySelector('#clear-dt-filter').addEventListener('click', () => {
+          refState.dtBranchLabel = null;
+          refState.dtFormulaIds = null;
+          refreshMainFormulasUI();
+        });
+      } else {
+        bannerEl.innerHTML = '';
+      }
+    }
+
+    // 4. Expand-all toggle button label
+    const expandBtn = hub.querySelector('#ref-expand-all-btn');
+    if (expandBtn) {
+      expandBtn.textContent = refState.expandAll ? '▴ Alle Details einklappen' : '▾ Alle Details aufklappen';
+    }
+
+    // 5. Formula Cards List
+    const listEl = hub.querySelector('#main-formula-list');
+    if (listEl) {
+      listEl.innerHTML = buildFormulaListHTML({
+        query: refState.query,
+        catId: refState.catId,
+        onlyIds: refState.dtFormulaIds,
+        expandAll: refState.expandAll
+      });
+      wireFormulaCardEvents(listEl, refreshMainFormulasUI);
+      window.renderPhysicsMath(listEl);
+    }
   }
 
   function renderFormulasTab() {
     const hub = document.getElementById('formulas-hub');
     hub.innerHTML = `
-      <div style="margin-bottom:18px;">
-        <div class="kicker-sm" style="color:var(--apple-blue);">Dein Wegweiser für die echte Formelsammlung</div>
-        <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">📐 Q1, Q2 &amp; Q3 Tafelwerk-Wegweiser</h2>
-        <p style="margin:0 0 14px; color:var(--ink-secondary);">Tippe einfach ein Stichwort aus einer Aufgabe ein (z. B. <em>Finger, Kreisbahn, Trafo, Steigung, Gitter, CD, Totalreflexion, Doppler, Mikrowelle</em>) — und du siehst sofort die echte Formel mit Bruchstrichen &amp; Wurzeln und wann du sie einsetzt!</p>
-        <input type="search" id="main-formula-search" class="apple-input" placeholder="Stichwort suchen (z. B. Kreisbahn, Trafo, Gitter, CD, Doppler, Totalreflexion)..." />
+      <div class="ref-toolbar">
+        <div>
+          <div class="kicker-sm" style="color:var(--apple-blue);">Interaktives Physik-LK Nachschlagewerk</div>
+          <h2 class="font-display" style="margin:4px 0 8px; font-size:1.85rem;">📐 Q1, Q2 &amp; Q3 Tafelwerk-Wegweiser</h2>
+          <p style="margin:0; color:var(--ink-secondary);">Finde in 2 Klicks die richtige Formel, sieh dir <strong>alle Formelzeichen, SI-Einheiten, fertigen Umstellungen &amp; Klausur-Fallen</strong> an und pinne dir deine persönliche Merkliste.</p>
+        </div>
+
+        <div class="ref-tool-tabs">
+          <button type="button" class="ref-tool-btn active" data-tool="finder">🧭 2-Klick-Formelfinder</button>
+          <button type="button" class="ref-tool-btn" data-tool="converter">⚡ SI-Vorsilben &amp; Umrechner</button>
+          <button type="button" class="ref-tool-btn" data-tool="cheats">🆘 RAD/DEG, 3-Finger &amp; Operatoren</button>
+        </div>
+
+        <div id="ref-tool-host"></div>
+
+        <div class="ref-search-row">
+          <input type="search" id="main-formula-search" class="apple-input" placeholder="Durchsuche Formeln, Größen &amp; Klausur-Fallen (z. B. Kreisbahn, Finger, CD, Steigung, RAD, eV)..." value="${refState.query}" />
+          <button type="button" class="btn btn-subtle" id="ref-expand-all-btn" style="padding:10px 14px; font-size:0.82rem; white-space:nowrap;">▾ Alle Details aufklappen</button>
+        </div>
+
+        <div class="ref-filter-bar" id="ref-filter-bar"></div>
       </div>
-      <div id="main-formula-list">${buildFormulaListHTML()}</div>
+      <div id="ref-active-banner"></div>
+      <div id="main-formula-list"></div>
     `;
-    const listEl = hub.querySelector('#main-formula-list');
-    window.renderPhysicsMath(listEl);
-    hub.querySelector('#main-formula-search').addEventListener('input', (e) => {
-      listEl.innerHTML = buildFormulaListHTML(e.target.value);
-      window.renderPhysicsMath(listEl);
+
+    hub.querySelectorAll('.ref-tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tool;
+        refState.activeTool = refState.activeTool === t ? null : t;
+        refreshMainFormulasUI();
+      });
     });
+
+    hub.querySelector('#main-formula-search').addEventListener('input', (e) => {
+      refState.query = e.target.value;
+      if (refState.query.trim()) {
+        refState.dtBranchLabel = null;
+        refState.dtFormulaIds = null;
+      }
+      refreshMainFormulasUI();
+    });
+
+    hub.querySelector('#ref-expand-all-btn').addEventListener('click', () => {
+      refState.expandAll = !refState.expandAll;
+      refreshMainFormulasUI();
+    });
+
+    renderedTabs.formulas = true;
+    refreshMainFormulasUI();
   }
 
-  // Drawer
+  // Slide-over Drawer (accessible anytime, including during 300-min exam!)
   const drawer = document.getElementById('formula-drawer');
   const drawerBody = document.getElementById('drawer-body');
   const drawerSearch = document.getElementById('drawer-search');
+  const drawerFilters = document.getElementById('drawer-filters');
+  let drawerCatId = 'all';
+
+  function renderDrawerContent() {
+    if (drawerFilters) {
+      const pinCount = countPinned();
+      drawerFilters.innerHTML = `
+        <button type="button" class="ref-cat-pill ${drawerCatId === 'all' ? 'active' : ''}" data-dcat="all">Alle</button>
+        <button type="button" class="ref-cat-pill pin-pill ${drawerCatId === 'pinned' ? 'active' : ''}" data-dcat="pinned">★ (${pinCount})</button>
+        ${FORMULAS.map(sec => `
+          <button type="button" class="ref-cat-pill ${drawerCatId === sec.id ? 'active' : ''}" data-dcat="${sec.id}">${sec.badge}</button>
+        `).join('')}
+      `;
+      drawerFilters.querySelectorAll('[data-dcat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          drawerCatId = btn.dataset.dcat;
+          renderDrawerContent();
+        });
+      });
+    }
+
+    drawerBody.innerHTML = buildFormulaListHTML({
+      query: drawerSearch.value,
+      catId: drawerCatId
+    });
+    wireFormulaCardEvents(drawerBody, renderDrawerContent);
+    window.renderPhysicsMath(drawerBody);
+  }
 
   function openDrawer() {
-    drawerBody.innerHTML = buildFormulaListHTML(drawerSearch.value);
-    window.renderPhysicsMath(drawerBody);
+    renderDrawerContent();
     drawer.classList.remove('hidden');
   }
   function closeDrawer() {
@@ -836,10 +1287,7 @@
   document.getElementById('open-formula-drawer-btn').addEventListener('click', openDrawer);
   document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-  drawerSearch.addEventListener('input', (e) => {
-    drawerBody.innerHTML = buildFormulaListHTML(e.target.value);
-    window.renderPhysicsMath(drawerBody);
-  });
+  drawerSearch.addEventListener('input', () => renderDrawerContent());
 
   // ==================== TAB NAVIGATION & SCROLL SPY ====================
   let renderedTabs = { script: false, cinemas: false, transfer: false, klausur: false, formulas: false };
