@@ -331,13 +331,33 @@
   }
 
   // ==================== COMPONENT 3: ZERO-FRICTION TRANSFER PLAYBOOK ====================
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   function mountPlaybook(pb, container, onComplete) {
     let stepIdx = 0;
     const solved = {}; // stepIdx -> true
+    const wrongClicked = {}; // stepIdx -> Set of option indices
     let lastFeedback = null;
+
+    // Shuffle options once per mount so the correct answer is never predictably at the top!
+    const shuffledOptionsByStep = pb.steps.map(st => shuffleArray(st.options));
+    // Guarantee not all steps accidentally put the correct answer at index 0
+    if (shuffledOptionsByStep.length > 1 && shuffledOptionsByStep.every(opts => opts[0] && opts[0].ok)) {
+      const last = shuffledOptionsByStep[shuffledOptionsByStep.length - 1];
+      if (last.length > 1) [last[0], last[last.length - 1]] = [last[last.length - 1], last[0]];
+    }
 
     function render() {
       const step = pb.steps[stepIdx];
+      const opts = shuffledOptionsByStep[stepIdx];
+      const wrongSet = wrongClicked[stepIdx] || new Set();
       const allDone = Object.keys(solved).length === pb.steps.length;
 
       container.innerHTML = `
@@ -362,8 +382,8 @@
           <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px;">${step.q}</div>
 
           <div class="pb-options">
-            ${step.options.map((opt, idx) => `
-              <button class="pb-opt ${solved[stepIdx] && opt.ok ? 'ok' : ''}" data-opt="${idx}">
+            ${opts.map((opt, idx) => `
+              <button class="pb-opt ${solved[stepIdx] && opt.ok ? 'ok' : wrongSet.has(idx) ? 'try-again' : ''}" data-opt="${idx}">
                 ${opt.text}
               </button>
             `).join('')}
@@ -392,14 +412,16 @@
 
       container.querySelectorAll('.pb-opt').forEach(btn => {
         btn.addEventListener('click', () => {
-          const opt = step.options[Number(btn.dataset.opt)];
+          const idx = Number(btn.dataset.opt);
+          const opt = opts[idx];
           if (opt.ok) {
             solved[stepIdx] = true;
             lastFeedback = { ok: true, text: opt.fb };
             if (Object.keys(solved).length === pb.steps.length && onComplete) onComplete();
             render();
           } else {
-            btn.classList.add('try-again');
+            if (!wrongClicked[stepIdx]) wrongClicked[stepIdx] = new Set();
+            wrongClicked[stepIdx].add(idx);
             lastFeedback = { ok: false, text: opt.fb };
             render();
           }
